@@ -1,0 +1,20 @@
+services:
+  vietfuel-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vietfuel-api
+    ports:
+      - "${PORT:-3000}:3000"
+    volumes:
+      - vietfuel_data:/app/data
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - ADMIN_TOKEN=${ADMIN_TOKEN:-}
+      - CACHE_FILE=/app/data/cache.json
+      - DB_FILE=/app/data/history.db
+    restart: unless-stopped
+
+volumes:
+  vietfuel_data:

@@ -1,0 +1,39 @@
+{
+  "name": "vietfuel-api",
+  "version": "2.0.0",
+  "description": "Fast, lightweight Vietnam retail fuel price REST API (11 distributors, 63 provinces) powered by Hono & Cloudflare Workers",
+  "main": "src/index.ts",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --config wrangler.local.toml --var ENVIRONMENT:development",
+    "dev:node": "tsx watch src/node.ts",
+    "start": "tsx src/node.ts",
+    "deploy": "wrangler deploy --config wrangler.local.toml",
+    "deploy:dry-run": "wrangler deploy --dry-run --outdir dist",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:live": "vitest run tests/scrapers/live.smoke.ts",
+    "cli": "tsx cli/index.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.0.3",
+    "@hono/zod-openapi": "^1.6.4",
+    "better-sqlite3": "^12.10.0",
+    "cheerio": "^1.2.0",
+    "hono": "^4.12.18",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260511.1",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.91.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

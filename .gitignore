@@ -1,0 +1,45 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+coverage/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+.wrangler/
+wrangler.local.toml
+
+# Local runtime databases & cache
+data/
+*.db
+*.db-wal
+*.db-shm
+cache.json
+**/cache.json
+
+# Logs
+*.log
+logs/
+**/logs/
+
+# AI agents, skills, reference UI & temporary scratch artifacts
+.agents/
+.claude/
+.cursor/
+.gemini/
+skills/
+skills-lock.json
+brain/
+example-ui/
+answer.md
+tmp/
+temp/
+*.snap
+*.tmp
+
+# OS & editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

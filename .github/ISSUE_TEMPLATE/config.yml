@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: API Documentation / Tài liệu API
+    url: https://vietfuel-api.tranqui.workers.dev/docs
+    about: Đọc tài liệu cho người dùng, lập trình viên và AI Agent / Read docs for users, devs & AI agents.
+  - name: Security Advisory / Báo cáo lỗ hổng bảo mật
+    url: https://github.com/TranQui004/vietfuel-api/security/advisories/new
+    about: Báo cáo riêng lỗ hổng bảo mật (không mở issue công khai) / Report security vulnerabilities privately.
+  - name: Translation Guide / Hướng dẫn thêm ngôn ngữ mới
+    url: https://github.com/TranQui004/vietfuel-api/blob/main/docs/i18n.md
+    about: Xem quy trình đóng góp ngôn ngữ mới cho Web, CLI và Docs / Guide to contributing a new language.

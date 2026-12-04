@@ -19,7 +19,7 @@
   "dependencies": {
     "@hono/node-server": "^2.0.3",
     "@hono/zod-openapi": "^1.6.4",
-    "better-sqlite3": "^12.10.0",
+    "better-sqlite3": "^13.2.0",
     "cheerio": "^1.2.0",
     "hono": "^4.12.18",
     "zod": "^4.6.7"

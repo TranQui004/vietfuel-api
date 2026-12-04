@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Miễn trừ trách nhiệm, điều khoản sử dụng, quyền riêng tư và nguồn dữ liệu của VietFuel API.">
+  <meta name="color-scheme" content="light dark">
+  <title>Pháp lý — VietFuel API</title>
+  <link rel="icon" type="image/webp" href="/vietnam_fuel_api_logo.webp">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main id="main-content" class="container">
+    <section class="page-hero" style="padding-block-end:1.25rem">
+      <span class="badge badge-accent" data-lang-only="vi">Cập nhật lần cuối: 05/12/2026</span>
+      <span class="badge badge-accent" data-lang-only="en" hidden>Last updated: 05 Dec 2026</span>
+      <h1 style="margin-block-start:0.75rem">
+        <span data-lang-only="vi">Pháp lý &amp; Quyền riêng tư</span>
+        <span data-lang-only="en" hidden>Legal &amp; Privacy</span>
+      </h1>
+      <p class="lead" data-lang-only="vi">Những điều bạn cần biết trước khi dùng dữ liệu của VietFuel API: dữ liệu đến từ đâu, bạn được làm gì với nó, và chúng tôi lưu những gì về bạn (gần như không có gì).</p>
+      <p class="lead" data-lang-only="en" hidden>What you should know before using VietFuel API data: where it comes from, what you may do with it, and what we store about you (almost nothing).</p>
+
+      <div class="legal-summary">
+        <article class="legal-summary-card">
+          <span class="legal-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </span>
+          <h2 data-lang-only="vi">Chỉ để tham khảo</h2>
+          <h2 data-lang-only="en" hidden>Reference only</h2>
+          <p data-lang-only="vi">Giá được thu thập tự động và có thể trễ vài phút. Giá niêm yết tại cửa hàng là giá chính thức.</p>
+          <p data-lang-only="en" hidden>Prices are collected automatically and may lag by minutes. The price posted at the station is authoritative.</p>
+        </article>
+        <article class="legal-summary-card">
+          <span class="legal-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </span>
+          <h2 data-lang-only="vi">Độc lập</h2>
+          <h2 data-lang-only="en" hidden>Independent</h2>
+          <p data-lang-only="vi">Không thuộc, không đại diện và không được tài trợ bởi doanh nghiệp xăng dầu hay cơ quan nhà nước nào.</p>
+          <p data-lang-only="en" hidden>Not owned, endorsed or funded by any fuel company or government agency.</p>
+        </article>
+        <article class="legal-summary-card">
+          <span class="legal-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </span>
+          <h2 data-lang-only="vi">Không theo dõi</h2>
+          <h2 data-lang-only="en" hidden>No tracking</h2>
+          <p data-lang-only="vi">Không tài khoản, không cookie theo dõi, không phân tích hành vi. Chỉ lưu giao diện và ngôn ngữ trên máy bạn.</p>
+          <p data-lang-only="en" hidden>No accounts, no tracking cookies, no analytics. Only theme and language are saved on your device.</p>
+        </article>
+        <article class="legal-summary-card">
+          <span class="legal-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </span>
+          <h2 data-lang-only="vi">Mã nguồn MIT</h2>
+          <h2 data-lang-only="en" hidden>MIT licensed</h2>
+          <p data-lang-only="vi">Bạn được dùng, sửa và tự triển khai mã nguồn miễn phí, kể cả cho mục đích thương mại.</p>
+          <p data-lang-only="en" hidden>You may use, modify and self-host the code for free, including commercially.</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="docs-layout">
+      <aside class="docs-sidebar" data-i18n-aria-label="aria.legalToc" aria-label="Mục lục">
+        <p class="docs-sidebar-title"><span data-lang-only="vi">Trên trang này</span><span data-lang-only="en" hidden>On this page</span></p>
+        <ul class="docs-toc">
+          <li><a href="#disclaimer"><span data-lang-only="vi">1. Miễn trừ trách nhiệm</span><span data-lang-only="en" hidden>1. Disclaimer</span></a></li>
+          <li><a href="#data"><span data-lang-only="vi">2. Nguồn dữ liệu</span><span data-lang-only="en" hidden>2. Data sources</span></a></li>
+          <li><a href="#terms"><span data-lang-only="vi">3. Điều khoản sử dụng</span><span data-lang-only="en" hidden>3. Terms of use</span></a></li>
+          <li><a href="#privacy"><span data-lang-only="vi">4. Quyền riêng tư</span><span data-lang-only="en" hidden>4. Privacy</span></a></li>
+          <li><a href="#security"><span data-lang-only="vi">5. Bảo mật</span><span data-lang-only="en" hidden>5. Security</span></a></li>
+          <li><a href="#takedown"><span data-lang-only="vi">6. Yêu cầu gỡ &amp; liên hệ</span><span data-lang-only="en" hidden>6. Takedown &amp; contact</span></a></li>
+          <li><a href="#changes"><span data-lang-only="vi">7. Thay đổi</span><span data-lang-only="en" hidden>7. Changes</span></a></li>
+        </ul>
+      </aside>
+
+      <div class="legal-content">
+        <section id="disclaimer" class="panel legal-section">
+          <h2><span data-lang-only="vi">1. Miễn trừ trách nhiệm</span><span data-lang-only="en" hidden>1. Disclaimer</span></h2>
+          <div data-lang-only="vi">
+            <p>VietFuel API là dự án cộng đồng mã nguồn mở, phi lợi nhuận, phục vụ học tập, nghiên cứu và tích hợp ứng dụng tham khảo.</p>
+            <ul>
+              <li>Dữ liệu có thể chậm so với thời điểm điều chỉnh giá thực tế (thường là 15:00 thứ Năm theo Nghị định 80/2023/NĐ-CP), hoặc sai nếu trang nguồn thay đổi cấu trúc.</li>
+              <li>Không dùng dữ liệu này làm căn cứ duy nhất cho quyết định tài chính, hợp đồng, kế toán hay pháp lý. Hãy đối chiếu với trang gốc của đơn vị phân phối.</li>
+              <li>Dịch vụ được cung cấp nguyên trạng, không cam kết thời gian hoạt động hay độ chính xác. Chúng tôi không chịu trách nhiệm cho thiệt hại phát sinh từ việc sử dụng dữ liệu.</li>
+            </ul>
+          </div>
+          <div data-lang-only="en" hidden>
+            <p>VietFuel API is a non-profit, open-source community project built for learning, research and reference integrations.</p>
+            <ul>
+              <li>Data may lag behind the actual price change (usually Thursday 15:00 under Decree 80/2023/NĐ-CP), or be wrong if a source site changes its layout.</li>
+              <li>Do not rely on this data alone for financial, contractual, accounting or legal decisions. Verify against the distributor's own page.</li>
+              <li>The service is provided as is, with no uptime or accuracy guarantee. We are not liable for damages arising from use of the data.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="data" class="panel legal-section">
+          <h2><span data-lang-only="vi">2. Nguồn dữ liệu &amp; quyền sở hữu</span><span data-lang-only="en" hidden>2. Data sources &amp; ownership</span></h2>
+          <p data-lang-only="vi">Giá được đọc từ các trang công khai dưới đây. Tên, nhãn hiệu và nội dung gốc thuộc về các đơn vị tương ứng. Mỗi liên kết mở trang gốc để bạn tự kiểm chứng.</p>
+          <p data-lang-only="en" hidden>Prices are read from the public pages below. Names, trademarks and original content belong to their respective owners. Each link opens the original page so you can verify.</p>
+          <ul id="legal-sources-list" class="legal-sources-grid"></ul>
+        </section>
+
+        <section id="terms" class="panel legal-section">
+          <h2><span data-lang-only="vi">3. Điều khoản sử dụng</span><span data-lang-only="en" hidden>3. Terms of use</span></h2>
+          <div class="legal-do-dont">
+            <div class="legal-do">
+              <h3><span data-lang-only="vi">Bạn được</span><span data-lang-only="en" hidden>You may</span></h3>
+              <ul data-lang-only="vi">
+                <li>Gọi API miễn phí cho ứng dụng cá nhân, nội bộ hoặc thương mại.</li>
+                <li>Hiển thị giá cho người dùng của bạn kèm ghi chú nguồn.</li>
+                <li>Sao chép, sửa và tự triển khai mã nguồn theo giấy phép MIT.</li>
+                <li>Dùng dữ liệu để huấn luyện hoặc làm ngữ cảnh cho mô hình AI, kèm trích dẫn nguồn.</li>
+              </ul>
+              <ul data-lang-only="en" hidden>
+                <li>Call the API for free in personal, internal or commercial apps.</li>
+                <li>Show prices to your users with a source note.</li>
+                <li>Copy, modify and self-host the code under the MIT license.</li>
+                <li>Use the data as training or context for AI models, with attribution.</li>
+              </ul>
+            </div>
+            <div class="legal-dont">
+              <h3><span data-lang-only="vi">Bạn không được</span><span data-lang-only="en" hidden>You may not</span></h3>
+              <ul data-lang-only="vi">
+                <li>Gửi lưu lượng bất thường, quét lỗ hổng tự động hoặc cố vượt qua giới hạn bảo mật.</li>
+                <li>Gọi liên tục <code>?refresh=1</code> hay endpoint quản trị khi không phải chủ máy chủ.</li>
+                <li>Trình bày dữ liệu như thể là giá chính thức do doanh nghiệp hoặc nhà nước công bố.</li>
+                <li>Bỏ qua header <code>Cache-Control</code> để gọi lặp lại không cần thiết.</li>
+              </ul>
+              <ul data-lang-only="en" hidden>
+                <li>Send abusive traffic, run automated vulnerability scans, or try to bypass security limits.</li>
+                <li>Hammer <code>?refresh=1</code> or admin endpoints on a server you do not own.</li>
+                <li>Present the data as official prices published by a company or the state.</li>
+                <li>Ignore <code>Cache-Control</code> headers and make needless repeated calls.</li>
+              </ul>
+            </div>
+          </div>
+          <p class="muted" data-lang-only="vi">Gợi ý ghi nguồn: <code>Nguồn: VietFuel API, tổng hợp từ trang công khai của các đơn vị phân phối.</code></p>
+          <p class="muted" data-lang-only="en" hidden>Suggested attribution: <code>Source: VietFuel API, aggregated from distributors' public pages.</code></p>
+        </section>
+
+        <section id="privacy" class="panel legal-section">
+          <h2><span data-lang-only="vi">4. Quyền riêng tư</span><span data-lang-only="en" hidden>4. Privacy</span></h2>
+          <p data-lang-only="vi">Chúng tôi không yêu cầu tài khoản, không bán dữ liệu và không dùng công cụ phân tích hay quảng cáo. Bảng dưới liệt kê mọi thứ được lưu.</p>
+          <p data-lang-only="en" hidden>We require no account, sell no data, and use no analytics or ad tools. The table below lists everything that is stored.</p>
+          <div class="table-frame">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col"><span data-lang-only="vi">Dữ liệu</span><span data-lang-only="en" hidden>Data</span></th>
+                  <th scope="col"><span data-lang-only="vi">Lưu ở đâu</span><span data-lang-only="en" hidden>Where</span></th>
+                  <th scope="col"><span data-lang-only="vi">Mục đích</span><span data-lang-only="en" hidden>Purpose</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>vietfuel-theme</code></td>
+                  <td><span data-lang-only="vi">Trình duyệt của bạn (localStorage)</span><span data-lang-only="en" hidden>Your browser (localStorage)</span></td>
+                  <td style="white-space:normal"><span data-lang-only="vi">Ghi nhớ giao diện sáng/tối</span><span data-lang-only="en" hidden>Remember light/dark theme</span></td>
+                </tr>
+                <tr>
+                  <td><code>vietfuel-lang</code></td>
+                  <td><span data-lang-only="vi">Trình duyệt của bạn (localStorage)</span><span data-lang-only="en" hidden>Your browser (localStorage)</span></td>
+                  <td style="white-space:normal"><span data-lang-only="vi">Ghi nhớ ngôn ngữ VI/EN</span><span data-lang-only="en" hidden>Remember VI/EN language</span></td>
+                </tr>
+                <tr>
+                  <td><span data-lang-only="vi">IP, header yêu cầu</span><span data-lang-only="en" hidden>IP, request headers</span></td>
+                  <td><span data-lang-only="vi">Nhà cung cấp hạ tầng (Cloudflare)</span><span data-lang-only="en" hidden>Infrastructure provider (Cloudflare)</span></td>
+                  <td style="white-space:normal"><span data-lang-only="vi">Định tuyến và chống tấn công, theo chính sách của nhà cung cấp</span><span data-lang-only="en" hidden>Routing and attack protection, per the provider's policy</span></td>
+                </tr>
+                <tr>
+                  <td><span data-lang-only="vi">Giá xăng dầu</span><span data-lang-only="en" hidden>Fuel prices</span></td>
+                  <td>KV / D1</td>
+                  <td style="white-space:normal"><span data-lang-only="vi">Bộ nhớ đệm và lịch sử 90 ngày. Không chứa dữ liệu cá nhân.</span><span data-lang-only="en" hidden>Cache and 90-day history. Contains no personal data.</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="security" class="panel legal-section">
+          <h2><span data-lang-only="vi">5. Bảo mật</span><span data-lang-only="en" hidden>5. Security</span></h2>
+          <p data-lang-only="vi">Endpoint quản trị được bảo vệ bằng Bearer token và tự khóa ở production nếu chưa cấu hình. Mọi truy vấn cơ sở dữ liệu dùng tham số ràng buộc. Nếu phát hiện lỗ hổng, vui lòng báo riêng qua <a href="https://github.com/TranQui004/vietfuel-api/security/advisories/new" target="_blank" rel="noopener noreferrer">GitHub Security Advisories</a> thay vì mở issue công khai.</p>
+          <p data-lang-only="en" hidden>Admin endpoints are protected by a Bearer token and lock automatically in production when unset. Every database query uses bound parameters. If you find a vulnerability, report it privately via <a href="https://github.com/TranQui004/vietfuel-api/security/advisories/new" target="_blank" rel="noopener noreferrer">GitHub Security Advisories</a> rather than a public issue.</p>
+        </section>
+
+        <section id="takedown" class="panel legal-section">
+          <h2><span data-lang-only="vi">6. Yêu cầu gỡ dữ liệu &amp; liên hệ</span><span data-lang-only="en" hidden>6. Takedown requests &amp; contact</span></h2>
+          <p data-lang-only="vi">Nếu bạn là đại diện của một đơn vị phân phối và muốn ngừng thu thập dữ liệu từ trang của mình, hoặc phát hiện giá hiển thị sai, hãy mở yêu cầu tại <a href="https://github.com/TranQui004/vietfuel-api/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>. Chúng tôi sẽ phản hồi và xử lý sớm nhất có thể.</p>
+          <p data-lang-only="en" hidden>If you represent a distributor and want collection from your site to stop, or you spot a wrong price, open a request on <a href="https://github.com/TranQui004/vietfuel-api/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>. We will respond and act as soon as possible.</p>
+        </section>
+
+        <section id="changes" class="panel legal-section">
+          <h2><span data-lang-only="vi">7. Thay đổi</span><span data-lang-only="en" hidden>7. Changes</span></h2>
+          <p data-lang-only="vi">Trang này có thể được cập nhật khi dự án thay đổi. Ngày cập nhật ở đầu trang cho biết phiên bản hiện hành. Lịch sử thay đổi nằm trong <a href="https://github.com/TranQui004/vietfuel-api/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">CHANGELOG</a>.</p>
+          <p data-lang-only="en" hidden>This page may change as the project evolves. The date at the top marks the current version. Change history lives in the <a href="https://github.com/TranQui004/vietfuel-api/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">CHANGELOG</a>.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module">
+    import { SOURCE_DIRECTORY, EXTERNAL_ICON_SVG, escapeHtml, initShell } from '/js/core.js';
+    document.addEventListener('DOMContentLoaded', () => {
+      initShell('legal');
+      const ul = document.getElementById('legal-sources-list');
+      if (ul) {
+        ul.innerHTML = Object.values(SOURCE_DIRECTORY)
+          .map(
+            (s) => `<li>
+              <strong>${escapeHtml(s.label)}</strong>
+              <a class="source-link" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.url.replace(/^https?:\/\//, ''))}${EXTERNAL_ICON_SVG}</a>
+            </li>`
+          )
+          .join('');
+      }
+    });
+  </script>
+</body>
+</html>

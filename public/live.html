@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Bảng giá xăng dầu Việt Nam trực tiếp từ 11 đầu mối phân phối và tra cứu 63 tỉnh thành Vùng 1 & Vùng 2, kèm liên kết đối chiếu nguồn gốc.">
+  <meta name="color-scheme" content="light dark">
+  <title>Giá trực tiếp — VietFuel API</title>
+  <link rel="icon" type="image/webp" href="/vietnam_fuel_api_logo.webp">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main id="main-content" class="container">
+    <section class="page-hero">
+      <h1 data-i18n="live.title">Bảng giá xăng dầu trực tiếp</h1>
+      <p class="lead" data-i18n="live.lead"></p>
+
+      <dl class="grid-4" style="margin:0">
+        <div class="card-sm metric-card">
+          <dt data-i18n="home.metricDate">Kỳ điều chỉnh</dt>
+          <dd id="live-date" class="tabular">—</dd>
+        </div>
+        <div class="card-sm metric-card">
+          <dt data-i18n="home.metricSources">Nguồn đang hoạt động</dt>
+          <dd id="live-sources-count" class="tabular">—</dd>
+        </div>
+        <div class="card-sm metric-card">
+          <dt data-i18n="home.metricTtl">Cache TTL còn lại</dt>
+          <dd id="live-ttl" class="tabular">—</dd>
+        </div>
+        <div class="card-sm metric-card">
+          <dt>X-Cache</dt>
+          <dd id="live-cache-badge" class="tabular">—</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Live Comparison Table -->
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2 id="live-table-heading" data-lang-only="vi">Bảng so sánh giá bán lẻ (VNĐ/lít)</h2>
+          <h2 data-lang-only="en" hidden>Retail Fuel Price Comparison (VND/lít)</h2>
+          <p class="section-desc" id="live-table-sub"></p>
+        </div>
+        <div class="section-actions">
+          <div class="segmented" id="live-zone-mode" role="tablist" data-i18n-aria-label="aria.zoneMode" aria-label="Chọn vùng hiển thị">
+            <button type="button" class="segmented-btn" role="tab" data-zone="both" aria-selected="true">
+              <span data-lang-only="vi">Cả 2 vùng</span><span data-lang-only="en" hidden>Both Zones</span>
+            </button>
+            <button type="button" class="segmented-btn" role="tab" data-zone="1" aria-selected="false">
+              <span data-lang-only="vi">Vùng 1</span><span data-lang-only="en" hidden>Region 1</span>
+            </button>
+            <button type="button" class="segmented-btn" role="tab" data-zone="2" aria-selected="false">
+              <span data-lang-only="vi">Vùng 2</span><span data-lang-only="en" hidden>Region 2</span>
+            </button>
+          </div>
+          <div id="live-source-combobox"></div>
+          <button id="live-reload" type="button" class="btn btn-subtle" data-i18n="live.reload">Tải lại giá</button>
+        </div>
+      </div>
+
+      <div class="price-legend" id="live-price-legend" data-i18n-aria-label="aria.legend" aria-label="Chú thích ký hiệu giá">
+        <span class="price-legend-item">
+          <span class="zone-tag zone-tag-1">V1</span>
+          <span data-lang-only="vi"><strong>Vùng 1:</strong> Khu vực gần cảng, kho đầu mối</span>
+          <span data-lang-only="en" hidden><strong>Region 1:</strong> Major port &amp; depot areas</span>
+        </span>
+        <span class="price-legend-item">
+          <span class="zone-tag zone-tag-2">V2</span>
+          <span data-lang-only="vi"><strong>Vùng 2:</strong> Địa bàn xa cảng, miền núi (tối đa +2%)</span>
+          <span data-lang-only="en" hidden><strong>Region 2:</strong> Remote &amp; highland areas (up to +2%)</span>
+        </span>
+        <span class="price-legend-item">
+          <span class="zone-tag zone-tag-single"><span data-lang-only="vi">Đồng giá</span><span data-lang-only="en" hidden>Flat</span></span>
+          <span data-lang-only="vi"><strong>1 mức giá chung:</strong> Đầu mối không phân tách bảng giá Vùng 1 / Vùng 2</span>
+          <span data-lang-only="en" hidden><strong>Single retail price:</strong> Distributor publishes one uniform price nationwide</span>
+        </span>
+      </div>
+
+      <div class="table-frame">
+        <table class="data-table">
+          <thead id="live-thead">
+            <tr>
+              <th scope="col" data-i18n="common.fuelProduct">Mặt hàng nhiên liệu</th>
+              <th scope="col" class="num" data-i18n="common.region1">Vùng 1</th>
+              <th scope="col" class="num" data-i18n="common.region2">Vùng 2</th>
+            </tr>
+          </thead>
+          <tbody id="live-tbody">
+            <tr><td colspan="3" class="empty-cell" data-i18n="common.loading">Đang tải dữ liệu…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" id="live-footnote" style="margin-block-start:0.75rem"></p>
+    </section>
+
+    <!-- Region 1 vs Region 2 Visual Chart -->
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2 data-i18n="live.chartTitle">Biểu đồ so sánh giá Vùng 1 &amp; Vùng 2</h2>
+          <p class="section-desc" data-i18n="live.chartSub"></p>
+        </div>
+      </div>
+      <div class="panel chart-wrap" id="live-chart"></div>
+    </section>
+
+    <!-- 63 Provinces Explorer -->
+    <section id="provinces" class="section">
+      <div class="section-header">
+        <div>
+          <h2 data-i18n="live.provTitle">Tra cứu giá theo 63 Tỉnh / Thành phố</h2>
+          <p class="section-desc" data-i18n="live.provSub"></p>
+        </div>
+        <div class="section-actions">
+          <div class="field-inline">
+            <label for="prov-search" data-i18n="live.searchLabel">Tìm tỉnh</label>
+            <input id="prov-search" type="search" data-i18n-placeholder="live.searchPh" placeholder="ha-noi, Hồ Chí Minh…" autocomplete="off">
+          </div>
+          <div class="field-inline">
+            <label for="prov-region" data-i18n="live.zoneLabel">Phân vùng</label>
+            <select id="prov-region">
+              <option value="" data-i18n="live.zoneAll">Tất cả vùng</option>
+              <option value="1" data-i18n="common.region1">Vùng 1</option>
+              <option value="2" data-i18n="common.region2">Vùng 2</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="province-layout">
+        <div class="province-list" id="prov-list" role="region" data-i18n-aria-label="aria.provList" aria-label="Danh sách 63 tỉnh thành">
+          <p class="empty-cell" data-i18n="common.loading">Đang tải dữ liệu…</p>
+        </div>
+        <div class="panel" id="prov-detail" aria-live="polite">
+          <h3 data-i18n="live.provPromptTitle">Chọn một tỉnh / thành phố</h3>
+          <p class="section-desc" data-i18n="live.provPromptDesc"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11-Source Verification Matrix -->
+    <section id="verify" class="section">
+      <div class="section-header">
+        <div>
+          <h2 data-i18n="live.verifyTitle">Bảng kiểm chứng trạng thái 11 nguồn phân phối</h2>
+          <p class="section-desc" data-i18n="live.verifySub"></p>
+        </div>
+      </div>
+
+      <div class="table-frame">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="common.source">Nguồn phân phối</th>
+              <th scope="col">ID</th>
+              <th scope="col" data-lang-only="vi">Website nguồn gốc (đối chiếu)</th>
+              <th scope="col" data-lang-only="en" hidden>Official Website (Verify)</th>
+              <th scope="col" data-lang-only="vi">Trạng thái</th>
+              <th scope="col" data-lang-only="en" hidden>Status</th>
+              <th scope="col" class="num">TTL</th>
+              <th scope="col">API JSON</th>
+            </tr>
+          </thead>
+          <tbody id="verify-tbody">
+            <tr><td colspan="6" class="empty-cell" data-i18n="common.loading">Đang tải dữ liệu…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module" src="/js/live.js"></script>
+</body>
+</html>

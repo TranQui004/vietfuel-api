@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="VietFuel API v2 — REST API giá xăng dầu Việt Nam thời gian thực từ 11 đầu mối phân phối và 63 tỉnh thành (Vùng 1 & Vùng 2).">
+  <meta name="color-scheme" content="light dark">
+  <title>VietFuel API — API Giá Xăng Dầu Việt Nam</title>
+  <link rel="icon" type="image/webp" href="/vietnam_fuel_api_logo.webp">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main id="main-content" class="container">
+    <!-- Hero + Live Petrolimex Benchmark -->
+    <section class="page-hero">
+      <div class="hero-split">
+        <div>
+          <div class="status-pill" id="home-status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="home-status-text" data-i18n="common.loading">Đang kiểm tra trạng thái API…</span>
+          </div>
+          <h1 data-i18n="home.title">API giá xăng dầu Việt Nam nhanh, nhẹ và minh bạch nguồn gốc.</h1>
+          <p class="lead" data-i18n="home.lead"></p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="/live" data-i18n="home.ctaLive">Xem bảng giá trực tiếp</a>
+            <a class="btn btn-subtle" href="/docs" data-i18n="home.ctaDocs">Đọc tài liệu API</a>
+            <a class="btn btn-ghost" href="/openapi.json" target="_blank" rel="noopener noreferrer" data-i18n="home.ctaOpenapi">Mở OpenAPI 3.1</a>
+          </div>
+        </div>
+
+        <aside class="panel" aria-labelledby="quick-prices-heading">
+          <div class="section-header" style="margin-block-end:0.875rem">
+            <div>
+              <h2 id="quick-prices-heading" style="font-size:1.125rem" data-i18n="home.quickTitle">Giá Petrolimex hiện hành</h2>
+              <p class="muted" id="quick-source-meta" style="margin:0.25rem 0 0" data-i18n="home.quickSub"></p>
+            </div>
+            <span id="quick-source-link"></span>
+          </div>
+          <div class="table-frame">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="common.fuelProduct">Mặt hàng nhiên liệu</th>
+                  <th scope="col" class="num" data-i18n="common.region1">Vùng 1</th>
+                  <th scope="col" class="num" data-i18n="common.region2">Vùng 2</th>
+                </tr>
+              </thead>
+              <tbody id="home-quick-tbody">
+                <tr><td colspan="3" class="empty-cell" data-i18n="common.loading">Đang tải dữ liệu…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-block-start:0.75rem;flex-wrap:wrap;gap:0.5rem">
+            <span class="muted tabular" id="home-quick-date">—</span>
+            <a href="/live" style="font-size:0.875rem;font-weight:600" data-i18n="home.quickMore">So sánh đủ 11 nguồn →</a>
+          </div>
+        </aside>
+      </div>
+
+      <dl class="grid-4" style="margin:2rem 0 0">
+        <div class="card-sm metric-card">
+          <dt data-i18n="home.metricDate">Kỳ điều chỉnh</dt>
+          <dd id="m-date" class="tabular">—</dd>
+        </div>
+        <div class="card-sm metric-card">
+          <dt data-i18n="home.metricSources">Nguồn đang hoạt động</dt>
+          <dd id="m-sources" class="tabular">—</dd>
+        </div>
+        <div class="card-sm metric-card">
+          <dt data-i18n="home.metricProvinces">Tỉnh / Thành phố</dt>
+          <dd class="tabular">63</dd>
+        </div>
+        <div class="card-sm metric-card">
+          <dt data-i18n="home.metricTtl">Cache TTL còn lại</dt>
+          <dd id="m-ttl" class="tabular">—</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- API Flow Orbit Illustration (Model-Orbit Inspired) -->
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2>
+            <span data-lang-only="vi">Luồng tổng hợp dữ liệu thời gian thực</span>
+            <span data-lang-only="en" hidden>Real-Time Multi-Source API Flow</span>
+          </h2>
+          <p class="section-desc" data-lang-only="vi">8 đầu mối độc lập (+3 mirror Petrolimex) đổ dữ liệu song song về lõi <strong>VietFuel Edge Hub</strong> (Cloudflare KV + D1), tự động chuẩn hóa và phục vụ tức thì qua REST API, Web và CLI. Bấm vào bất kỳ nguồn nào trên vòng quỹ đạo để xem giá chi tiết.</p>
+          <p class="section-desc" data-lang-only="en" hidden>8 independent distributors (+3 Petrolimex mirrors) stream concurrently into the <strong>VietFuel Edge Hub</strong> (Cloudflare KV + D1), serving normalized prices instantly over REST, Web, and CLI. Click any tile on the rim to inspect its live prices.</p>
+        </div>
+      </div>
+      <div id="api-orbit-mount"></div>
+    </section>
+
+    <!-- Developer Quick Start (Web / CLI / cURL / JS / Python) -->
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2 data-i18n="home.devTitle">Dùng theo cách bạn thích: Web, HTTP hay Terminal CLI</h2>
+          <p class="section-desc" data-i18n="home.devSub"></p>
+        </div>
+        <div class="section-actions">
+          <a class="btn btn-subtle" href="/playground" data-i18n="nav.playground">Thử API</a>
+          <a class="btn btn-subtle" href="/docs#cli" data-lang-only="vi">Xem hướng dẫn CLI</a>
+          <a class="btn btn-subtle" href="/docs#cli" data-lang-only="en" hidden>Read CLI guide</a>
+        </div>
+      </div>
+
+      <div class="code-box">
+        <div class="code-box-head">
+          <div class="code-tabs" role="tablist" data-i18n-aria-label="aria.codeTabs" aria-label="Ví dụ mã">
+            <button type="button" class="code-tab" role="tab" data-tab="curl" aria-selected="true">cURL</button>
+            <button type="button" class="code-tab" role="tab" data-tab="cli" aria-selected="false">Terminal CLI</button>
+            <button type="button" class="code-tab" role="tab" data-tab="js" aria-selected="false">JavaScript</button>
+            <button type="button" class="code-tab" role="tab" data-tab="python" aria-selected="false">Python</button>
+          </div>
+          <button type="button" class="btn btn-subtle btn-sm" id="home-copy-code" data-i18n="common.copy">Sao chép</button>
+        </div>
+        <pre><code id="home-code-output"></code></pre>
+      </div>
+    </section>
+
+    <!-- 11 Official Sources & Direct Verification Hyperlinks -->
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2 data-i18n="home.sourcesTitle">11 Nguồn dữ liệu &amp; Liên kết đối chiếu trực tiếp</h2>
+          <p class="section-desc" data-i18n="home.sourcesSub"></p>
+        </div>
+        <a class="btn btn-subtle" href="/live#verify" data-lang-only="vi">Xem bảng chi tiết</a>
+        <a class="btn btn-subtle" href="/live#verify" data-lang-only="en" hidden>View full matrix</a>
+      </div>
+
+      <div class="grid-3" id="home-sources-grid">
+        <div class="card-sm empty-cell" data-i18n="common.loading">Đang tải dữ liệu…</div>
+      </div>
+    </section>
+
+    <!-- Architecture Highlights -->
+    <section class="section">
+      <div class="section-header">
+        <h2 data-i18n="home.archTitle">Kiến trúc v2.0 — Tối ưu tốc độ &amp; độ tin cậy</h2>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3 data-i18n="home.feat1Title"></h3>
+          <p class="section-desc" data-i18n="home.feat1Desc"></p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="home.feat2Title"></h3>
+          <p class="section-desc" data-i18n="home.feat2Desc"></p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="home.feat3Title"></h3>
+          <p class="section-desc" data-i18n="home.feat3Desc"></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module" src="/js/home.js"></script>
+</body>
+</html>

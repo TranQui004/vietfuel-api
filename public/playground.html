@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="API Playground tương tác cho VietFuel API v2.0 — gửi request trực tiếp, xem headers, độ trễ và sao chép cURL.">
+  <meta name="color-scheme" content="light dark">
+  <title>API Playground — VietFuel API</title>
+  <link rel="icon" type="image/webp" href="/vietnam_fuel_api_logo.webp">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main id="main-content" class="container">
+    <section class="page-hero">
+      <h1 data-i18n="pg.title">API Playground tương tác</h1>
+      <p class="lead" data-i18n="pg.lead"></p>
+    </section>
+
+    <section class="section" style="padding-block-start:0">
+      <div class="playground-grid">
+        <aside class="panel">
+          <h2 style="font-size:1.0625rem;margin-block-end:0.75rem" data-i18n="pg.presets">Endpoint mẫu</h2>
+          <div class="preset-list" id="pg-presets">
+            <button type="button" class="preset-btn" data-method="GET" data-path="/api/v1/fuel-prices"><span class="method-badge method-get">GET</span>/api/v1/fuel-prices</button>
+            <button type="button" class="preset-btn" data-method="GET" data-path="/api/v1/fuel-prices/petrolimex"><span class="method-badge method-get">GET</span>/fuel-prices/petrolimex</button>
+            <button type="button" class="preset-btn" data-method="GET" data-path="/api/v1/fuel-prices/pvoil"><span class="method-badge method-get">GET</span>/fuel-prices/pvoil</button>
+            <button type="button" class="preset-btn" data-method="GET" data-path="/api/v1/fuel-prices/mipec"><span class="method-badge method-get">GET</span>/fuel-prices/mipec</button>
+            <button type="button" class="preset-btn" data-method="GET" data-path="/api/v1/fuel-prices/province/ha-noi"><span class="method-badge method-get">GET</span>/province/ha-noi</button>
+            <button type="button" class="preset-btn" data-method="GET" data-path="/api/v1/sources"><span class="method-badge method-get">GET</span>/api/v1/sources</button>
+            <button type="button" class="preset-btn" data-method="GET" data-path="/api/v1/provinces?region=2"><span class="method-badge method-get">GET</span>/provinces?region=2</button>
+            <button type="button" class="preset-btn" data-method="GET" data-path="/api/v1/history?limit=20"><span class="method-badge method-get">GET</span>/history?limit=20</button>
+            <button type="button" class="preset-btn" data-method="GET" data-path="/api/v1/health"><span class="method-badge method-get">GET</span>/api/v1/health</button>
+            <button type="button" class="preset-btn" data-method="GET" data-path="/openapi.json"><span class="method-badge method-get">GET</span>/openapi.json</button>
+            <button type="button" class="preset-btn" data-method="POST" data-path="/api/v1/admin/cache/clear"><span class="method-badge method-post">POST</span>/admin/cache/clear</button>
+          </div>
+        </aside>
+
+        <div class="panel" style="display:grid;gap:1rem">
+          <form id="pg-form" style="display:grid;gap:0.875rem">
+            <div class="request-bar">
+              <label class="sr-only" for="pg-method" data-i18n="pg.methodLabel">Phương thức HTTP</label>
+              <select id="pg-method" style="width:6.5rem;font-family:var(--font-mono);font-weight:700">
+                <option value="GET">GET</option>
+                <option value="POST">POST</option>
+              </select>
+              <label class="sr-only" for="pg-path" data-i18n="pg.pathLabel">Đường dẫn request</label>
+              <input id="pg-path" type="text" value="/api/v1/fuel-prices" spellcheck="false" autocomplete="off">
+              <button type="submit" id="pg-send" class="btn btn-primary" data-i18n="pg.send">Gửi request</button>
+            </div>
+
+            <div class="field">
+              <label for="pg-token" data-i18n="pg.tokenLabel">Admin Bearer Token (chỉ cần cho POST /admin/* hoặc ?refresh=1)</label>
+              <input id="pg-token" type="password" data-i18n-placeholder="pg.tokenPh" placeholder="Để trống với các endpoint công khai…" autocomplete="off">
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center">
+              <button type="button" id="pg-copy-json" class="btn btn-subtle btn-sm" data-i18n="pg.copyJson">Sao chép JSON</button>
+              <button type="button" id="pg-copy-curl" class="btn btn-subtle btn-sm" data-i18n="pg.copyCurl">Sao chép cURL</button>
+              <span id="pg-status-wrap" style="display:inline-flex;align-items:center;gap:0.625rem;margin-inline-start:auto" hidden>
+                <span id="pg-status" class="badge">—</span>
+                <span id="pg-latency" class="muted tabular">—</span>
+                <span id="pg-cache" class="muted">—</span>
+              </span>
+            </div>
+          </form>
+
+          <div id="pg-output"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module" src="/js/playground.js"></script>
+</body>
+</html>

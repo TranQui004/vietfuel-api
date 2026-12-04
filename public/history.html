@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Lịch sử và thống kê giá xăng dầu Việt Nam 90 ngày gần nhất, lọc theo nhiên liệu, nguồn phân phối và khoảng ngày.">
+  <meta name="color-scheme" content="light dark">
+  <title>Lịch sử giá — VietFuel API</title>
+  <link rel="icon" type="image/webp" href="/vietnam_fuel_api_logo.webp">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main id="main-content" class="container">
+    <section class="page-hero">
+      <h1 data-i18n="history.title">Lịch sử &amp; Thống kê giá xăng dầu</h1>
+      <p class="lead" data-i18n="history.lead"></p>
+
+      <form id="history-filter-form" class="panel history-filters">
+        <div class="field">
+          <label for="h-fuel" data-i18n="history.filterFuel">Nhiên liệu</label>
+          <input id="h-fuel" type="search" data-i18n-placeholder="history.fuelPh" placeholder="RON 95, DO 0,05…">
+        </div>
+        <div class="field">
+          <label data-i18n="history.filterSource">Nguồn</label>
+          <div id="h-source-combobox"></div>
+        </div>
+        <div class="field">
+          <label for="h-from" data-i18n="history.filterFrom">Từ ngày</label>
+          <input id="h-from" type="date">
+        </div>
+        <div class="field">
+          <label for="h-to" data-i18n="history.filterTo">Đến ngày</label>
+          <input id="h-to" type="date">
+        </div>
+        <div class="field">
+          <label for="h-limit" data-i18n="history.filterLimit">Số dòng</label>
+          <select id="h-limit">
+            <option value="50">50</option>
+            <option value="100" selected>100</option>
+            <option value="250">250</option>
+            <option value="500">500</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:0.5rem">
+          <button type="submit" class="btn btn-primary" data-i18n="history.apply">Lọc dữ liệu</button>
+          <button type="button" id="h-reset" class="btn btn-subtle" data-i18n="history.reset">Xóa bộ lọc</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2 data-i18n="history.chartTitle">Biểu đồ giá gần nhất theo bộ lọc</h2>
+          <p class="section-desc" id="h-meta-summary"></p>
+        </div>
+      </div>
+      <div class="panel chart-wrap" id="history-chart"></div>
+    </section>
+
+    <section class="section">
+      <div class="price-legend" data-i18n-aria-label="aria.legend" aria-label="Chú thích ký hiệu giá">
+        <span class="price-legend-item">
+          <span class="zone-tag zone-tag-1">V1</span>
+          <span data-lang-only="vi"><strong>Vùng 1:</strong> gần cảng, kho đầu mối</span>
+          <span data-lang-only="en" hidden><strong>Region 1:</strong> near ports &amp; depots</span>
+        </span>
+        <span class="price-legend-item">
+          <span class="zone-tag zone-tag-2">V2</span>
+          <span data-lang-only="vi"><strong>Vùng 2:</strong> xa cảng, miền núi (tối đa +2%)</span>
+          <span data-lang-only="en" hidden><strong>Region 2:</strong> remote areas (up to +2%)</span>
+        </span>
+        <span class="price-legend-item">
+          <span class="zone-tag zone-tag-single"><span data-lang-only="vi">Đồng giá</span><span data-lang-only="en" hidden>Flat</span></span>
+          <span data-lang-only="vi">Đầu mối chỉ công bố 1 giá chung (hiển thị ở cột Vùng 1)</span>
+          <span data-lang-only="en" hidden>Distributor publishes one nationwide price (shown in Region 1)</span>
+        </span>
+      </div>
+      <div class="table-frame">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col"><button type="button" class="sort-btn" data-sort="priceDate"><span data-i18n="common.date">Ngày áp dụng</span> ↕</button></th>
+              <th scope="col"><button type="button" class="sort-btn" data-sort="source"><span data-i18n="common.source">Nguồn phân phối</span> ↕</button></th>
+              <th scope="col"><button type="button" class="sort-btn" data-sort="fuelName"><span data-i18n="common.fuelProduct">Mặt hàng nhiên liệu</span> ↕</button></th>
+              <th scope="col" class="num"><button type="button" class="sort-btn" data-sort="region1"><span data-i18n="common.region1">Vùng 1</span> ↕</button></th>
+              <th scope="col" class="num"><button type="button" class="sort-btn" data-sort="region2"><span data-i18n="common.region2">Vùng 2</span> ↕</button></th>
+            </tr>
+          </thead>
+          <tbody id="history-tbody">
+            <tr><td colspan="5" class="empty-cell" data-i18n="common.loading">Đang tải dữ liệu…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module" src="/js/history.js"></script>
+</body>
+</html>

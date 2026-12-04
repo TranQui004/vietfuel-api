@@ -1,0 +1,33 @@
+# VietFuel API
+
+> JSON REST API for Vietnam retail fuel prices from 11 distributors and 63 provinces, with Region 1 and Region 2 pricing. No API key required. Prices are integer VND per litre; dates are YYYY-MM-DD in Vietnam time (UTC+7).
+
+Key facts for agents:
+
+- Base URL: https://vietfuel-api.tranqui.workers.dev
+- All read endpoints are `GET` under `/api/v1/` and need no authentication.
+- `region1` = Region 1 price, `region2` = Region 2 price (max +2%), `price` = flat nationwide price for distributors without zones. Any of them can be `null`; do not guess missing values.
+- Every source has an official URL to cite; see `GET /api/v1/sources` or the docs table.
+
+## Docs
+
+- [Full documentation (English, Markdown)](/docs.en.md): users, developers and AI sections; endpoints, errors, tool definition, prompt template
+- [Full documentation in one file](/llms-full.txt): same content as docs.en.md for single-fetch ingestion
+- [Tài liệu đầy đủ (Tiếng Việt, Markdown)](/docs.md): cùng nội dung bằng tiếng Việt
+- [OpenAPI 3.1 specification](/openapi.json): machine-readable schema for every endpoint
+
+## API
+
+- [Aggregated prices](/api/v1/fuel-prices): all sources grouped by product, with per-source prices in `data[].sources`
+- [Prices by source](/api/v1/fuel-prices/petrolimex): replace `petrolimex` with any source ID
+- [Prices by province](/api/v1/fuel-prices/province/ha-noi): replace `ha-noi` with any province slug
+- [Provinces](/api/v1/provinces): 63 provinces with `slug` and `region`; filter with `?region=1|2&q=`
+- [Sources](/api/v1/sources): 11 sources with official URLs and cache status
+- [History](/api/v1/history): stored snapshots; filter with `?fuel=&source=&from=&to=&limit=`
+- [Health](/api/v1/health): system status and storage backends
+
+## Optional
+
+- [Interactive playground](/playground): send requests from the browser
+- [Live price table](/live): human-readable comparison with source links
+- [Source code](https://github.com/TranQui004/vietfuel-api): MIT licensed

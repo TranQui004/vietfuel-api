@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Tài liệu VietFuel API v2 dạng Markdown, đọc được bởi người và LLM. Kèm /llms.txt và OpenAPI 3.1.">
+  <meta name="color-scheme" content="light dark">
+  <title>Tài liệu API — VietFuel API</title>
+  <link rel="icon" type="image/webp" href="/vietnam_fuel_api_logo.webp">
+  <link rel="alternate" type="text/markdown" href="/docs.md" title="Tài liệu (Markdown, Tiếng Việt)">
+  <link rel="alternate" type="text/markdown" href="/docs.en.md" title="Documentation (Markdown, English)">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main id="main-content" class="container">
+    <section class="page-hero" style="padding-block-end:1rem">
+      <h1 data-i18n="docs.title">Tài liệu REST API &amp; CLI</h1>
+      <p class="lead" data-lang-only="vi">Một trang Markdown duy nhất mô tả toàn bộ API — người đọc trên web, LLM và agent đọc bản thô <code>/docs.md</code> hoặc chỉ mục <code>/llms.txt</code>. Nội dung hai nơi luôn giống nhau.</p>
+      <p class="lead" data-lang-only="en" hidden>One Markdown page describes the whole API — humans read it here, LLMs and agents read the raw <code>/docs.en.md</code> or the <code>/llms.txt</code> index. Both always carry the same content.</p>
+
+      <div class="audience-grid">
+        <a class="audience-card" href="#danh-cho-nguoi-dung" data-anchor-vi="danh-cho-nguoi-dung" data-anchor-en="for-users">
+          <strong><span data-lang-only="vi">Người dùng</span><span data-lang-only="en" hidden>Users</span></strong>
+          <span data-lang-only="vi">Xem giá ở đâu, đọc bảng V1 / V2 / Đồng giá, câu hỏi thường gặp.</span>
+          <span data-lang-only="en" hidden>Where to see prices, reading V1 / V2 / Flat, FAQ.</span>
+        </a>
+        <a class="audience-card" href="#danh-cho-lap-trinh-vien" data-anchor-vi="danh-cho-lap-trinh-vien" data-anchor-en="for-developers">
+          <strong><span data-lang-only="vi">Lập trình viên</span><span data-lang-only="en" hidden>Developers</span></strong>
+          <span data-lang-only="vi">Endpoint, mã mẫu JS / Python / PHP, mã lỗi, thực hành tốt.</span>
+          <span data-lang-only="en" hidden>Endpoints, JS / Python / PHP samples, error codes, best practices.</span>
+        </a>
+        <a class="audience-card" href="#danh-cho-ai-va-agent" data-anchor-vi="danh-cho-ai-va-agent" data-anchor-en="for-ai-and-agents">
+          <strong><span data-lang-only="vi">AI &amp; agent</span><span data-lang-only="en" hidden>AI &amp; agents</span></strong>
+          <span data-lang-only="vi">llms.txt, định nghĩa tool cho function calling, mẫu system prompt.</span>
+          <span data-lang-only="en" hidden>llms.txt, function-calling tool definition, system prompt template.</span>
+        </a>
+      </div>
+
+      <div class="md-toolbar">
+        <span class="muted" id="md-source-label">/docs.md</span>
+        <div class="md-toolbar-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="md-copy">
+            <span data-lang-only="vi">Sao chép Markdown cho LLM</span><span data-lang-only="en" hidden>Copy Markdown for LLM</span>
+          </button>
+          <a class="btn btn-subtle btn-sm" id="md-raw" href="/docs.md" target="_blank" rel="noopener noreferrer">
+            <span data-lang-only="vi">Mở bản .md thô</span><span data-lang-only="en" hidden>Open raw .md</span>
+          </a>
+          <a class="btn btn-subtle btn-sm" href="/llms.txt" target="_blank" rel="noopener noreferrer">llms.txt</a>
+          <a class="btn btn-subtle btn-sm" href="/openapi.json" target="_blank" rel="noopener noreferrer">openapi.json</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="docs-layout" style="padding-block-start:0.5rem">
+      <aside class="docs-sidebar" data-i18n-aria-label="aria.docsToc" aria-label="Mục lục tài liệu">
+        <p class="docs-sidebar-title" data-i18n="docs.tocTitle">Mục lục tài liệu</p>
+        <ul class="docs-toc" id="md-toc"></ul>
+      </aside>
+
+      <article class="md-body" id="md-body" aria-live="polite">
+        <p class="empty-cell" data-i18n="common.loading">Đang tải dữ liệu…</p>
+      </article>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module" src="/js/docs.js"></script>
+</body>
+</html>

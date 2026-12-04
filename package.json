@@ -17,7 +17,7 @@
     "cli": "tsx cli/index.ts"
   },
   "dependencies": {
-    "@hono/node-server": "^2.0.3",
+    "@hono/node-server": "^2.1.11",
     "@hono/zod-openapi": "^1.6.4",
     "better-sqlite3": "^12.10.0",
     "cheerio": "^1.2.0",

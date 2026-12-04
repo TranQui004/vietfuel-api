@@ -21,7 +21,7 @@
     "@hono/zod-openapi": "^1.6.4",
     "better-sqlite3": "^12.10.0",
     "cheerio": "^1.2.0",
-    "hono": "^4.12.18",
+    "hono": "^4.13.23",
     "zod": "^4.6.7"
   },
   "devDependencies": {

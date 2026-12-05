@@ -2,6 +2,8 @@ import { OpenAPIHono } from '@hono/zod-openapi';
 import { cors } from 'hono/cors';
 import { secureHeaders } from 'hono/secure-headers';
 import { SOURCE_IDS } from './config/sources.js';
+import { edgeCacheMiddleware } from './middleware/edge-cache.js';
+import { rateLimitMiddleware } from './middleware/rate-limit.js';
 import { apiSecurityMiddleware } from './middleware/security.js';
 import { adminRoutes } from './routes/admin.js';
 import { fuelRoutes } from './routes/fuel.js';
@@ -37,7 +39,7 @@ export function createApp(): OpenAPIHono<AppEnv> {
       origin: '*',
       allowMethods: ['GET', 'POST', 'HEAD', 'OPTIONS'],
       allowHeaders: ['Authorization', 'Content-Type', 'Accept', 'X-Request-Id'],
-      exposeHeaders: ['X-Cache', 'X-Request-Id', 'Retry-After'],
+      exposeHeaders: ['X-Cache', 'X-Request-Id', 'Retry-After', 'X-RateLimit-Limit', 'X-RateLimit-Remaining', 'X-RateLimit-Reset'],
       maxAge: 86400,
     })
   );
@@ -49,6 +51,9 @@ export function createApp(): OpenAPIHono<AppEnv> {
     })
   );
   app.use('/api/*', apiSecurityMiddleware);
+  app.use('/api/*', rateLimitMiddleware);
+  app.use('/api/*', edgeCacheMiddleware);
+  app.use('/openapi.json', edgeCacheMiddleware);
 
   // API discovery root (for curl / JSON clients; browsers receive public/index.html via Workers Assets or Node)
   app.get('/', (c) => {

@@ -2,6 +2,8 @@ import path from 'node:path';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { createApp } from '../../src/app.js';
 import { insertFuelPricesHistory } from '../../src/db/repository.js';
+import { buildCanonicalCacheUrl } from '../../src/middleware/edge-cache.js';
+import { resetRateLimiterForTests } from '../../src/middleware/rate-limit.js';
 import { createSqliteAdapter } from '../../src/node.js';
 import { updateFuelPrices, updateProvincePrice } from '../../src/services/cache.js';
 import type { AppBindings, KVStore } from '../../src/types/index.js';
@@ -44,6 +46,7 @@ describe('VietFuel API v2 Integration', () => {
   let env: AppBindings;
 
   beforeEach(async () => {
+    resetRateLimiterForTests();
     kv = new InMemoryKV();
     const db = createSqliteAdapter(':memory:', SCHEMA_PATH);
     env = {
@@ -230,5 +233,51 @@ describe('VietFuel API v2 Integration', () => {
       components?: { securitySchemes?: Record<string, unknown> };
     };
     expect(doc.components?.securitySchemes?.bearerAuth).toBeDefined();
+  });
+
+  it('normalizes canonical edge cache URLs by stripping cache-busting params and sorting whitelisted params', () => {
+    const raw =
+      'https://vietfuel-api.tranqui.workers.dev/api/v1/history?rand=999&_=1700000&to=2026-12-05&from=2026-12-01&foo=bar&limit=10';
+    expect(buildCanonicalCacheUrl(raw)).toBe(
+      'https://vietfuel-api.tranqui.workers.dev/api/v1/history?from=2026-12-01&limit=10&to=2026-12-05'
+    );
+
+    const plain = 'https://vietfuel-api.tranqui.workers.dev/api/v1/fuel-prices?bust=12345';
+    expect(buildCanonicalCacheUrl(plain)).toBe(
+      'https://vietfuel-api.tranqui.workers.dev/api/v1/fuel-prices'
+    );
+  });
+
+  it('enforces per-IP rate limits with X-RateLimit headers and 429 Retry-After', async () => {
+    const clientHeaders = { 'CF-Connecting-IP': '203.0.113.42' };
+
+    const first = await app.request('/api/v1/history?limit=1', { headers: clientHeaders }, env);
+    expect(first.status).toBe(200);
+    expect(first.headers.get('X-RateLimit-Limit')).toBe('25');
+    expect(first.headers.get('X-RateLimit-Remaining')).toBe('24');
+    expect(first.headers.get('X-RateLimit-Reset')).toBeTruthy();
+
+    // Exhaust the 25/min heavy endpoint budget
+    for (let i = 0; i < 24; i++) {
+      const r = await app.request('/api/v1/history?limit=1', { headers: clientHeaders }, env);
+      expect(r.status).toBe(200);
+    }
+
+    const blocked = await app.request('/api/v1/history?limit=1', { headers: clientHeaders }, env);
+    expect(blocked.status).toBe(429);
+    expect(blocked.headers.get('Retry-After')).toBeTruthy();
+    expect(blocked.headers.get('X-RateLimit-Remaining')).toBe('0');
+    const body = (await blocked.json()) as { success: boolean; error: { code: string } };
+    expect(body.success).toBe(false);
+    expect(body.error.code).toBe('RATE_LIMIT_EXCEEDED');
+
+    // Different IP is unaffected
+    const otherIp = await app.request(
+      '/api/v1/history?limit=1',
+      { headers: { 'CF-Connecting-IP': '203.0.113.99' } },
+      env
+    );
+    expect(otherIp.status).toBe(200);
+    expect(otherIp.headers.get('X-RateLimit-Remaining')).toBe('24');
   });
 });

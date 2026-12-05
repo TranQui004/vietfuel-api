@@ -74,6 +74,7 @@ export async function apiSecurityMiddleware(c: Context<AppEnv>, next: Next) {
 
   await next();
 
+  c.header('X-Request-Id', requestId);
   c.header('X-Robots-Tag', 'noindex, nofollow');
   c.header('X-Content-Type-Options', 'nosniff');
   c.header('X-Frame-Options', 'DENY');

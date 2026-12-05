@@ -47,6 +47,6 @@ flowchart LR
 
 Đồng bộ theo chu kỳ điều hành giá xăng dầu tại Nghị định 80/2023/NĐ-CP (15:00 thứ Năm hằng tuần — 08:00 UTC):
 
-* **Thứ 2 – Thứ 4:** Mỗi 4 giờ (`0 */4 * * 1-3`)
-* **Thứ 5, 14:00–16:59 giờ VN (07:00–09:59 UTC):** Mỗi 15 phút (`*/15 7-9 * * 4`)
-* **Thứ 6 – Chủ nhật:** Mỗi 6 giờ (`0 */6 * * 5-0`)
+* **Thứ 2 – Thứ 4:** Mỗi 4 giờ (`0 */4 * * MON-WED`)
+* **Thứ 5, 14:00–16:59 giờ VN (07:00–09:59 UTC):** Mỗi 15 phút (`*/15 7-9 * * THU`)
+* **Thứ 6 – Chủ nhật:** Mỗi 6 giờ (`0 */6 * * FRI,SAT,SUN`)

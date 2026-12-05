@@ -47,6 +47,6 @@ flowchart LR
 
 Aligned with Vietnam's Decree 80/2023/NĐ-CP fuel price adjustment cycle (Thursdays at 15:00 ICT / 08:00 UTC):
 
-* **Mon–Wed:** Every 4 hours (`0 */4 * * 1-3`)
-* **Thursday 14:00–16:59 ICT (07:00–09:59 UTC):** Every 15 minutes (`*/15 7-9 * * 4`)
-* **Fri–Sun:** Every 6 hours (`0 */6 * * 5-0`)
+* **Mon–Wed:** Every 4 hours (`0 */4 * * MON-WED`)
+* **Thursday 14:00–16:59 ICT (07:00–09:59 UTC):** Every 15 minutes (`*/15 7-9 * * THU`)
+* **Fri–Sun:** Every 6 hours (`0 */6 * * FRI,SAT,SUN`)

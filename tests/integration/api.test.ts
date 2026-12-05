@@ -207,5 +207,28 @@ describe('VietFuel API v2 Integration', () => {
     const okRes = await app.request('/api/v1/health', {}, env);
     expect(okRes.headers.get('X-Robots-Tag')).toBe('noindex, nofollow');
     expect(okRes.headers.get('X-Frame-Options')).toBe('DENY');
+    expect(okRes.headers.get('Permissions-Policy')).toContain('geolocation=()');
+    expect(okRes.headers.get('X-Request-Id')).toBeTruthy();
+
+    // Negative Content-Length -> 400
+    const badCl = await app.request('/api/v1/health', { headers: { 'Content-Length': '-5' } }, env);
+    expect(badCl.status).toBe(400);
+  });
+
+  it('rejects inverted date ranges, invalid calendar dates, and malformed URI encoding on history', async () => {
+    const inverted = await app.request('/api/v1/history?from=2026-12-10&to=2026-12-01', {}, env);
+    expect(inverted.status).toBe(400);
+
+    const invalidDate = await app.request('/api/v1/history?from=2026-02-31', {}, env);
+    expect(invalidDate.status).toBe(400);
+
+    const malformed = await app.request('/api/v1/history/%E0%A4%A', {}, env);
+    expect(malformed.status).toBe(400);
+
+    const docRes = await app.request('/openapi.json', {}, env);
+    const doc = (await docRes.json()) as {
+      components?: { securitySchemes?: Record<string, unknown> };
+    };
+    expect(doc.components?.securitySchemes?.bearerAuth).toBeDefined();
   });
 });

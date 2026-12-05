@@ -18,10 +18,9 @@ import {
 } from '../services/aggregator.js';
 import {
   CACHE_TTL_SECONDS,
+  computeCacheStats,
   deleteFuelPrices,
-  getCacheStats,
   getFuelPrices,
-  getProvinceCacheStats,
   getProvincePrice,
   PROVINCE_TTL_SECONDS,
   STALE_MAX_AGE_MS,
@@ -39,7 +38,7 @@ const getAggregatedPricesRoute = createRoute({
   method: 'get',
   path: '/fuel-prices',
   tags: ['Fuel Prices'],
-  summary: 'Get aggregated Vietnam retail fuel prices across all 11 distributors',
+  summary: 'Get aggregated Vietnam retail fuel prices across all 12 distributors',
   responses: {
     200: {
       description: 'Aggregated retail fuel prices grouped by normalized product name',
@@ -61,6 +60,7 @@ fuelRoutes.openapi(getAggregatedPricesRoute, async (c) => {
   const aggregated = await buildAggregatedPrices(kv);
   if (!aggregated) {
     setNoStoreHeaders(c, 'MISS');
+    c.header('Retry-After', '30');
     return c.json(
       {
         success: false as const,
@@ -110,7 +110,7 @@ const getProvincePricesRoute = createRoute({
   method: 'get',
   path: '/fuel-prices/province/{slug}',
   tags: ['Fuel Prices'],
-  summary: 'Get retail fuel prices for a specific Vietnamese province/city (63 supported)',
+  summary: 'Get retail fuel prices for a specific Vietnamese province/city (63 legacy units / 34 post-merger)',
   request: {
     params: z.object({
       slug: z.string().min(1).openapi({ param: { name: 'slug', in: 'path' }, example: 'ha-noi' }),
@@ -152,7 +152,7 @@ fuelRoutes.openapi(getProvincePricesRoute, async (c) => {
   }
 
   const cached = await getProvincePrice(kv, slug);
-  const stats = await getProvinceCacheStats(kv, slug);
+  const stats = computeCacheStats(cached?.scrapedAt, PROVINCE_TTL_SECONDS);
 
   if (cached && !stats.isStale) {
     const sorted = sortPrices(cached.prices);
@@ -315,6 +315,7 @@ fuelRoutes.openapi(getSourcePricesRoute, async (c) => {
 
   if (forceRefresh && !isAdminAuthorized(c)) {
     setNoStoreHeaders(c, 'BYPASS');
+    c.header('WWW-Authenticate', 'Bearer');
     return c.json(
       {
         success: false as const,
@@ -332,13 +333,13 @@ fuelRoutes.openapi(getSourcePricesRoute, async (c) => {
   }
 
   let data = await getFuelPrices(kv, rawSource);
-  let stats = await getCacheStats(kv, rawSource);
+  let stats = computeCacheStats(data?.scrapedAt, CACHE_TTL_SECONDS);
   let cacheStatus: 'HIT' | 'MISS' | 'STALE' = 'HIT';
 
   if (!data || stats.isStale || forceRefresh) {
     try {
       data = await scrapeAndStoreSource(rawSource, c.env);
-      stats = await getCacheStats(kv, rawSource);
+      stats = computeCacheStats(data.scrapedAt, CACHE_TTL_SECONDS);
       cacheStatus = 'MISS';
     } catch {
       const ageMs = stats.scrapedAt
@@ -347,6 +348,7 @@ fuelRoutes.openapi(getSourcePricesRoute, async (c) => {
 
       if (!data || ageMs > STALE_MAX_AGE_MS) {
         setNoStoreHeaders(c, 'MISS');
+        c.header('Retry-After', '30');
         return c.json(
           {
             success: false as const,
@@ -364,6 +366,7 @@ fuelRoutes.openapi(getSourcePricesRoute, async (c) => {
 
   if (!data || data.prices.length === 0) {
     setNoStoreHeaders(c, 'MISS');
+    c.header('Retry-After', '30');
     return c.json(
       {
         success: false as const,
@@ -381,7 +384,7 @@ fuelRoutes.openapi(getSourcePricesRoute, async (c) => {
   setCacheHeaders(c, Math.min(ttl, CACHE_TTL_SECONDS), cacheStatus);
 
   const sourceDate = normalizePriceDate(data.priceDate);
-  const shouldFallbackToReference = !sourceDate && ['mipec', 'pvoil', 'petrotimes'].includes(rawSource);
+  const shouldFallbackToReference = !sourceDate && ['mipec', 'pvoil', 'petrotimes', 'luatvietnam'].includes(rawSource);
   const referenceDate = shouldFallbackToReference ? await getReferencePriceDate(kv) : null;
   const effectiveDate = sourceDate ?? referenceDate;
 

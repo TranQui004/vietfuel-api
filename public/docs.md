@@ -1,6 +1,6 @@
 # VietFuel API — Tài liệu
 
-> REST API JSON cung cấp giá xăng dầu bán lẻ tại Việt Nam từ 11 nguồn phân phối và 63 tỉnh thành (Vùng 1 & Vùng 2). Không cần API key, hỗ trợ CORS, có đặc tả OpenAPI 3.1. Đơn vị giá luôn là VNĐ/lít (số nguyên).
+> REST API JSON cung cấp giá xăng dầu bán lẻ tại Việt Nam từ 12 nguồn phân phối và 63 tỉnh thành (Vùng 1 & Vùng 2). Không cần API key, hỗ trợ CORS, có đặc tả OpenAPI 3.1. Đơn vị giá luôn là VNĐ/lít (số nguyên).
 
 Tài liệu này là Markdown thuần, cùng nội dung với trang `/docs`, để người và LLM đều đọc được. Bản tiếng Anh: `/docs.en.md`. Chỉ mục cho LLM: `/llms.txt`. Đặc tả máy đọc: `/openapi.json`.
 
@@ -22,7 +22,7 @@ Phần này dành cho người chỉ muốn xem giá, không cần lập trình.
 
 ### Xem giá ở đâu
 
-- **Trang [Giá trực tiếp](/live)**: bảng so sánh giá của tất cả đầu mối, tra cứu 63 tỉnh thành và biểu đồ Vùng 1 / Vùng 2.
+- **Trang [Giá trực tiếp](/live)**: bảng so sánh giá của tất cả đầu mối, tra cứu 63 tỉnh thành cũ (hiện tại sau sáp nhập là 34 tỉnh/thành — giữ đúng danh sách gốc ngành xăng dầu) và biểu đồ Vùng 1 / Vùng 2.
 - **Trang [Lịch sử giá](/history)**: giá đã ghi nhận trong 90 ngày gần nhất, lọc theo mặt hàng, đầu mối và ngày.
 - **Terminal**: chạy `npm run cli` rồi chọn số trong menu, không cần nhớ lệnh.
 
@@ -92,7 +92,7 @@ curl -s https://vietfuel-api.tranqui.workers.dev/api/v1/fuel-prices
   "meta": {
     "primarySourceId": "petrolimex",
     "primarySource": "Petrolimex",
-    "sourceCount": 11,
+    "sourceCount": 12,
     "priceDate": "2026-12-03",
     "priceDateDisplay": "03/12/2026",
     "cacheHit": true,
@@ -159,7 +159,7 @@ curl -s "https://vietfuel-api.tranqui.workers.dev/api/v1/provinces?region=2"
 
 ### GET /api/v1/sources
 
-Danh sách 11 nguồn, URL gốc và trạng thái cache (`populated`, `scrapedAt`, `ttlRemainingSeconds`, `isStale`).
+Danh sách 12 nguồn, URL gốc và trạng thái cache (`populated`, `scrapedAt`, `ttlRemainingSeconds`, `isStale`).
 
 ### GET /api/v1/history
 
@@ -217,6 +217,7 @@ Khi chạy local (`npm run dev` hoặc `npm run dev:node`), máy chủ ở chế
 | `petrotimes` | Petro Times | Vùng 1 + Vùng 2 | https://petrotimesgroup.com |
 | `webgia` | WebGia | Vùng 1 + Vùng 2 | https://webgia.com/gia-xang-dau/petrolimex/ |
 | `giaxanghomnay` | GiaXangHomNay | Vùng 1 + Vùng 2 | https://giaxanghomnay.com |
+| `luatvietnam` | LuatVietnam | Đồng giá | https://luatvietnam.vn/bang-gia-xang-dau-hom-nay.html |
 
 Ba nguồn Petrolimex bản sao dùng chung dữ liệu với `petrolimex`.
 
@@ -267,10 +268,12 @@ foreach ($json['data'] as $item) {
 - **Phiên bản**: dùng `/api/v1/*`. Thay đổi phá vỡ tương thích sẽ đi kèm `/api/v2/*`; trường mới có thể được thêm vào v1 bất cứ lúc nào.
 - **Sinh SDK**: nhập `/openapi.json` vào Postman, Bruno, Insomnia hoặc `openapi-generator` để có client có kiểu.
 
-### Mã lỗi
+### Mã trạng thái HTTP & Mã lỗi
 
-| HTTP | `error.code` | Khi nào |
+| HTTP | `error.code` | Ý nghĩa |
 | --- | --- | --- |
+| 200 | — | Thành công, trả về đầy đủ nội dung JSON / tài nguyên |
+| 304 | — | **Not Modified (không phải lỗi):** Trình duyệt/client gửi header kiểm tra cache (`If-None-Match` / `If-Modified-Since`) và tài nguyên tĩnh (CSS, JS, logo, `/docs.md`…) không đổi, nên máy chủ trả body rỗng để dùng lại bản cache cục bộ — giúp tải trang nhanh hơn và tiết kiệm băng thông |
 | 400 | `INVALID_SOURCE`, `VALIDATION_ERROR` | Mã nguồn hoặc tham số không hợp lệ |
 | 401 | `UNAUTHORIZED` | Thiếu hoặc sai Bearer token ở endpoint quản trị |
 | 403 | `FORBIDDEN` | User-Agent bị chặn (công cụ quét) |
@@ -328,7 +331,7 @@ Dán vào mảng `tools` của OpenAI, Anthropic, Gemini hoặc MCP server:
     "type": "object",
     "properties": {
       "province_slug": { "type": "string", "description": "Province slug such as ha-noi or ho-chi-minh. Get it from /api/v1/provinces?q=" },
-      "source": { "type": "string", "enum": ["petrolimex", "pvoil", "mipec", "comeco", "saigonpetro", "petrotimes", "webgia", "giaxanghomnay"] }
+      "source": { "type": "string", "enum": ["petrolimex", "pvoil", "mipec", "comeco", "saigonpetro", "petrotimes", "webgia", "giaxanghomnay", "luatvietnam"] }
     }
   }
 }

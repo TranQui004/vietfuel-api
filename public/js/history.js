@@ -1,6 +1,6 @@
 'use strict';
 
-import { createCombobox, enhanceSearchBox } from './components.js';
+import { createCombobox, createDatePicker, enhanceSearchBox } from '../ui/index.js';
 import {
   SOURCE_DIRECTORY,
   escapeHtml,
@@ -130,9 +130,9 @@ async function fetchHistory() {
   const qs = new URLSearchParams();
   const fuel = document.getElementById('h-fuel')?.value?.trim();
   const source = state.sourceFilter;
-  const from = document.getElementById('h-from')?.value?.trim();
-  const to = document.getElementById('h-to')?.value?.trim();
-  const limit = document.getElementById('h-limit')?.value || '100';
+  const from = state.fromPicker?.getValue() || '';
+  const to = state.toPicker?.getValue() || '';
+  const limit = state.limitFilter || '100';
 
   if (fuel) qs.set('fuel', fuel);
   if (source) qs.set('source', source);
@@ -169,6 +169,75 @@ document.addEventListener('DOMContentLoaded', () => {
     },
   });
 
+  state.limitFilter = '100';
+  state.limitCombobox = createCombobox(document.getElementById('h-limit-combobox'), {
+    items: [
+      { value: '50', label: '50' },
+      { value: '100', label: '100' },
+      { value: '250', label: '250' },
+      { value: '500', label: '500' },
+    ],
+    value: '100',
+    searchPlaceholder: () => (getLang() === 'en' ? 'Rows…' : 'Số dòng…'),
+    onChange: (val) => {
+      state.limitFilter = val || '100';
+      fetchHistory();
+    },
+  });
+
+  const formatLocalIso = (date) => {
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, '0');
+    const d = String(date.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  };
+
+  const presetBtns = [...document.querySelectorAll('.date-preset-btn')];
+  const setActivePreset = (daysVal) => {
+    presetBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute('data-days') === daysVal)));
+  };
+
+  const getRange = () => ({
+    start: state.fromPicker?.getValue() || '',
+    end: state.toPicker?.getValue() || '',
+  });
+
+  state.fromPicker = createDatePicker(document.getElementById('h-from-picker'), {
+    label: () => t('history.filterFrom'),
+    getRange,
+    onChange: () => {
+      setActivePreset(null);
+      fetchHistory();
+    },
+  });
+
+  state.toPicker = createDatePicker(document.getElementById('h-to-picker'), {
+    label: () => t('history.filterTo'),
+    getRange,
+    onChange: () => {
+      setActivePreset(null);
+      fetchHistory();
+    },
+  });
+
+  presetBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const daysStr = btn.getAttribute('data-days') || '';
+      setActivePreset(daysStr);
+      if (!daysStr) {
+        state.fromPicker?.setValue('', true);
+        state.toPicker?.setValue('', true);
+      } else {
+        const now = new Date();
+        const start = new Date(now);
+        start.setDate(now.getDate() - Number(daysStr));
+        state.fromPicker?.setValue(formatLocalIso(start), true);
+        state.toPicker?.setValue(formatLocalIso(now), true);
+      }
+      fetchHistory();
+    });
+  });
+
   document.getElementById('history-filter-form')?.addEventListener('submit', (e) => {
     e.preventDefault();
     fetchHistory();
@@ -178,9 +247,11 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('h-fuel').value = '';
     state.sourceFilter = '';
     state.sourceCombobox?.setValue('', true);
-    document.getElementById('h-from').value = '';
-    document.getElementById('h-to').value = '';
-    document.getElementById('h-limit').value = '100';
+    state.fromPicker?.setValue('', true);
+    state.toPicker?.setValue('', true);
+    setActivePreset('');
+    state.limitFilter = '100';
+    state.limitCombobox?.setValue('100', true);
     fetchHistory();
   });
 

@@ -24,11 +24,21 @@ const state = {
   lastPayload: null,
   lastCacheHeader: '—',
   sourceCombobox: null,
+  provRegionFilter: '',
+  provRegionCombobox: null,
 };
+
+function buildProvRegionItems() {
+  return [
+    { value: '', label: t('live.zoneAll') },
+    { value: '1', label: t('common.region1'), badge: 'V1' },
+    { value: '2', label: t('common.region2'), badge: 'V2' },
+  ];
+}
 
 function buildSourceComboboxItems() {
   return [
-    { value: 'aggregated', label: t('live.viewAll'), badge: '11' },
+    { value: 'aggregated', label: t('live.viewAll'), badge: String(state.sources.length || 12) },
     ...state.sources.map((src) => ({
       value: src.id,
       label: src.label,
@@ -106,11 +116,12 @@ function renderPricesView() {
     typeof meta.cacheTtlRemainingSeconds === 'number' ? `${meta.cacheTtlRemainingSeconds}s` : '—';
   document.getElementById('live-cache-badge').textContent = state.lastCacheHeader;
   if (typeof meta.sourceCount === 'number') {
-    document.getElementById('live-sources-count').textContent = `${meta.sourceCount}/11`;
+    document.getElementById('live-sources-count').textContent = `${meta.sourceCount}/${state.sources.length || 12}`;
   }
 
   if (zoneBar) {
-    zoneBar.hidden = state.selectedSource !== 'aggregated';
+    // Keep the zone filter bar permanently visible so switching sources never shifts layout
+    zoneBar.hidden = false;
     zoneBar.querySelectorAll('.segmented-btn').forEach((btn) => {
       btn.setAttribute('aria-selected', String(btn.getAttribute('data-zone') === state.zoneMode));
     });
@@ -161,33 +172,84 @@ function renderPricesView() {
     }
     renderGroupedBarChart(chartEl, data);
   } else {
+    const items = data || [];
+    const hasDualZone = items.some((item) => typeof item.region1 === 'number' || typeof item.region2 === 'number');
+    const flatLabel = lang === 'en' ? 'Flat' : 'Đồng giá';
+
     if (sub) {
-      sub.innerHTML = `${lang === 'en' ? 'Official source' : 'Trang nguồn chính thức'}: ${sourceLinkHtml(meta.sourceId, meta.sourceUrl || meta.source)}`;
+      const flatNote = !hasDualZone
+        ? lang === 'en'
+          ? ' · Uniform nationwide price (no Region 1 / 2 split)'
+          : ' · Áp dụng 1 mức giá chung (không phân tách Vùng 1 / Vùng 2)'
+        : '';
+      sub.innerHTML = `${lang === 'en' ? 'Official source' : 'Trang nguồn chính thức'}: ${sourceLinkHtml(meta.sourceId, meta.sourceUrl || meta.source)}${flatNote}`;
     }
 
-    thead.innerHTML = `<tr>
-      <th scope="col">${escapeHtml(t('common.fuelProduct'))}</th>
-      <th scope="col" class="num">${escapeHtml(t('common.region1'))}</th>
-      <th scope="col" class="num">${escapeHtml(t('common.region2'))}</th>
-      <th scope="col" class="num">${escapeHtml(t('common.singlePrice'))}</th>
-    </tr>`;
+    if (!hasDualZone) {
+      thead.innerHTML = `<tr>
+        <th scope="col">${escapeHtml(t('common.fuelProduct'))}</th>
+        <th scope="col" class="num">${escapeHtml(t('common.singlePrice'))}</th>
+      </tr>`;
 
-    tbody.innerHTML = (data || [])
-      .map(
-        (item) => `<tr>
-          <td><strong>${escapeHtml(item.name)}</strong></td>
-          <td class="num">${formatVnd(item.region1)}</td>
-          <td class="num">${formatVnd(item.region2)}</td>
-          <td class="num">${formatVnd(item.price)}</td>
-        </tr>`
-      )
-      .join('');
+      tbody.innerHTML = items
+        .map(
+          (item) => `<tr>
+            <td><strong>${escapeHtml(item.name)}</strong></td>
+            <td class="num"><span class="zone-row"><span class="zone-tag zone-tag-single">${flatLabel}</span><strong>${formatVnd(item.price)}</strong></span></td>
+          </tr>`
+        )
+        .join('');
+    } else if (state.zoneMode === '1') {
+      thead.innerHTML = `<tr>
+        <th scope="col">${escapeHtml(t('common.fuelProduct'))}</th>
+        <th scope="col" class="num">${escapeHtml(t('common.region1'))}</th>
+      </tr>`;
+
+      tbody.innerHTML = items
+        .map(
+          (item) => `<tr>
+            <td><strong>${escapeHtml(item.name)}</strong></td>
+            <td class="num"><span class="zone-row"><span class="zone-tag zone-tag-1">V1</span><strong>${formatVnd(item.region1 ?? item.price)}</strong></span></td>
+          </tr>`
+        )
+        .join('');
+    } else if (state.zoneMode === '2') {
+      thead.innerHTML = `<tr>
+        <th scope="col">${escapeHtml(t('common.fuelProduct'))}</th>
+        <th scope="col" class="num">${escapeHtml(t('common.region2'))}</th>
+      </tr>`;
+
+      tbody.innerHTML = items
+        .map(
+          (item) => `<tr>
+            <td><strong>${escapeHtml(item.name)}</strong></td>
+            <td class="num"><span class="zone-row"><span class="zone-tag zone-tag-2">V2</span><strong>${formatVnd(item.region2 ?? item.price)}</strong></span></td>
+          </tr>`
+        )
+        .join('');
+    } else {
+      thead.innerHTML = `<tr>
+        <th scope="col">${escapeHtml(t('common.fuelProduct'))}</th>
+        <th scope="col" class="num">${escapeHtml(t('common.region1'))}</th>
+        <th scope="col" class="num">${escapeHtml(t('common.region2'))}</th>
+      </tr>`;
+
+      tbody.innerHTML = items
+        .map(
+          (item) => `<tr>
+            <td><strong>${escapeHtml(item.name)}</strong></td>
+            <td class="num"><span class="zone-row"><span class="zone-tag zone-tag-1">V1</span><strong>${formatVnd(item.region1 ?? item.price)}</strong></span></td>
+            <td class="num"><span class="zone-row"><span class="zone-tag zone-tag-2">V2</span><span>${formatVnd(item.region2)}</span></span></td>
+          </tr>`
+        )
+        .join('');
+    }
 
     if (footnote) {
       footnote.innerHTML = `${t('common.verifySource')}: ${sourceLinkHtml(meta.sourceId, meta.source)} • ${formatTime(meta.scrapedAt)}`;
     }
 
-    const chartItems = (data || []).map((item) => ({
+    const chartItems = items.map((item) => ({
       name: item.name,
       region1: item.region1 ?? item.price,
       region2: item.region2,
@@ -250,7 +312,7 @@ function renderProvinceList() {
   const listEl = document.getElementById('prov-list');
   if (!listEl) return;
   const q = (document.getElementById('prov-search')?.value || '').trim().toLowerCase();
-  const region = document.getElementById('prov-region')?.value || '';
+  const region = state.provRegionFilter || '';
 
   const filtered = state.provinces.filter((p) => {
     if (region && p.region !== region) return false;
@@ -365,10 +427,20 @@ document.addEventListener('DOMContentLoaded', () => {
     fetchPrices(state.selectedSource);
   });
   document.getElementById('prov-search')?.addEventListener('input', renderProvinceList);
-  document.getElementById('prov-region')?.addEventListener('change', renderProvinceList);
+
+  state.provRegionCombobox = createCombobox(document.getElementById('prov-region-combobox'), {
+    items: buildProvRegionItems(),
+    value: '',
+    searchPlaceholder: () => (getLang() === 'en' ? 'Filter zone…' : 'Chọn phân vùng…'),
+    onChange: (val) => {
+      state.provRegionFilter = val || '';
+      renderProvinceList();
+    },
+  });
 
   onLangChange(() => {
     state.sourceCombobox?.setItems(buildSourceComboboxItems(), true);
+    state.provRegionCombobox?.setItems(buildProvRegionItems(), true);
     renderPricesView();
     renderVerifyMatrix();
     renderProvinceList();

@@ -1,6 +1,6 @@
 # VietFuel API — Documentation
 
-> JSON REST API for Vietnam retail fuel prices from 11 distributors and 63 provinces (Region 1 & Region 2). No API key, CORS enabled, OpenAPI 3.1 spec included. Prices are always integer VND per litre.
+> JSON REST API for Vietnam retail fuel prices from 12 distributors and 63 provinces (Region 1 & Region 2). No API key, CORS enabled, OpenAPI 3.1 spec included. Prices are always integer VND per litre.
 
 This page is plain Markdown with the same content as `/docs`, readable by humans and LLMs alike. Vietnamese version: `/docs.md`. LLM index: `/llms.txt`. Machine-readable spec: `/openapi.json`.
 
@@ -22,7 +22,7 @@ This part is for people who just want to check prices, no coding needed.
 
 ### Where to see prices
 
-- **[Live prices](/live)**: comparison of every distributor, a 63-province lookup and a Region 1 / Region 2 chart.
+- **[Live prices](/live)**: comparison of every distributor, a 63-legacy-province lookup (34 post-merger, matching official fuel-industry tariff tables) and a Region 1 / Region 2 chart.
 - **[Price history](/history)**: prices recorded over the last 90 days, filterable by product, distributor and date.
 - **Terminal**: run `npm run cli` and pick a number from the menu, no commands to remember.
 
@@ -92,7 +92,7 @@ curl -s https://vietfuel-api.tranqui.workers.dev/api/v1/fuel-prices
   "meta": {
     "primarySourceId": "petrolimex",
     "primarySource": "Petrolimex",
-    "sourceCount": 11,
+    "sourceCount": 12,
     "priceDate": "2026-12-03",
     "priceDateDisplay": "03/12/2026",
     "cacheHit": true,
@@ -159,7 +159,7 @@ curl -s "https://vietfuel-api.tranqui.workers.dev/api/v1/provinces?region=2"
 
 ### GET /api/v1/sources
 
-All 11 sources with official URLs and cache status (`populated`, `scrapedAt`, `ttlRemainingSeconds`, `isStale`).
+All 12 sources with official URLs and cache status (`populated`, `scrapedAt`, `ttlRemainingSeconds`, `isStale`).
 
 ### GET /api/v1/history
 
@@ -217,6 +217,7 @@ Locally (`npm run dev` or `npm run dev:node`) the server runs in `development` m
 | `petrotimes` | Petro Times | Region 1 + Region 2 | https://petrotimesgroup.com |
 | `webgia` | WebGia | Region 1 + Region 2 | https://webgia.com/gia-xang-dau/petrolimex/ |
 | `giaxanghomnay` | GiaXangHomNay | Region 1 + Region 2 | https://giaxanghomnay.com |
+| `luatvietnam` | LuatVietnam | Flat | https://luatvietnam.vn/bang-gia-xang-dau-hom-nay.html |
 
 The three Petrolimex mirrors share data with `petrolimex`.
 
@@ -267,10 +268,12 @@ foreach ($json['data'] as $item) {
 - **Versioning**: use `/api/v1/*`. Breaking changes will ship as `/api/v2/*`; new fields may be added to v1 at any time.
 - **SDKs**: import `/openapi.json` into Postman, Bruno, Insomnia or `openapi-generator` for a typed client.
 
-### Error codes
+### HTTP status & error codes
 
-| HTTP | `error.code` | When |
+| HTTP | `error.code` | Meaning |
 | --- | --- | --- |
+| 200 | — | Success — full JSON payload or asset returned |
+| 304 | — | **Not Modified (not an error):** The browser/client sent a conditional cache header (`If-None-Match` / `If-Modified-Since`) and the static asset (CSS, JS, logo, `/docs.en.md`, etc.) has not changed, so the server returns an empty body to reuse the local cache — saving bandwidth and cutting load times |
 | 400 | `INVALID_SOURCE`, `VALIDATION_ERROR` | Bad source ID or parameter |
 | 401 | `UNAUTHORIZED` | Missing or wrong Bearer token on an admin endpoint |
 | 403 | `FORBIDDEN` | Blocked User-Agent (scanner tools) |
@@ -328,7 +331,7 @@ Paste into the `tools` array for OpenAI, Anthropic, Gemini or an MCP server:
     "type": "object",
     "properties": {
       "province_slug": { "type": "string", "description": "Province slug such as ha-noi or ho-chi-minh. Get it from /api/v1/provinces?q=" },
-      "source": { "type": "string", "enum": ["petrolimex", "pvoil", "mipec", "comeco", "saigonpetro", "petrotimes", "webgia", "giaxanghomnay"] }
+      "source": { "type": "string", "enum": ["petrolimex", "pvoil", "mipec", "comeco", "saigonpetro", "petrotimes", "webgia", "giaxanghomnay", "luatvietnam"] }
     }
   }
 }

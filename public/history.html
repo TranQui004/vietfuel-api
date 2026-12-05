@@ -18,34 +18,46 @@
       <p class="lead" data-i18n="history.lead"></p>
 
       <form id="history-filter-form" class="panel history-filters">
-        <div class="field">
-          <label for="h-fuel" data-i18n="history.filterFuel">Nhiên liệu</label>
-          <input id="h-fuel" type="search" data-i18n-placeholder="history.fuelPh" placeholder="RON 95, DO 0,05…">
+        <div class="history-filters-main">
+          <div class="field">
+            <label for="h-fuel" data-i18n="history.filterFuel">Nhiên liệu</label>
+            <input id="h-fuel" type="search" data-i18n-placeholder="history.fuelPh" placeholder="RON 95, DO 0,05…">
+          </div>
+          <div class="field">
+            <label data-i18n="history.filterSource">Nguồn</label>
+            <div id="h-source-combobox"></div>
+          </div>
+          <div class="field">
+            <label data-i18n="history.filterLimit">Số dòng</label>
+            <div id="h-limit-combobox"></div>
+          </div>
+          <div class="history-filters-actions">
+            <button type="submit" class="btn btn-primary" data-i18n="history.apply">Lọc dữ liệu</button>
+            <button type="button" id="h-reset" class="btn btn-subtle" data-i18n="history.reset">Xóa bộ lọc</button>
+          </div>
         </div>
-        <div class="field">
-          <label data-i18n="history.filterSource">Nguồn</label>
-          <div id="h-source-combobox"></div>
-        </div>
-        <div class="field">
-          <label for="h-from" data-i18n="history.filterFrom">Từ ngày</label>
-          <input id="h-from" type="date">
-        </div>
-        <div class="field">
-          <label for="h-to" data-i18n="history.filterTo">Đến ngày</label>
-          <input id="h-to" type="date">
-        </div>
-        <div class="field">
-          <label for="h-limit" data-i18n="history.filterLimit">Số dòng</label>
-          <select id="h-limit">
-            <option value="50">50</option>
-            <option value="100" selected>100</option>
-            <option value="250">250</option>
-            <option value="500">500</option>
-          </select>
-        </div>
-        <div style="display:flex;gap:0.5rem">
-          <button type="submit" class="btn btn-primary" data-i18n="history.apply">Lọc dữ liệu</button>
-          <button type="button" id="h-reset" class="btn btn-subtle" data-i18n="history.reset">Xóa bộ lọc</button>
+
+        <div class="history-date-bar">
+          <div class="date-presets" role="group" data-i18n-aria-label="history.quickRange" aria-label="Khoảng thời gian nhanh">
+            <button type="button" class="date-preset-btn" data-days="7" aria-pressed="false">
+              <span data-lang-only="vi">7 ngày</span><span data-lang-only="en" hidden>7 days</span>
+            </button>
+            <button type="button" class="date-preset-btn" data-days="30" aria-pressed="false">
+              <span data-lang-only="vi">30 ngày</span><span data-lang-only="en" hidden>30 days</span>
+            </button>
+            <button type="button" class="date-preset-btn" data-days="90" aria-pressed="false">
+              <span data-lang-only="vi">90 ngày</span><span data-lang-only="en" hidden>90 days</span>
+            </button>
+            <button type="button" class="date-preset-btn" data-days="" aria-pressed="true">
+              <span data-lang-only="vi">Tất cả</span><span data-lang-only="en" hidden>All</span>
+            </button>
+          </div>
+
+          <div class="date-range-group">
+            <div id="h-from-picker"></div>
+            <span class="date-range-sep" aria-hidden="true">→</span>
+            <div id="h-to-picker"></div>
+          </div>
         </div>
       </form>
     </section>

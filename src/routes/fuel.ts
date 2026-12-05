@@ -30,6 +30,21 @@ import { ensureSourcesPopulated, sanitizeScraperResult, scrapeAndStoreSource } f
 import type { AppEnv, ProvinceInfo, ProvinceScraperResult } from '../types/index.js';
 
 const PROVINCES = provincesData as ProvinceInfo[];
+const pendingProvinceScrapes = new Map<string, Promise<ProvinceScraperResult>>();
+
+function deduplicatedProvinceScrape(slug: string): Promise<ProvinceScraperResult> {
+  const existing = pendingProvinceScrapes.get(slug);
+  if (existing) return existing;
+  const promise = (async () => {
+    try {
+      return sanitizeScraperResult(await scrapeProvincePrice(slug)) as ProvinceScraperResult;
+    } finally {
+      pendingProvinceScrapes.delete(slug);
+    }
+  })();
+  pendingProvinceScrapes.set(slug, promise);
+  return promise;
+}
 
 export const fuelRoutes = new OpenAPIHono<AppEnv>();
 
@@ -185,7 +200,7 @@ fuelRoutes.openapi(getProvincePricesRoute, async (c) => {
   }
 
   try {
-    const fresh = sanitizeScraperResult(await scrapeProvincePrice(slug)) as ProvinceScraperResult;
+    const fresh = await deduplicatedProvinceScrape(slug);
     await updateProvincePrice(kv, slug, fresh);
     const sorted = sortPrices(fresh.prices);
     const priceDate = normalizePriceDate(fresh.priceDate);

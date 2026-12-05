@@ -81,7 +81,12 @@ export async function getProvincePrice(
   if (!kv) return null;
   try {
     const data = await kv.get<ProvinceScraperResult>(provinceKey(slug), { type: 'json' });
-    return data && typeof data === 'object' ? (data as ProvinceScraperResult) : null;
+    if (!data || typeof data !== 'object' || !Array.isArray(data.prices)) return null;
+    const hasCorruptPrice = data.prices.some((p) => {
+      const vals = [p.region1, p.region2, p.price].filter((v): v is number => typeof v === 'number');
+      return vals.some((v) => v <= 0 || v > 500_000);
+    });
+    return hasCorruptPrice ? null : (data as ProvinceScraperResult);
   } catch {
     return null;
   }
@@ -93,8 +98,9 @@ export async function updateProvincePrice(
   data: ProvinceScraperResult
 ): Promise<void> {
   if (!kv) return;
+  // Keep province entries in KV up to STALE_MAX_AGE_MS (6h) so stale fallback works when upstream fails
   await kv.put(provinceKey(slug), JSON.stringify(data), {
-    expirationTtl: PROVINCE_TTL_SECONDS,
+    expirationTtl: Math.round(STALE_MAX_AGE_MS / 1000),
   });
 }
 

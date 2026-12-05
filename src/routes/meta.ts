@@ -93,7 +93,7 @@ const getSourcesRoute = createRoute({
   method: 'get',
   path: '/sources',
   tags: ['Metadata'],
-  summary: 'List all 11 supported Vietnam fuel distributors and their cache status',
+  summary: 'List all 12 supported Vietnam fuel distributors and their cache status',
   responses: {
     200: {
       description: 'List of distributor sources',
@@ -144,7 +144,7 @@ const getProvincesRoute = createRoute({
   method: 'get',
   path: '/provinces',
   tags: ['Metadata'],
-  summary: 'List all 63 Vietnamese provinces/cities with Region 1 / Region 2 pricing zones',
+  summary: 'List all 63 legacy Vietnamese provinces/cities (34 post-merger) with Region 1 / Region 2 pricing zones',
   request: {
     query: z.object({
       region: z.enum(['1', '2']).optional().openapi({ description: 'Filter by price zone (1 or 2)' }),

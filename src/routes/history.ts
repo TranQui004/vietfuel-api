@@ -1,24 +1,22 @@
 import { OpenAPIHono, createRoute, z } from '@hono/zod-openapi';
 import { getFuelPriceHistory } from '../db/repository.js';
 import { setCacheHeaders, setNoStoreHeaders } from '../middleware/cache-headers.js';
+import { toISODate } from '../scrapers/utils.js';
 import { ErrorResponseSchema, HistoryResponseSchema } from '../schemas/api.js';
 import type { AppEnv } from '../types/index.js';
 
 const ISO_DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
 
+const ValidIsoDateSchema = z
+  .string()
+  .regex(ISO_DATE_REGEX, 'Expected YYYY-MM-DD')
+  .refine((v) => toISODate(v) === v, 'Invalid calendar date');
+
 const HistoryQuerySchema = z.object({
   fuel: z.string().max(80).optional().openapi({ description: 'Filter by fuel name substring' }),
   source: z.string().max(40).optional().openapi({ description: 'Filter by distributor source ID' }),
-  from: z
-    .string()
-    .regex(ISO_DATE_REGEX, 'Expected YYYY-MM-DD')
-    .optional()
-    .openapi({ example: '2026-01-01' }),
-  to: z
-    .string()
-    .regex(ISO_DATE_REGEX, 'Expected YYYY-MM-DD')
-    .optional()
-    .openapi({ example: '2026-12-31' }),
+  from: ValidIsoDateSchema.optional().openapi({ example: '2026-01-01' }),
+  to: ValidIsoDateSchema.optional().openapi({ example: '2026-12-31' }),
   limit: z.coerce.number().int().min(1).max(500).default(100),
   offset: z.coerce.number().int().min(0).default(0),
 });
@@ -37,6 +35,10 @@ const getHistoryRoute = createRoute({
     200: {
       description: 'Historical fuel price records',
       content: { 'application/json': { schema: HistoryResponseSchema } },
+    },
+    400: {
+      description: 'Invalid query parameters',
+      content: { 'application/json': { schema: ErrorResponseSchema } },
     },
     501: {
       description: 'Database binding not configured',
@@ -62,6 +64,19 @@ historyRoutes.openapi(getHistoryRoute, async (c) => {
   }
 
   const { fuel, source, from, to, limit, offset } = c.req.valid('query');
+  if (from && to && from > to) {
+    setNoStoreHeaders(c, 'BYPASS');
+    return c.json(
+      {
+        success: false as const,
+        error: {
+          code: 'VALIDATION_ERROR',
+          message: 'Query parameter "from" must be earlier than or equal to "to".',
+        },
+      },
+      400
+    );
+  }
   const rows = await getFuelPriceHistory(db, {
     fuelName: fuel,
     source,
@@ -109,6 +124,10 @@ const getHistoryByFuelRoute = createRoute({
       description: 'Historical fuel price records',
       content: { 'application/json': { schema: HistoryResponseSchema } },
     },
+    400: {
+      description: 'Invalid query parameters',
+      content: { 'application/json': { schema: ErrorResponseSchema } },
+    },
     501: {
       description: 'Database binding not configured',
       content: { 'application/json': { schema: ErrorResponseSchema } },
@@ -134,7 +153,36 @@ historyRoutes.openapi(getHistoryByFuelRoute, async (c) => {
 
   const { fuel_name } = c.req.valid('param');
   const { source, from, to, limit, offset } = c.req.valid('query');
-  const decodedFuel = decodeURIComponent(fuel_name);
+  if (from && to && from > to) {
+    setNoStoreHeaders(c, 'BYPASS');
+    return c.json(
+      {
+        success: false as const,
+        error: {
+          code: 'VALIDATION_ERROR',
+          message: 'Query parameter "from" must be earlier than or equal to "to".',
+        },
+      },
+      400
+    );
+  }
+
+  let decodedFuel: string;
+  try {
+    decodedFuel = decodeURIComponent(fuel_name);
+  } catch {
+    setNoStoreHeaders(c, 'BYPASS');
+    return c.json(
+      {
+        success: false as const,
+        error: {
+          code: 'VALIDATION_ERROR',
+          message: 'Malformed URL encoding in fuel_name parameter.',
+        },
+      },
+      400
+    );
+  }
 
   const rows = await getFuelPriceHistory(db, {
     fuelName: decodedFuel,

@@ -205,22 +205,6 @@
 
   <footer id="site-footer"></footer>
 
-  <script type="module">
-    import { SOURCE_DIRECTORY, EXTERNAL_ICON_SVG, escapeHtml, initShell } from '/js/core.js';
-    document.addEventListener('DOMContentLoaded', () => {
-      initShell('legal');
-      const ul = document.getElementById('legal-sources-list');
-      if (ul) {
-        ul.innerHTML = Object.values(SOURCE_DIRECTORY)
-          .map(
-            (s) => `<li>
-              <strong>${escapeHtml(s.label)}</strong>
-              <a class="source-link" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.url.replace(/^https?:\/\//, ''))}${EXTERNAL_ICON_SVG}</a>
-            </li>`
-          )
-          .join('');
-      }
-    });
-  </script>
+  <script type="module" src="/js/legal.js"></script>
 </body>
 </html>

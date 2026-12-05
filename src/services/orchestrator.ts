@@ -7,7 +7,7 @@ import { insertFuelPricesHistory, pruneFuelPricesHistory } from '../db/repositor
 import { SOURCE_SCRAPERS } from '../scrapers/index.js';
 import { deduplicatePrices, isPlausiblePrice, toCanonicalFuelName } from '../scrapers/utils.js';
 import type { AppBindings, ScraperResult, SourceId } from '../types/index.js';
-import { getCacheStats, getFuelPrices, updateFuelPrices } from './cache.js';
+import { CACHE_TTL_SECONDS, computeCacheStats, getFuelPrices, updateFuelPrices } from './cache.js';
 
 const pendingScrapes = new Map<SourceId, Promise<ScraperResult>>();
 
@@ -129,8 +129,7 @@ export async function ensureSourcesPopulated(
     const data = await getFuelPrices(env.FUEL_CACHE, id);
     if (!data || data.prices.length === 0) return true;
     if (!includeStale) return false;
-    const stats = await getCacheStats(env.FUEL_CACHE, id);
-    return stats.isStale;
+    return computeCacheStats(data.scrapedAt, CACHE_TTL_SECONDS).isStale;
   };
 
   // Step 1: Petrolimex first (populates 3 mirrors as well)

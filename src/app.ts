@@ -1,6 +1,7 @@
 import { OpenAPIHono } from '@hono/zod-openapi';
 import { cors } from 'hono/cors';
 import { secureHeaders } from 'hono/secure-headers';
+import { SOURCE_IDS } from './config/sources.js';
 import { apiSecurityMiddleware } from './middleware/security.js';
 import { adminRoutes } from './routes/admin.js';
 import { fuelRoutes } from './routes/fuel.js';
@@ -30,7 +31,16 @@ export function createApp(): OpenAPIHono<AppEnv> {
     },
   });
 
-  app.use('*', cors());
+  app.use(
+    '*',
+    cors({
+      origin: '*',
+      allowMethods: ['GET', 'POST', 'HEAD', 'OPTIONS'],
+      allowHeaders: ['Authorization', 'Content-Type', 'Accept', 'X-Request-Id'],
+      exposeHeaders: ['X-Cache', 'X-Request-Id', 'Retry-After'],
+      maxAge: 86400,
+    })
+  );
   app.use(
     '*',
     secureHeaders({
@@ -40,15 +50,19 @@ export function createApp(): OpenAPIHono<AppEnv> {
   );
   app.use('/api/*', apiSecurityMiddleware);
 
-  // API discovery root (will be complemented by rebuilt Web UI in Phase 5)
+  // API discovery root (for curl / JSON clients; browsers receive public/index.html via Workers Assets or Node)
   app.get('/', (c) => {
     return c.json({
       name: 'VietFuel API',
       version: '2.0.0',
-      description: 'Fast, lightweight Vietnam retail fuel price REST API (11 distributors, 63 provinces)',
+      description: `Fast, lightweight Vietnam retail fuel price REST API (${SOURCE_IDS.length} distributors, 63 legacy provinces / 34 post-merger)`,
       docs: {
+        web: '/docs',
+        cli: '/cli',
+        markdownVi: '/docs.md',
+        markdownEn: '/docs.en.md',
+        llmsTxt: '/llms.txt',
         openapi: '/openapi.json',
-        cli: 'npm run cli',
       },
       endpoints: {
         health: '/api/v1/health',
@@ -90,14 +104,20 @@ export function createApp(): OpenAPIHono<AppEnv> {
   legacyPublic.route('/', historyRoutes);
   app.route('/api', legacyPublic);
 
+  // Register Bearer Auth security scheme in OpenAPI 3.1 components
+  app.openAPIRegistry.registerComponent('securitySchemes', 'bearerAuth', {
+    type: 'http',
+    scheme: 'bearer',
+    description: 'Admin token required for POST /api/v1/admin/* and ?refresh=1 in production.',
+  });
+
   // OpenAPI 3.1 JSON specification for developers & AI agents
   app.doc31('/openapi.json', {
     openapi: '3.1.0',
     info: {
       title: 'VietFuel API',
       version: '2.0.0',
-      description:
-        'Fast, lightweight Vietnam retail fuel price REST API aggregating 11 official distributors and 63 provinces (Region 1 & Region 2).',
+      description: `Fast, lightweight Vietnam retail fuel price REST API aggregating ${SOURCE_IDS.length} official distributors and 63 legacy provinces (34 post-merger, Region 1 & Region 2).`,
       license: {
         name: 'MIT',
         url: 'https://github.com/TranQui004/vietfuel-api/blob/main/LICENSE',

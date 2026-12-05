@@ -17,21 +17,37 @@ const BLOCKED_UA_PATTERNS = [
 ];
 
 const MAX_PAYLOAD_BYTES = 4096;
+const ADMIN_PATH_RE = /^\/api(?:\/v1)?\/admin\//;
 
 export async function apiSecurityMiddleware(c: Context<AppEnv>, next: Next) {
-  const cl = Number.parseInt(c.req.header('Content-Length') ?? '0', 10);
-  if (!Number.isNaN(cl) && cl > MAX_PAYLOAD_BYTES) {
-    return c.json(
-      {
-        success: false,
-        error: { code: 'PAYLOAD_TOO_LARGE', message: 'Request payload exceeds 4KB limit.' },
-      },
-      413
-    );
+  const requestId = c.req.header('X-Request-Id')?.slice(0, 64) || crypto.randomUUID();
+  c.header('X-Request-Id', requestId);
+
+  const rawCl = c.req.header('Content-Length');
+  if (rawCl !== undefined) {
+    const cl = Number.parseInt(rawCl, 10);
+    if (Number.isNaN(cl) || cl < 0) {
+      return c.json(
+        {
+          success: false,
+          error: { code: 'VALIDATION_ERROR', message: 'Invalid Content-Length header.' },
+        },
+        400
+      );
+    }
+    if (cl > MAX_PAYLOAD_BYTES) {
+      return c.json(
+        {
+          success: false,
+          error: { code: 'PAYLOAD_TOO_LARGE', message: 'Request payload exceeds 4KB limit.' },
+        },
+        413
+      );
+    }
   }
 
   const method = c.req.method.toUpperCase();
-  const isAdminPath = c.req.path.includes('/admin/');
+  const isAdminPath = ADMIN_PATH_RE.test(c.req.path);
   const allowedMethods = isAdminPath ? ['GET', 'POST', 'HEAD', 'OPTIONS'] : ['GET', 'HEAD', 'OPTIONS'];
 
   if (!allowedMethods.includes(method)) {
@@ -62,4 +78,8 @@ export async function apiSecurityMiddleware(c: Context<AppEnv>, next: Next) {
   c.header('X-Content-Type-Options', 'nosniff');
   c.header('X-Frame-Options', 'DENY');
   c.header('Referrer-Policy', 'no-referrer');
+  c.header('Permissions-Policy', 'geolocation=(), microphone=(), camera=()');
+  if (c.req.url.startsWith('https://')) {
+    c.header('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  }
 }

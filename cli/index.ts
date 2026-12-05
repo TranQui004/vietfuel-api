@@ -46,8 +46,9 @@ const C = {
   white: '\x1b[97m',
 };
 
+const CLI_VERSION = '2.0.0';
 const PROD_URL = 'https://vietfuel-api.tranqui.workers.dev';
-const LOCAL_CANDIDATES = ['http://localhost:8787', 'http://localhost:3000'];
+const LOCAL_CANDIDATES = ['http://127.0.0.1:8787', 'http://127.0.0.1:3000'];
 
 // eslint-disable-next-line no-control-regex
 const ANSI_REGEX = /\x1b\[[0-9;]*m/g;
@@ -153,6 +154,8 @@ function parseArgs(argv: string[]): ParsedArgs {
       }
     } else if (arg === '-h') {
       flags.help = true;
+    } else if (arg === '-v') {
+      flags.version = true;
     } else {
       positional.push(arg);
     }
@@ -173,7 +176,7 @@ function formatVnd(value: number | null | undefined): string {
 async function probeEndpoint(baseUrl: string): Promise<boolean> {
   try {
     const res = await fetch(`${baseUrl}/api/v1/health`, {
-      signal: AbortSignal.timeout(1200),
+      signal: AbortSignal.timeout(350),
     });
     return res.ok;
   } catch {
@@ -226,7 +229,7 @@ async function apiRequest<T>(
 
 function printHelp(): void {
   renderHeaderCard(L("VIETFUEL API v2 — CÔNG CỤ DÒNG LỆNH", "VIETFUEL API v2 — TERMINAL CLI"), [
-    [L("Cách dùng", "Usage"), 'npm run cli [-- <command> [args] [options]]'],
+    [L("Cách dùng", "Usage"), 'vietfuel [<command> [args] [options]]'],
     [L("Mặc định", "Default"), L("Tự dò :8787 (Wrangler), :3000 (Node), rồi production", "Auto-detects :8787 (Wrangler), :3000 (Node), or production")],
   ]);
 
@@ -252,7 +255,7 @@ function printHelp(): void {
     )
   );
   console.log(
-    `\n${C.dim}${L("Tùy chọn chung", "Global flags")}: --url <baseUrl>  --token <ADMIN_TOKEN>  --json  --lang vi|en  --help${C.reset}\n`
+    `\n${C.dim}${L("Tùy chọn chung", "Global flags")}: --url <baseUrl>  --token <ADMIN_TOKEN>  --json  --lang vi|en  --version  --help${C.reset}\n`
   );
 }
 
@@ -1031,6 +1034,10 @@ async function runInteractive(baseUrl: string, token?: string): Promise<void> {
 
 async function main(): Promise<void> {
   const { command, positional, flags } = parseArgs(process.argv.slice(2));
+  if (flags.version) {
+    console.log(`vietfuel v${CLI_VERSION}`);
+    return;
+  }
   if (flags.help) {
     printHelp();
     return;

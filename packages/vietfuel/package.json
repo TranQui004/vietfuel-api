@@ -1,0 +1,39 @@
+{
+  "name": "vietfuel",
+  "version": "2.0.0",
+  "description": "Vietnam retail fuel price CLI & interactive terminal dashboard (12 distributors, 63 legacy / 34 post-merger provinces)",
+  "type": "module",
+  "bin": {
+    "vietfuel": "./bin/vietfuel.mjs"
+  },
+  "files": [
+    "bin/vietfuel.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "vietfuel",
+    "vietnam",
+    "fuel",
+    "petrol",
+    "gas",
+    "petrolimex",
+    "pvoil",
+    "xang-dau",
+    "cli"
+  ],
+  "author": "TranQui004",
+  "license": "MIT",
+  "homepage": "https://vietfuel-api.tranqui.workers.dev/cli",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TranQui004/vietfuel-api.git",
+    "directory": "packages/vietfuel"
+  },
+  "bugs": {
+    "url": "https://github.com/TranQui004/vietfuel-api/issues"
+  }
+}

@@ -4,18 +4,26 @@
 
 Bản tiếng Anh: `/cli.en.md`. Tài liệu API đầy đủ: `/docs.md`. Chỉ mục LLM: `/llms.txt`.
 
-## Bắt đầu nhanh
+## Cài đặt & Bắt đầu nhanh
 
 ```bash
+# Cài đặt toàn cục qua npm (0 dependency, Node >= 18)
+npm install -g vietfuel
+
+# Hoặc chạy ngay không cần cài đặt
+npx vietfuel prices
+
 # Mở menu tương tác (mặc định tiếng Việt, tự dò :8787 -> :3000 -> production)
-npm run cli
+vietfuel
 
 # Chuyển sang tiếng Anh
-npm run cli -- --lang en
+vietfuel --lang en
 
 # Chạy lệnh nhanh xuất JSON thô
-npm run cli -- prices --json
+vietfuel prices --json
 ```
+
+> Nếu đang chạy trực tiếp trong kho mã nguồn: dùng `npm run cli -- <lệnh>`.
 
 ## Biến môi trường & Tự nhận diện máy chủ
 

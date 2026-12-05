@@ -4,15 +4,23 @@
 
 Vietnamese version: `/cli.md`. Full API docs: `/docs.en.md`. LLM index: `/llms.txt`.
 
-## Quick Start
+## Install & Quick Start
 
 ```bash
+# Install globally via npm (zero dependencies, Node >= 18)
+npm install -g vietfuel
+
+# Or run directly without installing
+npx vietfuel prices
+
 # Launch interactive menu (auto-detects :8787 -> :3000 -> production)
-npm run cli -- --lang en
+vietfuel --lang en
 
 # One-shot command with raw JSON output
-npm run cli -- prices --json
+vietfuel prices --json
 ```
+
+> When developing inside the repository, you can also run `npm run cli -- <command>`.
 
 ## Environment Variables & Auto-Detection
 

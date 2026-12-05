@@ -124,15 +124,18 @@ function renderCliPage() {
   if (qsMount) {
     renderCodeBlock(
       qsMount,
-      `# ${en ? 'Launch interactive menu (Vietnamese default)' : 'Mở menu tương tác (mặc định tiếng Việt)'}
-npm run cli
+      `# ${en ? 'Install globally via npm (zero dependencies, Node >= 18)' : 'Cài đặt toàn cục qua npm (0 dependency, Node >= 18)'}
+npm install -g vietfuel
 
-# ${en ? 'Switch CLI language to English' : 'Chuyển giao diện CLI sang tiếng Anh'}
-npm run cli -- --lang en
+# ${en ? 'Or run directly without installing' : 'Hoặc chạy ngay không cần cài đặt'}
+npx vietfuel prices
+
+# ${en ? 'Launch interactive menu (Vietnamese default, add --lang en for English)' : 'Mở menu tương tác (mặc định tiếng Việt, thêm --lang en cho tiếng Anh)'}
+vietfuel${en ? ' --lang en' : ''}
 
 # ${en ? 'One-shot command with raw JSON output' : 'Chạy lệnh nhanh xuất JSON thô'}
-npm run cli -- prices --json`,
-      { lang: 'cli', title: en ? 'Quick Start' : 'Bắt đầu nhanh' }
+vietfuel prices --json`,
+      { lang: 'cli', title: en ? 'Install & Quick Start' : 'Cài đặt & Bắt đầu nhanh' }
     );
   }
 

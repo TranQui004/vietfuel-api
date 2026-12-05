@@ -1,18 +1,21 @@
 'use strict';
 
-import { renderJsonBlock } from './components.js';
+import { initMobileTocToggle, mountRailToc, renderCodeBlock, renderJsonBlock } from '../ui/index.js';
 import { copyText, escapeHtml, getLang, initShell, onLangChange } from './core.js';
 
 /**
  * Docs page = rendered view of /docs.md (vi) or /docs.en.md (en).
- * The Markdown file is the single source of truth, so humans and LLMs read identical content.
- * The renderer below covers exactly the subset the docs use: headings, paragraphs, lists,
- * blockquotes, tables, fenced code, inline code, bold, links and bare URLs.
+ * Single source of truth for humans and LLMs, using the shared /ui/ library:
+ * - Syntax-highlighted Code Block & JSON Tree Block
+ * - Shared SVG Rail TOC with scrollable sticky sidebar & mobile drawer
+ * - Compact "Open" dropdown menu grouping raw .md, llms.txt & openapi.json
  */
 
 const ORIGIN = window.location.origin;
 const PROD = 'https://vietfuel-api.tranqui.workers.dev';
+
 let currentMarkdown = '';
+let teardownRailToc = null;
 
 function slugify(text) {
   return text
@@ -26,7 +29,6 @@ function slugify(text) {
 }
 
 function inline(text) {
-  // Protect inline code first so its contents are not parsed further
   const codes = [];
   let out = text.replace(/`([^`]+)`/g, (_, code) => {
     codes.push(`<code>${escapeHtml(code)}</code>`);
@@ -72,6 +74,7 @@ function renderMarkdown(md) {
   const html = [];
   const toc = [];
   const jsonBlocks = [];
+  const codeBlocks = [];
   let i = 0;
 
   while (i < lines.length) {
@@ -91,7 +94,8 @@ function renderMarkdown(md) {
         jsonBlocks.push(text);
         html.push(`<div class="md-json" data-json-index="${jsonBlocks.length - 1}"></div>`);
       } else {
-        html.push(`<pre data-lang="${escapeHtml(lang)}"><code>${escapeHtml(text)}</code></pre>`);
+        codeBlocks.push({ lang: lang || 'text', text });
+        html.push(`<div class="md-code" data-code-index="${codeBlocks.length - 1}"></div>`);
       }
       continue;
     }
@@ -101,7 +105,7 @@ function renderMarkdown(md) {
       const level = heading[1].length;
       const raw = heading[2].trim();
       const id = slugify(raw);
-      if (level >= 2) toc.push({ level, text: raw, id });
+      if (level >= 2) toc.push({ level, depth: level === 3 ? 1 : 0, text: raw, id });
       const methodMatch = raw.match(/^(GET|POST)\s+(.+)$/);
       const content = methodMatch
         ? `<span class="method-badge ${methodMatch[1] === 'POST' ? 'method-post' : 'method-get'}">${methodMatch[1]}</span><code>${escapeHtml(methodMatch[2])}</code>`
@@ -164,7 +168,38 @@ function renderMarkdown(md) {
     html.push(`<p>${inline(para.join(' '))}</p>`);
   }
 
-  return { html: html.join('\n'), toc, jsonBlocks };
+  return { html: html.join('\n'), toc, jsonBlocks, codeBlocks };
+}
+
+function initOpenMenu() {
+  const wrap = document.getElementById('md-open-menu');
+  const trigger = document.getElementById('md-open-trigger');
+  const popover = document.getElementById('md-open-list');
+  if (!wrap || !trigger || !popover) return;
+
+  const setOpen = (open) => {
+    wrap.classList.toggle('is-open', open);
+    trigger.setAttribute('aria-expanded', String(open));
+    popover.hidden = !open;
+  };
+
+  trigger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setOpen(popover.hidden);
+  });
+
+  popover.addEventListener('click', () => setOpen(false));
+
+  document.addEventListener('click', (e) => {
+    if (!wrap.contains(e.target)) setOpen(false);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !popover.hidden) {
+      setOpen(false);
+      trigger.focus();
+    }
+  });
 }
 
 async function loadDocs() {
@@ -173,10 +208,11 @@ async function loadDocs() {
   const body = document.getElementById('md-body');
   const tocEl = document.getElementById('md-toc');
   const rawLink = document.getElementById('md-raw');
-  const label = document.getElementById('md-source-label');
+  const rawPath = document.getElementById('md-raw-path');
 
   if (rawLink) rawLink.setAttribute('href', path);
-  if (label) label.textContent = `${ORIGIN}${path}`;
+  if (rawPath) rawPath.textContent = path;
+
   document.querySelectorAll('.audience-card').forEach((card) => {
     const anchor = card.getAttribute(lang === 'en' ? 'data-anchor-en' : 'data-anchor-vi');
     if (anchor) card.setAttribute('href', `#${anchor}`);
@@ -187,7 +223,7 @@ async function loadDocs() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     currentMarkdown = (await res.text()).replaceAll(PROD, ORIGIN);
 
-    const { html, toc, jsonBlocks } = renderMarkdown(currentMarkdown);
+    const { html, toc, jsonBlocks, codeBlocks } = renderMarkdown(currentMarkdown);
     if (body) body.innerHTML = html;
 
     body?.querySelectorAll('.md-json').forEach((el) => {
@@ -195,13 +231,19 @@ async function loadDocs() {
       renderJsonBlock(el, jsonBlocks[idx] ?? '{}', { label: 'application/json' });
     });
 
+    body?.querySelectorAll('.md-code').forEach((el) => {
+      const idx = Number(el.getAttribute('data-code-index'));
+      const block = codeBlocks[idx];
+      if (block) renderCodeBlock(el, block.text, { lang: block.lang });
+    });
+
     if (tocEl) {
-      tocEl.innerHTML = toc
-        .map(
-          (h) =>
-            `<li><a href="#${h.id}" class="${h.level === 3 ? 'is-sub' : ''}">${escapeHtml(h.text)}</a></li>`
-        )
-        .join('');
+      if (teardownRailToc) teardownRailToc();
+      teardownRailToc = mountRailToc(tocEl, toc, {
+        sidebarEl: document.getElementById('docs-sidebar'),
+        toggleBtn: document.getElementById('docs-toc-toggle'),
+        currentLabelEl: document.getElementById('docs-toc-current'),
+      });
     }
 
     if (window.location.hash) {
@@ -218,6 +260,8 @@ async function loadDocs() {
 
 document.addEventListener('DOMContentLoaded', () => {
   initShell('docs');
+  initOpenMenu();
+  initMobileTocToggle(document.getElementById('docs-sidebar'), document.getElementById('docs-toc-toggle'));
 
   document.getElementById('md-copy')?.addEventListener('click', () => {
     if (currentMarkdown) copyText(currentMarkdown);

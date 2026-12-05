@@ -1,6 +1,6 @@
 # VietFuel API
 
-> JSON REST API for Vietnam retail fuel prices from 11 distributors and 63 provinces, with Region 1 and Region 2 pricing. No API key required. Prices are integer VND per litre; dates are YYYY-MM-DD in Vietnam time (UTC+7).
+> JSON REST API for Vietnam retail fuel prices from 12 distributors and 63 provinces, with Region 1 and Region 2 pricing. No API key required. Prices are integer VND per litre; dates are YYYY-MM-DD in Vietnam time (UTC+7).
 
 Key facts for agents:
 
@@ -14,6 +14,8 @@ Key facts for agents:
 - [Full documentation (English, Markdown)](/docs.en.md): users, developers and AI sections; endpoints, errors, tool definition, prompt template
 - [Full documentation in one file](/llms-full.txt): same content as docs.en.md for single-fetch ingestion
 - [Tài liệu đầy đủ (Tiếng Việt, Markdown)](/docs.md): cùng nội dung bằng tiếng Việt
+- [Terminal CLI documentation (English, Markdown)](/cli.en.md): CLI commands, flags, and verbatim terminal outputs
+- [Tài liệu Terminal CLI (Tiếng Việt, Markdown)](/cli.md): toàn bộ lệnh CLI và kết quả chạy thực tế
 - [OpenAPI 3.1 specification](/openapi.json): machine-readable schema for every endpoint
 
 ## API
@@ -22,7 +24,7 @@ Key facts for agents:
 - [Prices by source](/api/v1/fuel-prices/petrolimex): replace `petrolimex` with any source ID
 - [Prices by province](/api/v1/fuel-prices/province/ha-noi): replace `ha-noi` with any province slug
 - [Provinces](/api/v1/provinces): 63 provinces with `slug` and `region`; filter with `?region=1|2&q=`
-- [Sources](/api/v1/sources): 11 sources with official URLs and cache status
+- [Sources](/api/v1/sources): 12 sources with official URLs and cache status
 - [History](/api/v1/history): stored snapshots; filter with `?fuel=&source=&from=&to=&limit=`
 - [Health](/api/v1/health): system status and storage backends
 

@@ -40,11 +40,8 @@
         <div class="panel" style="display:grid;gap:1rem">
           <form id="pg-form" style="display:grid;gap:0.875rem">
             <div class="request-bar">
-              <label class="sr-only" for="pg-method" data-i18n="pg.methodLabel">Phương thức HTTP</label>
-              <select id="pg-method" style="width:6.5rem;font-family:var(--font-mono);font-weight:700">
-                <option value="GET">GET</option>
-                <option value="POST">POST</option>
-              </select>
+              <span class="sr-only" data-i18n="pg.methodLabel">Phương thức HTTP</span>
+              <div id="pg-method-combobox" class="pg-method-slot"></div>
               <label class="sr-only" for="pg-path" data-i18n="pg.pathLabel">Đường dẫn request</label>
               <input id="pg-path" type="text" value="/api/v1/fuel-prices" spellcheck="false" autocomplete="off">
               <button type="submit" id="pg-send" class="btn btn-primary" data-i18n="pg.send">Gửi request</button>

@@ -3,7 +3,7 @@
 /**
  * VietFuel API v2 — Shared Core Module
  * - Vietnamese (vi) default i18n with instant VI / EN switching
- * - Complete 11-source metadata with official hyperlinks for live price verification
+ * - Complete 12-source metadata with official hyperlinks for live price verification
  * - Shared Header, Footer, Theme toggle, Clipboard helper, and SVG Bar Chart renderer
  */
 
@@ -85,6 +85,13 @@ export const SOURCE_DIRECTORY = {
     url: 'https://giaxanghomnay.com',
     isMirror: false,
   },
+  luatvietnam: {
+    id: 'luatvietnam',
+    label: 'LuatVietnam',
+    shortCode: 'LVN',
+    url: 'https://luatvietnam.vn/bang-gia-xang-dau-hom-nay.html',
+    isMirror: false,
+  },
 };
 
 export const EXTERNAL_ICON_SVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`;
@@ -95,6 +102,7 @@ const DICT = {
     'nav.live': 'Giá trực tiếp',
     'nav.history': 'Lịch sử giá',
     'nav.docs': 'Tài liệu API',
+    'nav.cli': 'CLI',
     'nav.playground': 'Thử API',
     'nav.legal': 'Pháp lý',
     'nav.skip': 'Chuyển đến nội dung chính',
@@ -102,6 +110,7 @@ const DICT = {
     'title.live': "Giá trực tiếp — VietFuel API",
     'title.history': "Lịch sử giá — VietFuel API",
     'title.docs': "Tài liệu API — VietFuel API",
+    'title.cli': "Terminal CLI — VietFuel API",
     'title.playground': "API Playground — VietFuel API",
     'title.legal': "Pháp lý — VietFuel API",
     'aria.theme': "Đổi giao diện sáng/tối",
@@ -111,6 +120,9 @@ const DICT = {
     'aria.zoneMode': "Chọn vùng hiển thị",
     'aria.provList': "Danh sách 63 tỉnh thành",
     'aria.codeTabs': "Ví dụ mã",
+    'aria.backToTop': "Lên đầu trang",
+    'aria.menu': "Mở menu điều hướng",
+    'history.quickRange': "Khoảng thời gian nhanh",
     'common.clearSearch': "Xóa tìm kiếm",
     'common.mirror': "Bản sao",
     'common.unit': "VNĐ/lít",
@@ -133,10 +145,10 @@ const DICT = {
     'common.fuelProduct': 'Mặt hàng nhiên liệu',
     'common.date': 'Ngày áp dụng',
     'common.source': 'Nguồn phân phối',
-    'common.statusHealthy': 'Hệ thống ổn định — 11/11 nguồn sẵn sàng',
+    'common.statusHealthy': 'Hệ thống ổn định — 12/12 nguồn sẵn sàng',
     'common.statusDegraded': 'API trực tuyến — đồng bộ nguồn theo yêu cầu',
     'common.statusError': 'Không kết nối được /api/v1/health',
-    'footer.about': 'REST API cộng đồng mã nguồn mở tổng hợp giá xăng dầu bán lẻ tại Việt Nam từ 11 đơn vị phân phối công khai và 63 tỉnh thành. Chỉ mang tính tham khảo kỹ thuật, không đại diện cho doanh nghiệp hay cơ quan nhà nước.',
+    'footer.about': 'REST API cộng đồng mã nguồn mở tổng hợp giá xăng dầu bán lẻ tại Việt Nam từ 12 đơn vị phân phối công khai và 63 tỉnh thành. Chỉ mang tính tham khảo kỹ thuật, không đại diện cho doanh nghiệp hay cơ quan nhà nước.',
     'footer.explore': 'Khám phá',
     'footer.resources': 'Tài nguyên & Pháp lý',
     'footer.openapi': 'Đặc tả OpenAPI 3.1 (JSON)',
@@ -147,20 +159,21 @@ const DICT = {
 
     // Home
     'home.title': 'API giá xăng dầu Việt Nam nhanh, nhẹ và minh bạch nguồn gốc.',
-    'home.lead': 'Tổng hợp thời gian thực từ 11 đầu mối phân phối và 63 tỉnh thành (Vùng 1 & Vùng 2) qua chuẩn OpenAPI 3.1. Không cần API key — xem trực quan trên Web hoặc truy vấn ngay từ Terminal.',
+    'home.lead': 'Tổng hợp thời gian thực từ 12 đầu mối phân phối và 63 tỉnh thành (Vùng 1 & Vùng 2) qua chuẩn OpenAPI 3.1. Không cần API key — xem trực quan trên Web hoặc truy vấn ngay từ Terminal.',
     'home.ctaLive': 'Xem bảng giá trực tiếp',
     'home.ctaDocs': 'Đọc tài liệu API',
     'home.ctaOpenapi': 'Mở OpenAPI 3.1',
     'home.quickTitle': 'Giá Petrolimex hiện hành',
     'home.quickSub': 'Mốc tham chiếu thị trường chính thức — bấm vào liên kết nguồn để tự kiểm chứng trực tiếp.',
-    'home.quickMore': 'So sánh đủ 11 nguồn →',
+    'home.quickMore': 'So sánh đủ 12 nguồn →',
     'home.metricDate': 'Kỳ điều chỉnh',
     'home.metricSources': 'Nguồn đang hoạt động',
     'home.metricProvinces': 'Tỉnh / Thành phố',
+    'home.metricProvincesNote': '(34 sau sáp nhập)',
     'home.metricTtl': 'Cache TTL còn lại',
     'home.devTitle': 'Dùng theo cách bạn thích: Web, HTTP hay Terminal CLI',
     'home.devSub': 'Mọi endpoint trả JSON chuẩn hóa, hỗ trợ CORS đầy đủ, kèm tiện ích CLI cài sẵn cho dev chuộng dòng lệnh.',
-    'home.sourcesTitle': '11 Nguồn dữ liệu & Liên kết đối chiếu trực tiếp',
+    'home.sourcesTitle': '12 Nguồn dữ liệu & Liên kết đối chiếu trực tiếp',
     'home.sourcesSub': 'Bấm vào từng liên kết bên dưới để mở website chính thức của đơn vị phân phối và kiểm tra độ chính xác của mức giá hiển thị.',
     'home.archTitle': 'Kiến trúc v2.0 — Tối ưu tốc độ & độ tin cậy',
     'home.feat1Title': 'Thuần HTTP & Edge Cache',
@@ -178,15 +191,15 @@ const DICT = {
     'live.reload': 'Tải lại giá',
     'live.chartTitle': 'Biểu đồ so sánh giá Vùng 1 & Vùng 2',
     'live.chartSub': 'Vùng 2 áp dụng cho địa bàn xa cảng/kho đầu mối với mức chênh tối đa 2% theo quy định.',
-    'live.provTitle': 'Tra cứu giá theo 63 Tỉnh / Thành phố',
-    'live.provSub': 'Tìm nhanh theo tên tỉnh hoặc lọc theo phân vùng, kèm đường dẫn đối chiếu trực tiếp trang tỉnh gốc.',
+    'live.provTitle': 'Tra cứu giá theo 63 Tỉnh / Thành phố cũ (34 sau sáp nhập)',
+    'live.provSub': 'Giữ nguyên danh sách 63 tỉnh thành cũ đúng theo bảng phân vùng gốc của ngành xăng dầu (hiện nay sau sáp nhập hành chính là 34 tỉnh/thành). Tìm nhanh theo tên hoặc lọc theo phân vùng.',
     'live.searchLabel': 'Tìm tỉnh',
     'live.searchPh': 'ha-noi, Hồ Chí Minh…',
     'live.zoneLabel': 'Phân vùng',
     'live.zoneAll': 'Tất cả vùng',
     'live.provPromptTitle': 'Chọn một tỉnh / thành phố',
     'live.provPromptDesc': 'Bấm vào bất kỳ tỉnh nào trong danh sách để xem giá bán lẻ hiện tại và liên kết đối chiếu nguồn.',
-    'live.verifyTitle': 'Bảng kiểm chứng trạng thái 11 nguồn phân phối',
+    'live.verifyTitle': 'Bảng kiểm chứng trạng thái 12 nguồn phân phối',
     'live.verifySub': 'Kiểm tra thời điểm thu thập, TTL cache và mở thẳng trang web gốc của từng doanh nghiệp.',
 
     // History
@@ -207,6 +220,14 @@ const DICT = {
     'docs.lead': 'Hướng dẫn tích hợp đầy đủ cho VietFuel API v2.0. Tất cả route công khai /api/v1/* đều giữ tương thích ngược tại /api/*.',
     'docs.tocTitle': 'Mục lục tài liệu',
 
+    // CLI Docs
+    'cli.title': 'Tài liệu Terminal CLI',
+    'cli.lead': 'Tra cứu giá xăng dầu Việt Nam từ 12 đầu mối & 63 tỉnh thành cũ (34 sau sáp nhập) ngay trên dòng lệnh. Hỗ trợ menu tương tác tiếng Việt/Anh, bảng Unicode tự co giãn và cờ --json cho script.',
+    'cli.demoTitle': 'Xem trước kết quả thực tế của từng lệnh CLI',
+    'cli.demoSub': 'Chọn menu tương tác hoặc bất kỳ lệnh nào bên trái để xem đúng cấu trúc bảng Unicode và phản hồi thực tế khi chạy trong terminal.',
+    'cli.refTitle': 'Danh mục lệnh & tùy chọn đầy đủ',
+    'cli.refSub': 'Tất cả lệnh con, cờ toàn cục và biến môi trường được hỗ trợ trong cli/index.ts.',
+
     // Playground
     'pg.title': 'API Playground tương tác',
     'pg.lead': 'Gửi request trực tiếp đến hệ thống, kiểm tra status code, thời gian phản hồi, header X-Cache và sao chép lệnh cURL tương ứng.',
@@ -226,6 +247,7 @@ const DICT = {
     'nav.live': 'Live Prices',
     'nav.history': 'Price History',
     'nav.docs': 'API Docs',
+    'nav.cli': 'CLI',
     'nav.playground': 'Playground',
     'nav.legal': 'Legal',
     'nav.skip': 'Skip to main content',
@@ -233,6 +255,7 @@ const DICT = {
     'title.live': "Live Prices — VietFuel API",
     'title.history': "Price History — VietFuel API",
     'title.docs': "API Documentation — VietFuel API",
+    'title.cli': "Terminal CLI — VietFuel API",
     'title.playground': "API Playground — VietFuel API",
     'title.legal': "Legal — VietFuel API",
     'aria.theme': "Switch light/dark theme",
@@ -242,6 +265,9 @@ const DICT = {
     'aria.zoneMode': "Choose displayed zone",
     'aria.provList': "List of 63 provinces",
     'aria.codeTabs': "Code examples",
+    'aria.backToTop': "Back to top",
+    'aria.menu': "Toggle navigation menu",
+    'history.quickRange': "Quick date range",
     'common.clearSearch': "Clear search",
     'common.mirror': "Mirror",
     'common.unit': "VND/lít",
@@ -264,10 +290,10 @@ const DICT = {
     'common.fuelProduct': 'Fuel product',
     'common.date': 'Effective date',
     'common.source': 'Distributor',
-    'common.statusHealthy': 'All systems operational — 11/11 sources ready',
+    'common.statusHealthy': 'All systems operational — 12/12 sources ready',
     'common.statusDegraded': 'API online — syncing sources on demand',
     'common.statusError': 'Unable to reach /api/v1/health',
-    'footer.about': 'Independent open-source REST API aggregating retail fuel prices in Vietnam from 11 public distributor websites and 63 provinces. Provided strictly for reference; not affiliated with any company or government agency.',
+    'footer.about': 'Independent open-source REST API aggregating retail fuel prices in Vietnam from 12 public distributor websites and 63 provinces. Provided strictly for reference; not affiliated with any company or government agency.',
     'footer.explore': 'Explore',
     'footer.resources': 'Resources & Legal',
     'footer.openapi': 'OpenAPI 3.1 Spec (JSON)',
@@ -278,20 +304,21 @@ const DICT = {
 
     // Home
     'home.title': 'Fast, lightweight Vietnam fuel price API with verifiable sources.',
-    'home.lead': 'Real-time retail prices aggregated from 11 distributors and 63 provinces (Region 1 & Region 2) with OpenAPI 3.1. Zero auth required — inspect on the Web or query straight from your Terminal.',
+    'home.lead': 'Real-time retail prices aggregated from 12 distributors and 63 provinces (Region 1 & Region 2) with OpenAPI 3.1. Zero auth required — inspect on the Web or query straight from your Terminal.',
     'home.ctaLive': 'Open live prices',
     'home.ctaDocs': 'Read API docs',
     'home.ctaOpenapi': 'Open OpenAPI 3.1',
     'home.quickTitle': 'Current Petrolimex benchmark',
     'home.quickSub': 'Primary market benchmark — click the source hyperlink to verify directly on Petrolimex.',
-    'home.quickMore': 'Compare all 11 sources →',
+    'home.quickMore': 'Compare all 12 sources →',
     'home.metricDate': 'Effective date',
     'home.metricSources': 'Active sources',
     'home.metricProvinces': 'Provinces & Cities',
+    'home.metricProvincesNote': '(34 post-merger)',
     'home.metricTtl': 'Cache TTL left',
     'home.devTitle': 'Use your preferred workflow: Web, HTTP, or Terminal CLI',
     'home.devSub': 'Clean JSON responses with CORS enabled plus a built-in CLI dashboard for terminal-first developers.',
-    'home.sourcesTitle': '11 Data Sources & Direct Verification Links',
+    'home.sourcesTitle': '12 Data Sources & Direct Verification Links',
     'home.sourcesSub': 'Click any distributor link below to open its official website and cross-check displayed prices.',
     'home.archTitle': 'v2.0 Architecture — Fast, Lean & Reliable',
     'home.feat1Title': 'Pure HTTP & Edge Cache',
@@ -309,15 +336,15 @@ const DICT = {
     'live.reload': 'Reload prices',
     'live.chartTitle': 'Region 1 vs. Region 2 Price Comparison',
     'live.chartSub': 'Region 2 covers remote areas far from ports/depots with a maximum 2% transport surcharge.',
-    'live.provTitle': '63 Provinces & Cities Lookup',
-    'live.provSub': 'Search by province name or filter by pricing zone, complete with direct source verification links.',
+    'live.provTitle': '63 Legacy Provinces & Cities Lookup (34 post-merger)',
+    'live.provSub': 'Preserves the 63 legacy provincial units used by official fuel-industry Region 1 / 2 tariff lists (following Vietnam’s merger to 34 provinces). Search by name or filter by pricing zone.',
     'live.searchLabel': 'Search',
     'live.searchPh': 'ha-noi, Ho Chi Minh…',
     'live.zoneLabel': 'Zone',
     'live.zoneAll': 'All zones',
     'live.provPromptTitle': 'Select a province or city',
     'live.provPromptDesc': 'Choose any province from the list to inspect its local retail prices and official reference link.',
-    'live.verifyTitle': '11-Source Health & Verification Matrix',
+    'live.verifyTitle': '12-Source Health & Verification Matrix',
     'live.verifySub': 'Inspect scrape timestamps, remaining cache TTL, and open each distributor website directly.',
 
     // History
@@ -337,6 +364,14 @@ const DICT = {
     'docs.title': 'REST API & CLI Documentation',
     'docs.lead': 'Complete integration guide for VietFuel API v2.0. All public /api/v1/* endpoints remain backward-compatible under /api/*.',
     'docs.tocTitle': 'On this page',
+
+    // CLI Docs
+    'cli.title': 'Terminal CLI Documentation',
+    'cli.lead': 'Query Vietnam retail fuel prices across 12 distributors & 63 legacy provinces (34 post-merger) straight from your terminal. Ships with a bilingual interactive menu, responsive Unicode tables, and --json output.',
+    'cli.demoTitle': 'Real CLI Output Preview',
+    'cli.demoSub': 'Pick the interactive menu or any subcommand on the left to inspect the exact Unicode table layout and output produced in your terminal.',
+    'cli.refTitle': 'Complete Commands & Flags Reference',
+    'cli.refSub': 'All subcommands, global flags, and environment variables supported by cli/index.ts.',
 
     // Playground
     'pg.title': 'Interactive API Playground',
@@ -375,6 +410,28 @@ export function setLang(lang) {
   const next = lang === 'en' ? 'en' : 'vi';
   localStorage.setItem('vietfuel-lang', next);
   document.documentElement.lang = next;
+  // Floating Back-to-top button across all pages
+  if (!document.getElementById('back-to-top')) {
+    const btn = document.createElement('button');
+    btn.id = 'back-to-top';
+    btn.type = 'button';
+    btn.className = 'back-to-top';
+    btn.setAttribute('data-i18n-aria-label', 'aria.backToTop');
+    btn.setAttribute('data-i18n-title', 'aria.backToTop');
+    btn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>`;
+    btn.addEventListener('click', () => {
+      const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    });
+    document.body.appendChild(btn);
+
+    const toggleVisibility = () => {
+      btn.classList.toggle('is-visible', window.scrollY > 360);
+    };
+    window.addEventListener('scroll', toggleVisibility, { passive: true });
+    toggleVisibility();
+  }
+
   applyTranslations();
   listeners.forEach((fn) => fn(next));
 }
@@ -486,6 +543,7 @@ export function initShell(activePage) {
     { id: 'live', href: '/live', key: 'nav.live' },
     { id: 'history', href: '/history', key: 'nav.history' },
     { id: 'docs', href: '/docs', key: 'nav.docs' },
+    { id: 'cli', href: '/cli', key: 'nav.cli' },
     { id: 'playground', href: '/playground', key: 'nav.playground' },
     { id: 'legal', href: '/legal', key: 'nav.legal' },
   ];
@@ -518,9 +576,51 @@ export function initShell(activePage) {
             <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
             <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
+          <button id="nav-toggle" type="button" class="btn btn-ghost btn-icon nav-toggle" aria-expanded="false" aria-controls="mobile-nav" data-i18n-aria-label="aria.menu" aria-label="Mở menu điều hướng">
+            <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+            <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
         </div>
       </div>
+      <nav id="mobile-nav" class="mobile-nav" data-i18n-aria-label="aria.mainNav" aria-label="Điều hướng chính" hidden>
+        <div class="container mobile-nav-inner">
+          ${navItems
+            .map(
+              (item) =>
+                `<a href="${item.href}" data-i18n="${item.key}"${item.id === activePage ? ' aria-current="page"' : ''}></a>`
+            )
+            .join('')}
+        </div>
+      </nav>
     `;
+
+    const navToggle = headerHost.querySelector('#nav-toggle');
+    const mobileNav = headerHost.querySelector('#mobile-nav');
+    const setMenuOpen = (open) => {
+      if (!navToggle || !mobileNav) return;
+      navToggle.setAttribute('aria-expanded', String(open));
+      navToggle.classList.toggle('is-open', open);
+      mobileNav.hidden = !open;
+    };
+    navToggle?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setMenuOpen(mobileNav?.hidden ?? true);
+    });
+    mobileNav?.addEventListener('click', (e) => {
+      if (e.target instanceof Element && e.target.closest('a')) setMenuOpen(false);
+    });
+    document.addEventListener('click', (e) => {
+      if (mobileNav && !mobileNav.hidden && !headerHost.contains(e.target)) setMenuOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileNav && !mobileNav.hidden) {
+        setMenuOpen(false);
+        navToggle?.focus();
+      }
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 896 && mobileNav && !mobileNav.hidden) setMenuOpen(false);
+    });
 
     headerHost.querySelectorAll('.lang-btn').forEach((btn) => {
       btn.addEventListener('click', () => setLang(btn.getAttribute('data-lang') || 'vi'));
@@ -553,6 +653,7 @@ export function initShell(activePage) {
               <li><a href="/live" data-i18n="nav.live"></a></li>
               <li><a href="/history" data-i18n="nav.history"></a></li>
               <li><a href="/docs" data-i18n="nav.docs"></a></li>
+              <li><a href="/cli" data-i18n="nav.cli"></a></li>
               <li><a href="/playground" data-i18n="nav.playground"></a></li>
             </ul>
           </div>
@@ -583,6 +684,28 @@ export function initShell(activePage) {
     toast.setAttribute('aria-live', 'polite');
     toast.setAttribute('aria-atomic', 'true');
     document.body.appendChild(toast);
+  }
+
+  // Floating Back-to-top button across all pages
+  if (!document.getElementById('back-to-top')) {
+    const btn = document.createElement('button');
+    btn.id = 'back-to-top';
+    btn.type = 'button';
+    btn.className = 'back-to-top';
+    btn.setAttribute('data-i18n-aria-label', 'aria.backToTop');
+    btn.setAttribute('data-i18n-title', 'aria.backToTop');
+    btn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>`;
+    btn.addEventListener('click', () => {
+      const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    });
+    document.body.appendChild(btn);
+
+    const toggleVisibility = () => {
+      btn.classList.toggle('is-visible', window.scrollY > 360);
+    };
+    window.addEventListener('scroll', toggleVisibility, { passive: true });
+    toggleVisibility();
   }
 
   applyTranslations();

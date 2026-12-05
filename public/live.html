@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="Bảng giá xăng dầu Việt Nam trực tiếp từ 11 đầu mối phân phối và tra cứu 63 tỉnh thành Vùng 1 & Vùng 2, kèm liên kết đối chiếu nguồn gốc.">
+  <meta name="description" content="Bảng giá xăng dầu Việt Nam trực tiếp từ 12 đầu mối phân phối và tra cứu 63 tỉnh thành Vùng 1 & Vùng 2, kèm liên kết đối chiếu nguồn gốc.">
   <meta name="color-scheme" content="light dark">
   <title>Giá trực tiếp — VietFuel API</title>
   <link rel="icon" type="image/webp" href="/vietnam_fuel_api_logo.webp">
@@ -121,12 +121,8 @@
             <input id="prov-search" type="search" data-i18n-placeholder="live.searchPh" placeholder="ha-noi, Hồ Chí Minh…" autocomplete="off">
           </div>
           <div class="field-inline">
-            <label for="prov-region" data-i18n="live.zoneLabel">Phân vùng</label>
-            <select id="prov-region">
-              <option value="" data-i18n="live.zoneAll">Tất cả vùng</option>
-              <option value="1" data-i18n="common.region1">Vùng 1</option>
-              <option value="2" data-i18n="common.region2">Vùng 2</option>
-            </select>
+            <label data-i18n="live.zoneLabel">Phân vùng</label>
+            <div id="prov-region-combobox"></div>
           </div>
         </div>
       </div>
@@ -142,11 +138,11 @@
       </div>
     </section>
 
-    <!-- 11-Source Verification Matrix -->
+    <!-- 12-Source Verification Matrix -->
     <section id="verify" class="section">
       <div class="section-header">
         <div>
-          <h2 data-i18n="live.verifyTitle">Bảng kiểm chứng trạng thái 11 nguồn phân phối</h2>
+          <h2 data-i18n="live.verifyTitle">Bảng kiểm chứng trạng thái 12 nguồn phân phối</h2>
           <p class="section-desc" data-i18n="live.verifySub"></p>
         </div>
       </div>

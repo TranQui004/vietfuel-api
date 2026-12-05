@@ -1,13 +1,15 @@
 'use strict';
 
-import { renderJsonBlock } from './components.js';
+import { createCombobox, renderJsonBlock } from './components.js';
 import { announce, copyText, getLang, initShell, onLangChange, t } from './core.js';
 
 const ORIGIN = window.location.origin;
 let lastResponseText = '';
+let selectedMethod = 'GET';
+let methodCombobox = null;
 
 function buildCurlCommand() {
-  const method = document.getElementById('pg-method')?.value || 'GET';
+  const method = selectedMethod || 'GET';
   const path = document.getElementById('pg-path')?.value?.trim() || '/api/v1/fuel-prices';
   const token = document.getElementById('pg-token')?.value?.trim() || '';
   const url = `${ORIGIN}${path.startsWith('/') ? path : `/${path}`}`;
@@ -20,7 +22,7 @@ function buildCurlCommand() {
 }
 
 async function executeRequest() {
-  const method = document.getElementById('pg-method')?.value || 'GET';
+  const method = selectedMethod || 'GET';
   const rawPath = document.getElementById('pg-path')?.value?.trim() || '/api/v1/fuel-prices';
   const path = rawPath.startsWith('/') ? rawPath : `/${rawPath}`;
   const token = document.getElementById('pg-token')?.value?.trim() || '';
@@ -81,6 +83,18 @@ async function executeRequest() {
 document.addEventListener('DOMContentLoaded', () => {
   initShell('playground');
 
+  methodCombobox = createCombobox(document.getElementById('pg-method-combobox'), {
+    items: [
+      { value: 'GET', label: 'GET', badge: 'READ' },
+      { value: 'POST', label: 'POST', badge: 'ADMIN' },
+    ],
+    value: 'GET',
+    searchPlaceholder: () => (getLang() === 'en' ? 'Method…' : 'Phương thức…'),
+    onChange: (val) => {
+      selectedMethod = val || 'GET';
+    },
+  });
+
   const outEl = document.getElementById('pg-output');
   const renderHint = () =>
     renderJsonBlock(outEl, { hint: t('pg.hint') }, { method: 'GET', label: '/api/v1/fuel-prices' });
@@ -100,7 +114,8 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => {
       const method = btn.getAttribute('data-method') || 'GET';
       const path = btn.getAttribute('data-path') || '/api/v1/fuel-prices';
-      document.getElementById('pg-method').value = method;
+      selectedMethod = method;
+      methodCombobox?.setValue(method, true);
       document.getElementById('pg-path').value = path;
       if (method === 'GET') executeRequest();
     });

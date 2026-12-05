@@ -1,9 +1,9 @@
 'use strict';
 
+import { renderTabbedCodeBlock } from './components.js';
 import { mountApiOrbit } from './orbit.js';
 import {
   SOURCE_DIRECTORY,
-  copyText,
   escapeHtml,
   formatTime,
   formatVnd,
@@ -20,7 +20,7 @@ const ORIGIN = window.location.origin;
 function getSnippets() {
   const en = getLang() === 'en';
   return {
-    curl: `# ${en ? 'Aggregated prices from 11 sources (VND/litre)' : 'Giá tổng hợp từ 11 nguồn (VNĐ/lít)'}
+    curl: `# ${en ? 'Aggregated prices from 12 sources (VND/litre)' : 'Giá tổng hợp từ 12 nguồn (VNĐ/lít)'}
 curl -s ${ORIGIN}/api/v1/fuel-prices | jq '.data[] | {name, region1, region2}'
 
 # ${en ? 'Prices for Hanoi only' : 'Tra cứu riêng tỉnh Hà Nội'}
@@ -52,10 +52,18 @@ let latestHealth = null;
 let latestPlx = null;
 
 function renderCodeTab() {
-  const codeEl = document.getElementById('home-code-output');
-  if (codeEl) codeEl.textContent = (getSnippets()[activeTab] || getSnippets().curl);
-  document.querySelectorAll('.code-tab').forEach((btn) => {
-    btn.setAttribute('aria-selected', String(btn.getAttribute('data-tab') === activeTab));
+  const mount = document.getElementById('home-code-mount');
+  if (!mount) return;
+  const snippets = getSnippets();
+  const tabs = [
+    { id: 'curl', label: 'cURL', lang: 'curl', code: snippets.curl },
+    { id: 'cli', label: 'Terminal CLI', lang: 'cli', code: snippets.cli },
+    { id: 'js', label: 'JavaScript', lang: 'js', code: snippets.js },
+    { id: 'python', label: 'Python', lang: 'python', code: snippets.python },
+  ];
+  renderTabbedCodeBlock(mount, tabs, activeTab, (nextId) => {
+    activeTab = nextId;
+    renderCodeTab();
   });
 }
 
@@ -69,24 +77,66 @@ function renderStatus() {
   text.textContent = healthy ? t('common.statusHealthy') : t('common.statusDegraded');
 }
 
+function fuelTone(name) {
+  const n = String(name || '').toLowerCase();
+  if (n.includes('95')) return 'ron95';
+  if (n.includes('92')) return 'ron92';
+  if (n.includes('do') || n.includes('diesel')) return 'diesel';
+  return 'kero';
+}
+
 function renderQuickTable() {
-  const tbody = document.getElementById('home-quick-tbody');
+  const host = document.getElementById('home-quick-chart');
   const linkEl = document.getElementById('quick-source-link');
   const dateEl = document.getElementById('home-quick-date');
   if (linkEl) linkEl.innerHTML = sourceLinkHtml('petrolimex', 'petrolimex.com.vn');
 
-  if (!tbody || !latestPlx) return;
+  if (!host || !latestPlx) return;
   const { meta, data } = latestPlx;
-  tbody.innerHTML = (data || [])
-    .slice(0, 6)
-    .map(
-      (item) => `<tr>
-        <td><strong>${escapeHtml(item.name)}</strong></td>
-        <td class="num">${formatVnd(item.region1)}</td>
-        <td class="num">${formatVnd(item.region2)}</td>
-      </tr>`
-    )
-    .join('');
+  const items = (data || []).filter((i) => typeof (i.region1 ?? i.price) === 'number').slice(0, 6);
+  const lang = getLang();
+
+  if (items.length === 0) {
+    host.innerHTML = `<p class="empty-cell">${escapeHtml(lang === 'en' ? 'No price data yet.' : 'Chưa có dữ liệu giá.')}</p>`;
+    return;
+  }
+
+  const vals = items.flatMap((i) => [i.region1, i.region2, i.price].filter((v) => typeof v === 'number' && v > 0));
+  const minVal = Math.min(...vals);
+  const maxVal = Math.max(...vals);
+  const floor = Math.max(0, Math.floor((minVal * 0.88) / 1000) * 1000);
+  const ceil = Math.ceil((maxVal * 1.02) / 1000) * 1000;
+  const span = Math.max(1000, ceil - floor);
+  const pct = (v) => Math.max(8, Math.min(100, ((v - floor) / span) * 100));
+
+  host.innerHTML = `
+    <div class="hfc-legend">
+      <span class="hfc-leg-item"><i class="hfc-swatch is-v1"></i>V1</span>
+      <span class="hfc-leg-item"><i class="hfc-swatch is-v2"></i>V2</span>
+      <span class="hfc-leg-unit">${escapeHtml(t('common.unit'))}</span>
+    </div>
+    <div class="hfc-list">
+      ${items
+        .map((item) => {
+          const v1 = item.region1 ?? item.price;
+          const v2 = item.region2;
+          const tone = fuelTone(item.name);
+          const p1 = pct(v1);
+          const p2 = typeof v2 === 'number' ? pct(v2) : p1;
+          return `<div class="hfc-row" data-tone="${tone}">
+            <span class="hfc-name"><i class="hfc-dot"></i><span>${escapeHtml(item.name)}</span></span>
+            <div class="hfc-track" aria-hidden="true">
+              ${typeof v2 === 'number' ? `<div class="hfc-fill is-v2" style="width:${p2.toFixed(1)}%"></div>` : ''}
+              <div class="hfc-fill is-v1" style="width:${p1.toFixed(1)}%"></div>
+            </div>
+            <span class="hfc-prices tabular">
+              <strong>${formatVnd(v1)}</strong>${typeof v2 === 'number' ? `<span class="hfc-v2">/${formatVnd(v2)}</span>` : ''}
+            </span>
+          </div>`;
+        })
+        .join('')}
+    </div>
+  `;
 
   const dateLabel = meta.priceDateDisplay || meta.priceDate || 'N/A';
   if (dateEl) {
@@ -175,17 +225,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initShell('home');
   mountApiOrbit(document.getElementById('api-orbit-mount'));
   renderCodeTab();
-
-  document.querySelectorAll('.code-tab').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activeTab = btn.getAttribute('data-tab') || 'curl';
-      renderCodeTab();
-    });
-  });
-
-  document.getElementById('home-copy-code')?.addEventListener('click', () => {
-    copyText((getSnippets()[activeTab] || getSnippets().curl));
-  });
 
   onLangChange(() => {
     renderCodeTab();

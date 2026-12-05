@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Tài liệu Terminal CLI của VietFuel API v2 — kết quả chạy thực tế đầy đủ từng lệnh, menu tương tác 1–7, bộ lọc và xuất JSON.">
+  <meta name="color-scheme" content="light dark">
+  <title>Terminal CLI — VietFuel API</title>
+  <link rel="icon" type="image/webp" href="/vietnam_fuel_api_logo.webp">
+  <link rel="alternate" type="text/markdown" href="/cli.md" title="Tài liệu CLI (Markdown, Tiếng Việt)">
+  <link rel="alternate" type="text/markdown" href="/cli.en.md" title="CLI Documentation (Markdown, English)">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main id="main-content" class="container">
+    <section class="page-hero" style="padding-block-end:1rem">
+      <h1 data-i18n="cli.title">Tài liệu Terminal CLI</h1>
+      <p class="lead" data-i18n="cli.lead">Tra cứu giá xăng dầu Việt Nam từ 12 đầu mối &amp; 63 tỉnh thành cũ (34 sau sáp nhập) ngay trên dòng lệnh. Hỗ trợ menu tương tác tiếng Việt/Anh, bảng Unicode tự co giãn và cờ --json cho script.</p>
+      <div class="md-toolbar" style="margin-block-end:0.875rem">
+        <div class="md-toolbar-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="cli-copy-md">
+            <span data-lang-only="vi">Sao chép Markdown cho LLM</span><span data-lang-only="en" hidden>Copy Markdown for LLM</span>
+          </button>
+          <div class="open-menu" id="cli-open-menu">
+            <button
+              type="button"
+              class="btn btn-subtle btn-sm open-menu-trigger"
+              id="cli-open-trigger"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls="cli-open-list"
+            >
+              <span data-lang-only="vi">Mở</span><span data-lang-only="en" hidden>Open</span>
+              <svg class="cb-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="open-menu-popover" id="cli-open-list" role="menu" hidden>
+              <a class="open-menu-item" role="menuitem" id="cli-raw-md" href="/cli.md" target="_blank" rel="noopener noreferrer">
+                <span class="open-menu-item-title">
+                  <span data-lang-only="vi">Bản CLI Markdown thô</span><span data-lang-only="en" hidden>Raw CLI Markdown</span>
+                </span>
+                <span class="open-menu-item-meta" id="cli-raw-path">/cli.md</span>
+              </a>
+              <a class="open-menu-item" role="menuitem" href="/llms.txt" target="_blank" rel="noopener noreferrer">
+                <span class="open-menu-item-title">llms.txt</span>
+                <span class="open-menu-item-meta" data-lang-only="vi">Chỉ mục ngắn cho LLM</span>
+                <span class="open-menu-item-meta" data-lang-only="en" hidden>LLM discovery index</span>
+              </a>
+              <a class="open-menu-item" role="menuitem" href="/openapi.json" target="_blank" rel="noopener noreferrer">
+                <span class="open-menu-item-title">openapi.json</span>
+                <span class="open-menu-item-meta" data-lang-only="vi">Đặc tả OpenAPI 3.1</span>
+                <span class="open-menu-item-meta" data-lang-only="en" hidden>OpenAPI 3.1 spec</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="cli-quickstart"></div>
+    </section>
+
+    <div class="docs-layout" style="padding-block-start:0.5rem">
+      <aside class="docs-sidebar" id="cli-sidebar">
+        <nav class="rail-toc" data-i18n-aria-label="cli.demoTitle" aria-label="Mục lục lệnh CLI">
+          <button type="button" class="docs-toc-toggle" id="cli-toc-toggle" aria-expanded="false" aria-controls="cli-toc-list">
+            <span class="docs-toc-toggle-left">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+                <path d="M2 4h12M2 8h8M2 12h10" />
+              </svg>
+              <span data-i18n="docs.tocTitle">Mục lục tài liệu</span>
+              <span class="docs-toc-current" id="cli-toc-current"></span>
+            </span>
+            <svg class="cb-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <p class="rail-toc-title">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+              <path d="M2 4h12M2 8h8M2 12h10" />
+            </svg>
+            <span data-i18n="docs.tocTitle">Mục lục tài liệu</span>
+          </p>
+          <ul class="rail-toc-list" id="cli-toc-list"></ul>
+        </nav>
+      </aside>
+
+      <div class="cli-scroll-stack">
+        <!-- All real CLI outputs stacked for effortless scrolling -->
+        <div id="cli-sections-mount" class="cli-sections"></div>
+
+        <!-- Complete Reference Table -->
+        <section class="cli-section panel" id="cli-ref">
+          <h2 data-i18n="cli.refTitle" style="margin-top:0">Danh mục lệnh &amp; tùy chọn đầy đủ</h2>
+          <p class="section-desc" data-i18n="cli.refSub">Tất cả lệnh con, cờ toàn cục và biến môi trường được hỗ trợ trong cli/index.ts.</p>
+
+          <div class="table-frame" style="margin-block-start:0.875rem">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col" data-lang-only="vi">Lệnh / Menu</th>
+                  <th scope="col" data-lang-only="en" hidden>Command / Menu</th>
+                  <th scope="col" data-lang-only="vi">Tùy chọn đi kèm</th>
+                  <th scope="col" data-lang-only="en" hidden>Flags</th>
+                  <th scope="col" data-lang-only="vi">Mô tả</th>
+                  <th scope="col" data-lang-only="en" hidden>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>npm run cli</code></td>
+                  <td><code>--lang vi|en</code>, <code>--url</code></td>
+                  <td style="white-space:normal">
+                    <span data-lang-only="vi">Mở menu tương tác đánh số (1–7), có bộ chọn tìm kiếm đầu mối &amp; tỉnh thành.</span>
+                    <span data-lang-only="en" hidden>Launch interactive numbered menu (1–7) with searchable distributor &amp; province pickers.</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>prices</code> <span class="badge">1</span></td>
+                  <td><code>--zone both|1|2</code>, <code>--json</code></td>
+                  <td style="white-space:normal">
+                    <span data-lang-only="vi">So sánh giá bán lẻ từ cả 12 nguồn, tự chia nhóm cột vừa độ rộng terminal.</span>
+                    <span data-lang-only="en" hidden>Compare retail prices across all 12 sources, auto-chunked to terminal width.</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>source &lt;id&gt;</code> <span class="badge">2</span></td>
+                  <td><code>--json</code></td>
+                  <td style="white-space:normal">
+                    <span data-lang-only="vi">Xem chi tiết giá của 1 đầu mối (<code>petrolimex</code>, <code>pvoil</code>, <code>luatvietnam</code>…).</span>
+                    <span data-lang-only="en" hidden>Inspect prices for one distributor (<code>petrolimex</code>, <code>pvoil</code>, <code>luatvietnam</code>…).</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>province &lt;slug&gt;</code> <span class="badge">3</span></td>
+                  <td><code>--json</code></td>
+                  <td style="white-space:normal">
+                    <span data-lang-only="vi">Tra cứu giá bán lẻ tại một trong 63 tỉnh thành cũ (<code>ha-noi</code>, <code>ho-chi-minh</code>…).</span>
+                    <span data-lang-only="en" hidden>Look up retail prices for any of the 63 legacy provinces (<code>ha-noi</code>, <code>ho-chi-minh</code>…).</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>provinces</code> <span class="badge">4</span></td>
+                  <td><code>--region 1|2</code>, <code>--q &lt;text&gt;</code></td>
+                  <td style="white-space:normal">
+                    <span data-lang-only="vi">Liệt kê 63 tỉnh thành cũ (34 sau sáp nhập) kèm mã slug và phân vùng V1/V2.</span>
+                    <span data-lang-only="en" hidden>List all 63 legacy provinces (34 post-merger) with slugs and V1/V2 zone tags.</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>history</code> <span class="badge">5</span></td>
+                  <td><code>--fuel</code>, <code>--source</code>, <code>--from</code>, <code>--to</code>, <code>--limit</code></td>
+                  <td style="white-space:normal">
+                    <span data-lang-only="vi">Truy vấn lịch sử giá 90 ngày từ Cloudflare D1 / SQLite theo bộ lọc.</span>
+                    <span data-lang-only="en" hidden>Query 90-day price history from Cloudflare D1 / SQLite with filters.</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>health</code> <span class="badge">6</span></td>
+                  <td><code>--json</code></td>
+                  <td style="white-space:normal">
+                    <span data-lang-only="vi">Kiểm tra tình trạng hệ thống, storage đang dùng và TTL cache của 12 nguồn.</span>
+                    <span data-lang-only="en" hidden>Inspect API health, active storage backends, and per-source cache TTLs.</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>scrape [source]</code> <span class="badge">7</span></td>
+                  <td><code>--token</code>, <code>clear-cache</code></td>
+                  <td style="white-space:normal">
+                    <span data-lang-only="vi">Kích hoạt cào mới ngay hoặc xóa cache KV (cần <code>ADMIN_TOKEN</code> ở production).</span>
+                    <span data-lang-only="en" hidden>Trigger immediate scraping or clear KV cache (requires <code>ADMIN_TOKEN</code> in production).</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Environment variables -->
+        <section class="cli-section" id="cli-env">
+          <div class="grid-3">
+            <article class="card">
+              <h3><code>VIETFUEL_API_URL</code></h3>
+              <p class="section-desc" data-lang-only="vi">Ghi đè địa chỉ API đích. Mặc định tự dò: <code>localhost:8787</code> → <code>localhost:3000</code> → production.</p>
+              <p class="section-desc" data-lang-only="en" hidden>Override target API base URL. Defaults to probing <code>localhost:8787</code> → <code>localhost:3000</code> → production.</p>
+            </article>
+            <article class="card">
+              <h3><code>VIETFUEL_LANG</code></h3>
+              <p class="section-desc" data-lang-only="vi">Ngôn ngữ giao diện CLI: <code>vi</code> (mặc định) hoặc <code>en</code>. Có thể ghi đè qua <code>--lang en</code>.</p>
+              <p class="section-desc" data-lang-only="en" hidden>CLI language: <code>vi</code> (default) or <code>en</code>. Override per command with <code>--lang en</code>.</p>
+            </article>
+            <article class="card">
+              <h3><code>ADMIN_TOKEN</code></h3>
+              <p class="section-desc" data-lang-only="vi">Bearer token cho lệnh quản trị ở production. Ở local Wrangler (<code>npm run dev</code>), endpoint quản trị được mở sẵn.</p>
+              <p class="section-desc" data-lang-only="en" hidden>Bearer token for admin commands in production. Local Wrangler dev (<code>npm run dev</code>) allows admin calls without a token.</p>
+            </article>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module" src="/js/cli-docs.js"></script>
+</body>
+</html>

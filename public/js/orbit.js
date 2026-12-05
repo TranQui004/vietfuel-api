@@ -37,6 +37,7 @@ const DISTRIBUTORS = [
   { id: 'petrotimes', short: 'PTT', name: 'Petro Times', color: '#7C3AED', logo: '/brand/petrotimes.png', url: 'https://petrotimesgroup.com' },
   { id: 'webgia', short: 'WEG', name: 'WebGia', nameEn: 'WebGia (Petrolimex mirror)', nameVi: 'WebGia (bản sao Petrolimex)', color: '#059669', url: 'https://webgia.com/gia-xang-dau/petrolimex/' },
   { id: 'giaxanghomnay', short: 'GXH', name: 'GiaXangHomNay', nameEn: 'GiaXangHomNay (63 provinces)', nameVi: 'GiaXangHomNay (63 tỉnh thành)', color: '#EA580C', icon: { path: GXH_ICON_PATH, fill: '#073871' }, url: 'https://giaxanghomnay.com' },
+  { id: 'luatvietnam', short: 'LVN', name: 'LuatVietnam', nameEn: 'LuatVietnam (adjusted retail)', nameVi: 'LuatVietnam (giá điều chỉnh)', color: '#1D4ED8', logo: '/brand/luatvietnam.svg', wide: true, url: 'https://luatvietnam.vn/bang-gia-xang-dau-hom-nay.html' },
 ];
 
 /** Mark drawn inside a 64x64 tile centred on (0,0); a white plate keeps every logo legible in dark mode. */
@@ -112,8 +113,8 @@ export function mountApiOrbit(container) {
     container.setAttribute(
       'aria-label',
       en
-        ? 'Interactive API flow: 8 Vietnamese fuel distributors streaming live data into VietFuel Edge Hub. Click a tile to open its prices; drag or use arrow keys to rotate.'
-        : 'Minh họa luồng API tương tác: 8 nguồn xăng dầu Việt Nam truyền dữ liệu về lõi VietFuel Edge Hub. Bấm vào ô để xem giá; kéo ngang hoặc dùng phím mũi tên để xoay.'
+        ? 'Interactive API flow: 9 independent Vietnamese fuel distributors (12 total sources) streaming live data into VietFuel Edge Hub. Click a tile to open its prices; drag or use arrow keys to rotate.'
+        : 'Minh họa luồng API tương tác: 9 đầu mối độc lập (tổng 12 nguồn) truyền dữ liệu về lõi VietFuel Edge Hub. Bấm vào ô để xem giá; kéo ngang hoặc dùng phím mũi tên để xoay.'
     );
     const h = container.querySelector('.orbit-hint');
     if (h) h.textContent = en ? 'Click a tile to open it · drag or press ← → to rotate' : 'Bấm vào ô để mở · kéo ngang hoặc dùng phím ← → để xoay';
@@ -166,15 +167,24 @@ export function mountApiOrbit(container) {
   svg.appendChild(svgEl('ellipse', { fill: 'none', stroke: 'var(--orb-accent)', 'stroke-opacity': '0.14', 'stroke-width': '1', cx: CX, cy: CY, rx: R * 0.38, ry: R * 0.38 * FLAT }));
   svg.appendChild(svgEl('path', { fill: `url(#${uid}-band)`, 'fill-rule': 'evenodd', d: `${ovalPath(R + 22)} ${ovalPath(R - 22)}` }));
 
-  // Central VietFuel Edge Hub
+  // Central VietFuel Edge Hub (slanted base disc + crisp un-squashed VietFuel API logo)
   const hubGroup = svgEl('g', { transform: `translate(${CX} ${CY}) scale(1 ${LEAN})` });
   hubGroup.innerHTML = `
     <circle r="${HUB_R + 14}" fill="none" stroke="var(--orb-halo)" stroke-width="1" />
     <circle r="${HUB_R}" fill="var(--orb-chip)" stroke="var(--orb-halo)" stroke-width="1" filter="url(#${uid}-lift)" />
-    <path d="M0 -15 L10 -3 A13 13 0 1 1 -10 -3 Z" fill="var(--orb-accent)" />
-    <circle cx="0" cy="4" r="3.5" fill="var(--orb-chip)" />
   `;
   svg.appendChild(hubGroup);
+
+  const hubLogo = svgEl('image', {
+    href: '/vietnam_fuel_api_logo.webp',
+    x: CX - 26,
+    y: CY - 28,
+    width: '52',
+    height: '52',
+    preserveAspectRatio: 'xMidYMid meet',
+    filter: `url(#${uid}-lift)`,
+  });
+  svg.appendChild(hubLogo);
 
   // Subtle caption under hub
   const hubCaption = svgEl('text', {
@@ -327,8 +337,18 @@ export function mountApiOrbit(container) {
     updateTip(hoveredNode);
   }
 
-  // Pointer drag + inertia glide
+  // Pointer drag + inertia glide + reliable hover-leave cleanup
   const perPx = () => 180 / Math.max(240, container.clientWidth || 760);
+  const clearHover = () => {
+    if (hoveredIdx !== null || !tip.hidden) {
+      hoveredIdx = null;
+      updateTip(null);
+    }
+  };
+
+  container.addEventListener('pointerleave', clearHover);
+  container.addEventListener('pointercancel', clearHover);
+  window.addEventListener('blur', clearHover);
 
   container.addEventListener('pointerdown', (e) => {
     if (e.button !== 0) return;
@@ -348,7 +368,11 @@ export function mountApiOrbit(container) {
   });
 
   container.addEventListener('pointermove', (e) => {
-    if (!dragState) return;
+    if (!dragState) {
+      const hit = e.target instanceof Element ? e.target.closest('[data-source]') : null;
+      if (!hit) clearHover();
+      return;
+    }
     if (!dragState.moved && Math.abs(e.clientX - dragState.startX) > 4) {
       dragState.moved = true;
       if (!dragState.captured) {

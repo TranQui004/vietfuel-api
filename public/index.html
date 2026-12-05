@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="VietFuel API v2 — REST API giá xăng dầu Việt Nam thời gian thực từ 11 đầu mối phân phối và 63 tỉnh thành (Vùng 1 & Vùng 2).">
+  <meta name="description" content="VietFuel API v2 — REST API giá xăng dầu Việt Nam thời gian thực từ 12 đầu mối phân phối và 63 tỉnh thành (Vùng 1 & Vùng 2).">
   <meta name="color-scheme" content="light dark">
   <title>VietFuel API — API Giá Xăng Dầu Việt Nam</title>
   <link rel="icon" type="image/webp" href="/vietnam_fuel_api_logo.webp">
@@ -30,31 +30,20 @@
           </div>
         </div>
 
-        <aside class="panel" aria-labelledby="quick-prices-heading">
-          <div class="section-header" style="margin-block-end:0.875rem">
+        <aside class="panel hero-chart-panel" aria-labelledby="quick-prices-heading">
+          <div class="section-header" style="margin-block-end:0.75rem">
             <div>
               <h2 id="quick-prices-heading" style="font-size:1.125rem" data-i18n="home.quickTitle">Giá Petrolimex hiện hành</h2>
               <p class="muted" id="quick-source-meta" style="margin:0.25rem 0 0" data-i18n="home.quickSub"></p>
             </div>
             <span id="quick-source-link"></span>
           </div>
-          <div class="table-frame">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th scope="col" data-i18n="common.fuelProduct">Mặt hàng nhiên liệu</th>
-                  <th scope="col" class="num" data-i18n="common.region1">Vùng 1</th>
-                  <th scope="col" class="num" data-i18n="common.region2">Vùng 2</th>
-                </tr>
-              </thead>
-              <tbody id="home-quick-tbody">
-                <tr><td colspan="3" class="empty-cell" data-i18n="common.loading">Đang tải dữ liệu…</td></tr>
-              </tbody>
-            </table>
+          <div id="home-quick-chart" class="hero-fuel-chart">
+            <p class="empty-cell" data-i18n="common.loading">Đang tải dữ liệu…</p>
           </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-block-start:0.75rem;flex-wrap:wrap;gap:0.5rem">
+          <div class="hero-chart-foot">
             <span class="muted tabular" id="home-quick-date">—</span>
-            <a href="/live" style="font-size:0.875rem;font-weight:600" data-i18n="home.quickMore">So sánh đủ 11 nguồn →</a>
+            <a href="/live" style="font-size:0.875rem;font-weight:600" data-i18n="home.quickMore">So sánh đủ 12 nguồn →</a>
           </div>
         </aside>
       </div>
@@ -70,7 +59,7 @@
         </div>
         <div class="card-sm metric-card">
           <dt data-i18n="home.metricProvinces">Tỉnh / Thành phố</dt>
-          <dd class="tabular">63</dd>
+          <dd class="tabular">63 <small class="metric-note" data-i18n="home.metricProvincesNote">(34 sau sáp nhập)</small></dd>
         </div>
         <div class="card-sm metric-card">
           <dt data-i18n="home.metricTtl">Cache TTL còn lại</dt>
@@ -87,8 +76,8 @@
             <span data-lang-only="vi">Luồng tổng hợp dữ liệu thời gian thực</span>
             <span data-lang-only="en" hidden>Real-Time Multi-Source API Flow</span>
           </h2>
-          <p class="section-desc" data-lang-only="vi">8 đầu mối độc lập (+3 mirror Petrolimex) đổ dữ liệu song song về lõi <strong>VietFuel Edge Hub</strong> (Cloudflare KV + D1), tự động chuẩn hóa và phục vụ tức thì qua REST API, Web và CLI. Bấm vào bất kỳ nguồn nào trên vòng quỹ đạo để xem giá chi tiết.</p>
-          <p class="section-desc" data-lang-only="en" hidden>8 independent distributors (+3 Petrolimex mirrors) stream concurrently into the <strong>VietFuel Edge Hub</strong> (Cloudflare KV + D1), serving normalized prices instantly over REST, Web, and CLI. Click any tile on the rim to inspect its live prices.</p>
+          <p class="section-desc" data-lang-only="vi">9 đầu mối độc lập (+3 mirror Petrolimex, tổng 12 nguồn) đổ dữ liệu song song về lõi <strong>VietFuel Edge Hub</strong> (Cloudflare KV + D1), tự động chuẩn hóa và phục vụ tức thì qua REST API, Web và CLI. Bấm vào bất kỳ nguồn nào trên vòng quỹ đạo để xem giá chi tiết.</p>
+          <p class="section-desc" data-lang-only="en" hidden>9 independent distributors (+3 Petrolimex mirrors, 12 sources total) stream concurrently into the <strong>VietFuel Edge Hub</strong> (Cloudflare KV + D1), serving normalized prices instantly over REST, Web, and CLI. Click any tile on the rim to inspect its live prices.</p>
         </div>
       </div>
       <div id="api-orbit-mount"></div>
@@ -103,30 +92,19 @@
         </div>
         <div class="section-actions">
           <a class="btn btn-subtle" href="/playground" data-i18n="nav.playground">Thử API</a>
-          <a class="btn btn-subtle" href="/docs#cli" data-lang-only="vi">Xem hướng dẫn CLI</a>
-          <a class="btn btn-subtle" href="/docs#cli" data-lang-only="en" hidden>Read CLI guide</a>
+          <a class="btn btn-subtle" href="/cli" data-lang-only="vi">Xem hướng dẫn CLI</a>
+          <a class="btn btn-subtle" href="/cli" data-lang-only="en" hidden>Read CLI guide</a>
         </div>
       </div>
 
-      <div class="code-box">
-        <div class="code-box-head">
-          <div class="code-tabs" role="tablist" data-i18n-aria-label="aria.codeTabs" aria-label="Ví dụ mã">
-            <button type="button" class="code-tab" role="tab" data-tab="curl" aria-selected="true">cURL</button>
-            <button type="button" class="code-tab" role="tab" data-tab="cli" aria-selected="false">Terminal CLI</button>
-            <button type="button" class="code-tab" role="tab" data-tab="js" aria-selected="false">JavaScript</button>
-            <button type="button" class="code-tab" role="tab" data-tab="python" aria-selected="false">Python</button>
-          </div>
-          <button type="button" class="btn btn-subtle btn-sm" id="home-copy-code" data-i18n="common.copy">Sao chép</button>
-        </div>
-        <pre><code id="home-code-output"></code></pre>
-      </div>
+      <div id="home-code-mount"></div>
     </section>
 
-    <!-- 11 Official Sources & Direct Verification Hyperlinks -->
+    <!-- 12 Official Sources & Direct Verification Hyperlinks -->
     <section class="section">
       <div class="section-header">
         <div>
-          <h2 data-i18n="home.sourcesTitle">11 Nguồn dữ liệu &amp; Liên kết đối chiếu trực tiếp</h2>
+          <h2 data-i18n="home.sourcesTitle">12 Nguồn dữ liệu &amp; Liên kết đối chiếu trực tiếp</h2>
           <p class="section-desc" data-i18n="home.sourcesSub"></p>
         </div>
         <a class="btn btn-subtle" href="/live#verify" data-lang-only="vi">Xem bảng chi tiết</a>

@@ -14,7 +14,7 @@ flowchart LR
   App --> Orch["Scrape Orchestrator (src/services/orchestrator.ts)"]
   Cron["Scheduled Cron Trigger"] --> Orch
   Orch --> Http["HTTP Client (Timeout + Retry)"]
-  Http --> Upstreams["8 Distributor Sites + 3 PLX Mirrors"]
+  Http --> Upstreams["9 Distributor Sites + 3 PLX Mirrors"]
 ```
 
 ## Runtime Adapters
@@ -33,7 +33,7 @@ flowchart LR
 2. **Cache Stampede Protection:** `src/services/orchestrator.ts` tracks in-flight scrapes per source in `pendingScrapes`. Concurrent cache misses share a single upstream request.
 3. **Price Sanity & Canonicalization:** `src/scrapers/utils.ts` rejects implausible prices (`<= 1,000` or `> 500,000` VND/litre) and normalizes synonymous distributor labels via `toCanonicalFuelName`. Cache keys are versioned (`fuel:v2:`), and `src/db/repository.ts` upserts clean values while pruning legacy corrupt rows.
 4. **Petrolimex Mirror Sync:** Petrolimex is scraped first via its VIEApps CMS JSON API (with GiaXangHomNay and WebGia fallbacks) and cloned to its 3 regional mirrors (`kv2_petrolimex`, `saigon_petrolimex`, `vungtau_petrolimex`).
-5. **Parallel Secondary Scrapers:** Remaining independent sources (`pvoil`, `mipec`, `comeco`, `saigonpetro`, `petrotimes`, `webgia`, `giaxanghomnay`) run concurrently via `Promise.allSettled`.
+5. **Parallel Secondary Scrapers:** Remaining independent sources (`pvoil`, `mipec`, `comeco`, `saigonpetro`, `petrotimes`, `webgia`, `giaxanghomnay`, `luatvietnam`) run concurrently via `Promise.allSettled`.
 6. **Vietnam Timezone (UTC+7):** All effective date normalization and 90-day history retention cutoffs evaluate against `Asia/Ho_Chi_Minh` (`UTC+7`) with 35-day holiday tolerance.
 7. **Stale Fallback:** When an upstream distributor is temporarily unreachable, cached data up to 6 hours old is served with `X-Cache: STALE`.
 

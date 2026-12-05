@@ -11,16 +11,16 @@
 
 ---
 
-**VietFuel API v2.0** là dịch vụ mã nguồn mở cung cấp giá xăng dầu bán lẻ tại Việt Nam theo thời gian thực từ **11 nguồn phân phối** và **63 tỉnh thành** (Vùng 1 & Vùng 2), xây dựng bằng **TypeScript**, **Hono**, **Zod OpenAPI 3.1** và **Cloudflare Workers** (hỗ trợ chạy cục bộ bằng **Node.js / Docker**).
+**VietFuel API v2.0** là dịch vụ mã nguồn mở cung cấp giá xăng dầu bán lẻ tại Việt Nam theo thời gian thực từ **12 nguồn phân phối** và **63 tỉnh thành** (Vùng 1 & Vùng 2), xây dựng bằng **TypeScript**, **Hono**, **Zod OpenAPI 3.1** và **Cloudflare Workers** (hỗ trợ chạy cục bộ bằng **Node.js / Docker**).
 
 ## Tính năng nổi bật
 
 * **API-first & OpenAPI 3.1:** Tự động sinh đặc tả chuẩn tại `/openapi.json` để import vào Postman, Bruno, Insomnia hoặc sinh SDK.
 * **Sẵn sàng cho AI Agent / LLM:** Cung cấp trực tiếp tài liệu Markdown nguyên bản tại `/docs.md` (Tiếng Việt), `/docs.en.md` (Tiếng Anh), chỉ mục `/llms.txt` và toàn văn `/llms-full.txt`.
 * **Nhanh & siêu nhẹ:** Cào dữ liệu thuần HTTP (`fetch` + `cheerio`), không dùng trình duyệt headless, bundle Cloudflare Workers ~339 KiB gzip, phản hồi trực tiếp từ Edge Cache / KV (`fuel:v2:`) kèm bộ lọc loại trừ giá bất thường.
-* **Web Dashboard 6 trang song ngữ (VI / EN):** Giao diện trực quan không phụ thuộc framework nặng — gồm Trang chủ với sơ đồ tương tác **VietFuel Edge Hub**, Bảng so sánh giá 11 nguồn & 63 tỉnh thành kèm liên kết đối chiếu thẳng đến trang gốc của từng doanh nghiệp, Lịch sử 90 ngày, Tài liệu Markdown, API Playground và trang Pháp lý; hỗ trợ chế độ Sáng/Tối (OKLCH) và chuẩn trợ năng WCAG 2.2 AA.
+* **Web Dashboard 6 trang song ngữ (VI / EN):** Giao diện trực quan không phụ thuộc framework nặng — gồm Trang chủ với sơ đồ tương tác **VietFuel Edge Hub**, Bảng so sánh giá 12 nguồn & 63 tỉnh thành kèm liên kết đối chiếu thẳng đến trang gốc của từng doanh nghiệp, Lịch sử 90 ngày, Tài liệu Markdown, API Playground và trang Pháp lý; hỗ trợ chế độ Sáng/Tối (OKLCH) và chuẩn trợ năng WCAG 2.2 AA.
 * **Terminal CLI song ngữ (`npm run cli`):** Mặc định tiếng Việt (chuyển tiếng Anh bằng `--lang en` hoặc `VIETFUEL_LANG=en`), hỗ trợ cả menu tương tác có tìm kiếm lẫn chế độ câu lệnh nhanh `--json`.
-* **11 nguồn & 63 tỉnh thành:** Petrolimex (+ 3 bản sao KV2, Sài Gòn, Vũng Tàu), PVOil, Mipec, COMECO, Saigon Petro, Petro Times, WebGia và GiaXangHomNay.
+* **12 nguồn & 63 tỉnh thành:** Petrolimex (+ 3 bản sao KV2, Sài Gòn, Vũng Tàu), PVOil, Mipec, COMECO, Saigon Petro, Petro Times, WebGia, GiaXangHomNay và LuatVietnam.
 * **Lịch sử giá chuẩn hóa:** Lưu trữ trên Cloudflare D1 hoặc SQLite cục bộ, chuẩn hóa tên mặt hàng, chống trùng lặp bản ghi, tự động dọn dữ liệu cũ hơn 90 ngày và dữ liệu lỗi theo lịch Cron thích ứng (15 phút/lần vào khung giờ điều chỉnh 14:00–16:59 thứ Năm theo Nghị định 80/2023/NĐ-CP).
 * **Bảo mật mặc định:** Các thao tác quản trị (`POST /api/v1/admin/*`, `?refresh=1`) yêu cầu `Authorization: Bearer <ADMIN_TOKEN>` (fail-closed ở production, mở tiện lợi ở chế độ `ENVIRONMENT=development` cục bộ).
 
@@ -31,7 +31,7 @@
 ### 1. Qua HTTP / `curl`
 
 ```bash
-# Giá tổng hợp từ tất cả 11 nguồn phân phối
+# Giá tổng hợp từ tất cả 12 nguồn phân phối
 curl -s https://vietfuel-api.tranqui.workers.dev/api/v1/fuel-prices | jq '.data[] | {name, region1, region2}'
 
 # Giá theo nguồn cụ thể
@@ -50,11 +50,11 @@ curl -s https://vietfuel-api.tranqui.workers.dev/llms.txt
 Mở trình duyệt tại địa chỉ triển khai (hoặc `http://localhost:8787` / `http://localhost:3000` khi chạy cục bộ):
 
 * `/` — Tổng quan, giá chuẩn Petrolimex và sơ đồ luồng dữ liệu tương tác **VietFuel Edge Hub**
-* `/live` — So sánh trực tiếp 11 đầu mối (Vùng 1 / Vùng 2 / Đồng giá), biểu đồ và tra cứu 63 tỉnh thành
+* `/live` — So sánh trực tiếp 12 đầu mối (Vùng 1 / Vùng 2 / Đồng giá), biểu đồ và tra cứu 63 tỉnh thành
 * `/history` — Lịch sử giá 90 ngày với bộ lọc theo nhiên liệu, nguồn và khoảng ngày
 * `/docs` — Tài liệu Markdown dành cho người dùng, lập trình viên và AI Agent
 * `/playground` — Thử gọi API trực tiếp, xem header `X-Cache`, độ trễ và sao chép cURL
-* `/legal` — Miễn trừ trách nhiệm, điều khoản sử dụng, quyền riêng tư và danh mục 11 nguồn chính thức
+* `/legal` — Miễn trừ trách nhiệm, điều khoản sử dụng, quyền riêng tư và danh mục 12 nguồn chính thức
 
 ### 3. Qua Terminal CLI
 
@@ -86,10 +86,10 @@ npm run cli -- prices --json
 | `GET` | `/openapi.json` | Công khai | Đặc tả OpenAPI 3.1 JSON |
 | `GET` | `/llms.txt` / `/llms-full.txt` | Công khai | Chỉ mục và toàn văn tài liệu tối ưu cho LLM |
 | `GET` | `/docs.md` / `/docs.en.md` | Công khai | Tài liệu Markdown nguyên bản (VI / EN) |
-| `GET` | `/api/v1/fuel-prices` | Công khai | Giá tổng hợp từ 11 nguồn phân phối |
+| `GET` | `/api/v1/fuel-prices` | Công khai | Giá tổng hợp từ 12 nguồn phân phối |
 | `GET` | `/api/v1/fuel-prices/:source` | Công khai* | Giá của 1 nguồn (`?refresh=1` cần Bearer token) |
 | `GET` | `/api/v1/fuel-prices/province/:slug` | Công khai | Giá theo tỉnh/thành (Vùng 1 & Vùng 2) |
-| `GET` | `/api/v1/sources` | Công khai | Danh sách 11 nguồn, URL đối chiếu và trạng thái cache |
+| `GET` | `/api/v1/sources` | Công khai | Danh sách 12 nguồn, URL đối chiếu và trạng thái cache |
 | `GET` | `/api/v1/provinces` | Công khai | Danh sách 63 tỉnh thành (`?region=1\|2&q=...`) |
 | `GET` | `/api/v1/history` | Công khai | Lịch sử giá (`?fuel=&source=&from=&to=&limit=&offset=`) |
 | `GET` | `/api/v1/health` | Công khai | Trạng thái hệ thống, cache TTL và storage |
@@ -170,12 +170,12 @@ vietfuel-api/
 │   ├── index.ts              # Entrypoint Cloudflare Workers (fetch + scheduled)
 │   ├── app.ts                # Hono OpenAPI app, error handlers & legacy redirects
 │   ├── node.ts               # Node.js / Docker adapter (FileKV + SQLite + static UI)
-│   ├── config/               # Danh sách 11 nguồn & 63 tỉnh thành
+│   ├── config/               # Danh sách 12 nguồn & 63 tỉnh thành
 │   ├── db/                   # D1/SQLite schema & repository chuẩn hóa
 │   ├── middleware/           # Security headers, UA/payload filter, Bearer auth
 │   ├── routes/               # fuel, meta, history, admin routes
 │   ├── schemas/              # Zod OpenAPI 3.1 schemas
-│   ├── scrapers/             # 8 scrapers thuần HTTP + pure HTML/JSON parsers
+│   ├── scrapers/             # 9 scrapers thuần HTTP + pure HTML/JSON parsers
 │   └── services/             # http-client, cache (v2), aggregator, orchestrator
 ├── cli/                      # Terminal CLI song ngữ (VI / EN) & menu tương tác
 ├── public/                   # Web UI 6 trang song ngữ, logo & tài liệu LLM (.md / llms.txt)
@@ -211,7 +211,8 @@ Chúng tôi luôn hoan nghênh mọi đóng góp từ cộng đồng:
 | Hướng dẫn đóng góp | [CONTRIBUTING.md](CONTRIBUTING.md) | [CONTRIBUTING.en.md](CONTRIBUTING.en.md) |
 | Thêm ngôn ngữ mới (i18n) | [docs/i18n.md](docs/i18n.md) | [docs/i18n.md](docs/i18n.md) |
 | Tài liệu Markdown cho LLM | [public/docs.md](public/docs.md) | [public/docs.en.md](public/docs.en.md) |
-| Lịch sử phiên bản | [CHANGELOG.md](CHANGELOG.md) | [CHANGELOG.md](CHANGELOG.md) |
+| Hướng dẫn tạo & xử lý Issue | [docs/issues.vi.md](docs/issues.vi.md) | [docs/issues.md](docs/issues.md) |
+| Lịch sử phiên bản | [CHANGELOG.md](CHANGELOG.md) | [CHANGELOG.en.md](CHANGELOG.en.md) |
 | Chính sách bảo mật | [SECURITY.md](SECURITY.md) | [SECURITY.md](SECURITY.md) |
 
 ## Giấy phép

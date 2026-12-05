@@ -19,6 +19,8 @@ Tất cả route công khai `/api/v1/*` đều giữ alias tương thích ngư�
 | `X-Content-Type-Options` | `nosniff` |
 | `X-Frame-Options` | `DENY` |
 
+> **Lưu ý về mã `304 Not Modified`:** Các tệp tĩnh (`/css/*`, `/js/*`, `/brand/*`, `/docs*.md`) hỗ trợ HTTP conditional cache (`ETag` / `If-None-Match`). Việc thấy `304 Not Modified` trong log Wrangler hoặc DevTools là hoàn toàn bình thường — trình duyệt đang tái sử dụng bản cache chưa thay đổi mà không cần tải lại dữ liệu.
+
 ## Định dạng lỗi chuẩn
 
 ```json
@@ -36,7 +38,7 @@ Tất cả route công khai `/api/v1/*` đều giữ alias tương thích ngư�
 ## Endpoint công khai
 
 ### `GET /api/v1/fuel-prices`
-Trả về bảng giá xăng dầu bán lẻ tổng hợp từ cả 11 đầu mối phân phối, nhóm theo tên mặt hàng chuẩn hóa và sắp xếp theo thứ tự phổ biến.
+Trả về bảng giá xăng dầu bán lẻ tổng hợp từ cả 12 đầu mối phân phối, nhóm theo tên mặt hàng chuẩn hóa và sắp xếp theo thứ tự phổ biến.
 
 * **200 OK:** `{ success: true, status: "ok", disclaimer, meta, data: AggregatedFuelItem[] }`
 * **503 Service Unavailable:** Tất cả nguồn gốc đều lỗi và chưa có dữ liệu cache.
@@ -44,7 +46,7 @@ Trả về bảng giá xăng dầu bán lẻ tổng hợp từ cả 11 đầu m�
 ### `GET /api/v1/fuel-prices/:source`
 Trả về giá của một đầu mối phân phối cụ thể.
 
-* **Các giá trị `:source` hợp lệ:** `petrolimex`, `kv2_petrolimex`, `saigon_petrolimex`, `vungtau_petrolimex`, `pvoil`, `mipec`, `comeco`, `saigonpetro`, `petrotimes`, `webgia`, `giaxanghomnay`.
+* **Các giá trị `:source` hợp lệ:** `petrolimex`, `kv2_petrolimex`, `saigon_petrolimex`, `vungtau_petrolimex`, `pvoil`, `mipec`, `comeco`, `saigonpetro`, `petrotimes`, `webgia`, `giaxanghomnay`, `luatvietnam`.
 * **Tham số truy vấn:**
   * `refresh=1` *(tùy chọn, yêu cầu `Authorization: Bearer <ADMIN_TOKEN>`)* — xóa cache của `:source` và cào mới ngay lập tức.
 * **Mã trạng thái:** `200`, `400` (`INVALID_SOURCE`), `401` (`UNAUTHORIZED`), `503` (`SOURCE_UNAVAILABLE`).
@@ -55,10 +57,10 @@ Trả về giá bán lẻ theo từng tỉnh/thành trong 63 tỉnh thành Việ
 * **Mã trạng thái:** `200`, `404` (`PROVINCE_NOT_FOUND`), `502` (`UPSTREAM_SCRAPE_ERROR`).
 
 ### `GET /api/v1/sources`
-Liệt kê đầy đủ 11 nguồn phân phối kèm tên hiển thị, mã viết tắt, URL chính thức để đối chiếu, cờ `isMirror` và trạng thái TTL cache hiện tại.
+Liệt kê đầy đủ 12 nguồn phân phối kèm tên hiển thị, mã viết tắt, URL chính thức để đối chiếu, cờ `isMirror` và trạng thái TTL cache hiện tại.
 
 ### `GET /api/v1/provinces`
-Liệt kê 63 tỉnh thành gồm `id`, `name`, `slug`, `region` (`"1"` hoặc `"2"`) và ghi chú các địa bàn áp dụng Vùng 2.
+Liệt kê đầy đủ **63 tỉnh thành cũ** (hiện tại sau sáp nhập hành chính là **34 tỉnh/thành** — giữ nguyên danh sách 63 đơn vị theo đúng bảng phân vùng Vùng 1 / Vùng 2 gốc của ngành xăng dầu) gồm `id`, `name`, `slug`, `region` (`"1"` hoặc `"2"`) và ghi chú các địa bàn áp dụng Vùng 2.
 
 * **Tham số truy vấn:**
   * `region`: `"1"` hoặc `"2"`

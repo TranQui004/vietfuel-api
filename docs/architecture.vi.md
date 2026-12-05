@@ -14,7 +14,7 @@ flowchart LR
   App --> Orch["Scrape Orchestrator (src/services/orchestrator.ts)"]
   Cron["Lịch Cron tự động"] --> Orch
   Orch --> Http["HTTP Client (Timeout + Retry)"]
-  Http --> Upstreams["8 Đầu mối độc lập + 3 Mirror Petrolimex"]
+  Http --> Upstreams["9 Đầu mối độc lập + 3 Mirror Petrolimex"]
 ```
 
 ## Tầng thích ứng Runtime
@@ -33,7 +33,7 @@ flowchart LR
 2. **Chống Cache Stampede:** `src/services/orchestrator.ts` quản lý các tác vụ đang chạy qua `pendingScrapes` — nhiều request cùng lúc khi cache trống sẽ dùng chung một lần cào duy nhất.
 3. **Kiểm tra biên giá & chuẩn hóa tên:** `src/scrapers/utils.ts` loại bỏ mức giá bất thường (`<= 1.000` hoặc `> 500.000` VNĐ/lít) và chuẩn hóa tên mặt hàng qua `toCanonicalFuelName`. Khóa cache được đánh phiên bản (`fuel:v2:`), đồng thời `src/db/repository.ts` upsert bản ghi đúng và dọn bản ghi lỗi cũ.
 4. **Đồng bộ Mirror Petrolimex:** Petrolimex được cào trước qua VIEApps CMS JSON API (có fallback sang GiaXangHomNay và WebGia) rồi nhân bản sang 3 mirror khu vực (`kv2_petrolimex`, `saigon_petrolimex`, `vungtau_petrolimex`).
-5. **Cào song song các nguồn còn lại:** 7 nguồn độc lập khác (`pvoil`, `mipec`, `comeco`, `saigonpetro`, `petrotimes`, `webgia`, `giaxanghomnay`) chạy đồng thời bằng `Promise.allSettled`.
+5. **Cào song song các nguồn còn lại:** 8 nguồn độc lập khác (`pvoil`, `mipec`, `comeco`, `saigonpetro`, `petrotimes`, `webgia`, `giaxanghomnay`, `luatvietnam`) chạy đồng thời bằng `Promise.allSettled`.
 6. **Múi giờ Việt Nam (UTC+7):** Toàn bộ chuẩn hóa ngày áp dụng và mốc dọn dữ liệu 90 ngày tính theo `Asia/Ho_Chi_Minh` (`UTC+7`) với biên độ nghỉ lễ 35 ngày.
 7. **Dự phòng Stale Cache:** Khi nguồn gốc tạm thời không phản hồi, hệ thống vẫn phục vụ dữ liệu cache tối đa 6 giờ trước kèm header `X-Cache: STALE`.
 

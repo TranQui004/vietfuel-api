@@ -11,16 +11,16 @@
 
 ---
 
-**VietFuel API v2.0** is an open-source REST API serving real-time retail fuel prices across Vietnam from **11 distributors** and **63 provinces** (Region 1 & Region 2), built with **TypeScript**, **Hono**, **Zod OpenAPI 3.1**, and **Cloudflare Workers** (with full local **Node.js / Docker** support).
+**VietFuel API v2.0** is an open-source REST API serving real-time retail fuel prices across Vietnam from **12 distributors** and **63 provinces** (Region 1 & Region 2), built with **TypeScript**, **Hono**, **Zod OpenAPI 3.1**, and **Cloudflare Workers** (with full local **Node.js / Docker** support).
 
 ## Highlights
 
 * **API-first with OpenAPI 3.1:** Auto-generated specification at `/openapi.json` ready for Postman, Bruno, Insomnia, and SDK generators.
 * **AI Agent & LLM-ready:** Serves clean Markdown documentation at `/docs.en.md` (English), `/docs.md` (Vietnamese), `/llms.txt` index, and `/llms-full.txt` for single-fetch ingestion.
 * **Fast & lightweight:** Pure HTTP scraping (`fetch` + `cheerio`), zero headless browsers, ~339 KiB gzipped Cloudflare Worker bundle, served directly from KV/edge cache (`fuel:v2:`) with corrupt-price validation.
-* **6-page Bilingual Web UI (VI / EN):** Zero-framework web application featuring the interactive **VietFuel Edge Hub** 3D flow diagram, live 11-source comparison with direct verification hyperlinks to every official distributor page, 63-province lookup, 90-day price history, Markdown docs, API Playground, and Legal page — complete with OKLCH Light/Dark themes and WCAG 2.2 AA accessibility.
+* **6-page Bilingual Web UI (VI / EN):** Zero-framework web application featuring the interactive **VietFuel Edge Hub** 3D flow diagram, live 12-source comparison with direct verification hyperlinks to every official distributor page, 63-province lookup, 90-day price history, Markdown docs, API Playground, and Legal page — complete with OKLCH Light/Dark themes and WCAG 2.2 AA accessibility.
 * **Bilingual Terminal CLI (`npm run cli`):** Vietnamese by default (`--lang en` or `VIETFUEL_LANG=en` for English), offering both an interactive searchable console menu and scriptable `--json` subcommands.
-* **11 sources & 63 provinces:** Petrolimex (+ 3 regional mirrors: KV2, Saigon, Vung Tau), PVOil, Mipec, COMECO, Saigon Petro, Petro Times, WebGia, and GiaXangHomNay.
+* **12 sources & 63 provinces:** Petrolimex (+ 3 regional mirrors: KV2, Saigon, Vung Tau), PVOil, Mipec, COMECO, Saigon Petro, Petro Times, WebGia, GiaXangHomNay, and LuatVietnam.
 * **Normalized price history:** Stored on Cloudflare D1 or local SQLite with canonical product normalization, NULL-safe deduplication, and automated 90-day retention & corrupt-row pruning via an adaptive Cron schedule (every 15 minutes during Thursday 14:00–16:59 ICT price adjustments under Decree 80/2023/NĐ-CP).
 * **Secure by default:** Privileged endpoints (`POST /api/v1/admin/*`, `?refresh=1`) require `Authorization: Bearer <ADMIN_TOKEN>` (fail-closed in production; open for local convenience when `ENVIRONMENT=development`).
 
@@ -31,7 +31,7 @@
 ### 1. HTTP / `curl`
 
 ```bash
-# Aggregated prices across all 11 distributors
+# Aggregated prices across all 12 distributors
 curl -s https://vietfuel-api.tranqui.workers.dev/api/v1/fuel-prices | jq '.data[] | {name, region1, region2}'
 
 # Single distributor
@@ -50,11 +50,11 @@ curl -s https://vietfuel-api.tranqui.workers.dev/llms.txt
 Open the deployment root URL in your browser (or `http://localhost:8787` / `http://localhost:3000` locally):
 
 * `/` — Overview, Petrolimex benchmark, and interactive **VietFuel Edge Hub** flow diagram
-* `/live` — Live 11-source comparison (Region 1 / Region 2 / Flat), visual chart, and 63-province lookup
+* `/live` — Live 12-source comparison (Region 1 / Region 2 / Flat), visual chart, and 63-province lookup
 * `/history` — 90-day historical snapshots filterable by fuel, distributor, and date range
 * `/docs` — Markdown documentation tailored for users, developers, and AI agents
 * `/playground` — Interactive request tester with status codes, latency, `X-Cache` header, and cURL generator
-* `/legal` — Disclaimer, Terms of Use, Privacy Policy, and 11 official source attributions
+* `/legal` — Disclaimer, Terms of Use, Privacy Policy, and 12 official source attributions
 
 ### 3. Terminal CLI
 
@@ -83,7 +83,7 @@ npm run cli -- prices --json
 | `GET` | `/openapi.json` | Public | OpenAPI 3.1 JSON schema |
 | `GET` | `/llms.txt` / `/llms-full.txt` | Public | LLM discovery index and single-file docs |
 | `GET` | `/docs.md` / `/docs.en.md` | Public | Plain Markdown documentation (VI / EN) |
-| `GET` | `/api/v1/fuel-prices` | Public | Aggregated prices across all 11 sources |
+| `GET` | `/api/v1/fuel-prices` | Public | Aggregated prices across all 12 sources |
 | `GET` | `/api/v1/fuel-prices/:source` | Public* | Single source (`?refresh=1` requires Bearer token) |
 | `GET` | `/api/v1/fuel-prices/province/:slug` | Public | Province retail prices (Region 1 & 2) |
 | `GET` | `/api/v1/sources` | Public | Distributor metadata, official URLs, and cache status |
@@ -169,7 +169,8 @@ Community contributions are welcome:
 | Contributing Guide | [CONTRIBUTING.en.md](CONTRIBUTING.en.md) | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Add a Language (i18n) | [docs/i18n.md](docs/i18n.md) | [docs/i18n.md](docs/i18n.md) |
 | LLM Markdown Docs | [public/docs.en.md](public/docs.en.md) | [public/docs.md](public/docs.md) |
-| Changelog | [CHANGELOG.md](CHANGELOG.md) | [CHANGELOG.md](CHANGELOG.md) |
+| Issues & Triage Guide | [docs/issues.md](docs/issues.md) | [docs/issues.vi.md](docs/issues.vi.md) |
+| Changelog | [CHANGELOG.en.md](CHANGELOG.en.md) | [CHANGELOG.md](CHANGELOG.md) |
 | Security Policy | [SECURITY.md](SECURITY.md) | [SECURITY.md](SECURITY.md) |
 
 ## License

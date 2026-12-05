@@ -19,6 +19,8 @@ All public `/api/v1/*` routes also work at `/api/*` for backward compatibility.
 | `X-Content-Type-Options` | `nosniff` |
 | `X-Frame-Options` | `DENY` |
 
+> **Note on `304 Not Modified`:** Static assets (`/css/*`, `/js/*`, `/brand/*`, `/docs*.md`) support HTTP conditional caching (`ETag` / `If-None-Match`). Receiving `304 Not Modified` in logs or browser DevTools is completely normal and means the client safely reused its cached copy without re-downloading.
+
 ## Standard Error Format
 
 ```json
@@ -36,7 +38,7 @@ All public `/api/v1/*` routes also work at `/api/*` for backward compatibility.
 ## Public Endpoints
 
 ### `GET /api/v1/fuel-prices`
-Returns aggregated retail fuel prices across all 11 distributors, grouped by canonical product name and sorted by market convention.
+Returns aggregated retail fuel prices across all 12 distributors, grouped by canonical product name and sorted by market convention.
 
 * **200 OK:** `{ success: true, status: "ok", disclaimer, meta, data: AggregatedFuelItem[] }`
 * **503 Service Unavailable:** All upstreams failed and cache is empty.
@@ -44,7 +46,7 @@ Returns aggregated retail fuel prices across all 11 distributors, grouped by can
 ### `GET /api/v1/fuel-prices/:source`
 Returns prices for a single distributor.
 
-* **Valid `:source` values:** `petrolimex`, `kv2_petrolimex`, `saigon_petrolimex`, `vungtau_petrolimex`, `pvoil`, `mipec`, `comeco`, `saigonpetro`, `petrotimes`, `webgia`, `giaxanghomnay`.
+* **Valid `:source` values:** `petrolimex`, `kv2_petrolimex`, `saigon_petrolimex`, `vungtau_petrolimex`, `pvoil`, `mipec`, `comeco`, `saigonpetro`, `petrotimes`, `webgia`, `giaxanghomnay`, `luatvietnam`.
 * **Query params:**
   * `refresh=1` *(optional, requires `Authorization: Bearer <ADMIN_TOKEN>`)* — deletes cache for `:source` and scrapes immediately.
 * **Status codes:** `200`, `400` (`INVALID_SOURCE`), `401` (`UNAUTHORIZED`), `503` (`SOURCE_UNAVAILABLE`).
@@ -55,10 +57,10 @@ Returns retail prices for one of 63 Vietnamese provinces/cities (e.g. `ha-noi`, 
 * **Status codes:** `200`, `404` (`PROVINCE_NOT_FOUND`), `502` (`UPSTREAM_SCRAPE_ERROR`).
 
 ### `GET /api/v1/sources`
-Lists all 11 distributors with labels, short codes, official verification URLs, mirror flags, and current cache TTL status.
+Lists all 12 distributors with labels, short codes, official verification URLs, mirror flags, and current cache TTL status.
 
 ### `GET /api/v1/provinces`
-Lists all 63 provinces with `id`, `name`, `slug`, `region` (`"1"` or `"2"`), and partial Region 2 district notes.
+Lists all **63 legacy provinces** (`34` post-merger administrative units — preserved according to official fuel-industry Region 1 / Region 2 tariff tables) with `id`, `name`, `slug`, `region` (`"1"` or `"2"`), and partial Region 2 district notes.
 
 * **Query params:**
   * `region`: `"1"` or `"2"`

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { parseComecoHtml } from '../../src/scrapers/comeco.js';
 import { parseGxhnProvinceHtml } from '../../src/scrapers/giaxanghomnay.js';
+import { parseLuatVietnamHtml } from '../../src/scrapers/luatvietnam.js';
 import { parseMipecNewsDate, parseMipecPriceHtml } from '../../src/scrapers/mipec.js';
 import {
   parseGxhnNationalHtml,
@@ -192,5 +193,30 @@ describe('scraper pure parsers', () => {
     expect(prices).toHaveLength(2);
     expect(prices[0]?.name).toBe('Xăng RON 95-III');
     expect(prices[1]?.name).toBe('Dầu DO 0,05S-II');
+  });
+
+  it('parses LuatVietnam latest fuel price table and ignores previous period & legal tables', () => {
+    const html = `
+      <table class="table table-bordered">
+        <tr><th>TT</th><th>Mặt hàng</th><th>Giá điều chỉnh ngày 03/12/2026 (Đồng/lít)</th><th>Chênh lệch giá điều chỉnh (tăng/giảm)</th></tr>
+        <tr><td>1</td><td>Xăng E5 RON 92-II</td><td>17.840</td><td>- 550</td></tr>
+        <tr><td>2</td><td>Dầu DO 0,05S-II</td><td>24.780</td><td>- 180</td></tr>
+        <tr><td>3</td><td>Xăng E10 RON 95-III</td><td>18.580</td><td>- 470</td></tr>
+      </table>
+      <table class="table table-bordered">
+        <tr><th>TT</th><th>Mặt hàng</th><th>Giá điều chỉnh ngày 26/11/2026 (Đồng/lít)</th><th>Chênh lệch</th></tr>
+        <tr><td>1</td><td>Xăng E10 RON 95-III</td><td>19.050</td><td>- 50</td></tr>
+      </table>
+      <table class="table table-bordered">
+        <tr><td>Số hiệu:</td><td>TCVN 12828:2019</td></tr>
+      </table>
+    `;
+    const parsed = parseLuatVietnamHtml(html);
+    expect(parsed.prices).toHaveLength(3);
+    expect(parsed.prices[0]?.name).toBe('Xăng E5 RON 92-II');
+    expect(parsed.prices[0]?.price).toBe(17840);
+    expect(parsed.prices[1]?.price).toBe(24780);
+    expect(parsed.prices[2]?.price).toBe(18580);
+    expect(parsed.priceDate).toBe('2026-12-03');
   });
 });

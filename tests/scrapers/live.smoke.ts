@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   scrapeComeco,
   scrapeGiaxanghomnay,
+  scrapeLuatVietnam,
   scrapeMipec,
   scrapePetrolimex,
   scrapePetrotimes,
@@ -21,6 +22,7 @@ describe('Live Upstream Scraper Smoke Tests', () => {
     ['petrotimes', scrapePetrotimes],
     ['webgia', scrapeWebGia],
     ['giaxanghomnay', scrapeGiaxanghomnay],
+    ['luatvietnam', scrapeLuatVietnam],
   ] as const;
 
   for (const [name, fn] of cases) {

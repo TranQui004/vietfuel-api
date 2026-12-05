@@ -294,7 +294,7 @@ async function cmdPrices(baseUrl: string, zone: string, asJson: boolean): Promis
 
   renderHeaderCard(L("GIÁ XĂNG DẦU BÁN LẺ VIỆT NAM (VNĐ/lít)", "VIETNAM RETAIL FUEL PRICES (VND/lít)"), [
     [L("Ngày áp dụng", "Effective Date"), `${C.green}${meta.priceDateDisplay ?? meta.priceDate ?? 'N/A'}${C.reset}`],
-    [L("Nguồn hoạt động", "Sources Active"), `${C.bold}${meta.sourceCount}/11${C.reset}  (TTL: ${meta.cacheTtlRemainingSeconds}s)`],
+    [L("Nguồn hoạt động", "Sources Active"), `${C.bold}${meta.sourceCount}/${Object.keys(SOURCES).length}${C.reset}  (TTL: ${meta.cacheTtlRemainingSeconds}s)`],
     [L("Hiển thị vùng", "Zone Display"), zoneLabel],
     [L("Endpoint API", "API Endpoint"), `${C.dim}${baseUrl}/api/v1/fuel-prices${C.reset}`],
   ]);

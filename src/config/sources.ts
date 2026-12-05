@@ -86,6 +86,13 @@ export const SOURCES: Record<SourceId, SourceMetadata> = {
     url: 'https://giaxanghomnay.com',
     isMirror: false,
   },
+  luatvietnam: {
+    id: 'luatvietnam',
+    label: 'LuatVietnam',
+    shortCode: 'LVN',
+    url: 'https://luatvietnam.vn/bang-gia-xang-dau-hom-nay.html',
+    isMirror: false,
+  },
 };
 
 export const SOURCE_IDS = Object.keys(SOURCES) as SourceId[];

@@ -1,6 +1,7 @@
 import type { ProvinceScraperResult, ScraperResult, SourceId } from '../types/index.js';
 import { scrapeComeco } from './comeco.js';
 import { scrapeGiaxanghomnay, scrapeProvincePrice } from './giaxanghomnay.js';
+import { scrapeLuatVietnam } from './luatvietnam.js';
 import { scrapeMipec } from './mipec.js';
 import { scrapePetrolimex } from './petrolimex.js';
 import { scrapePetrotimes } from './petrotimes.js';
@@ -19,11 +20,13 @@ export const SOURCE_SCRAPERS: Partial<Record<SourceId, SourceScraperFn>> = {
   petrotimes: scrapePetrotimes,
   webgia: scrapeWebGia,
   giaxanghomnay: scrapeGiaxanghomnay,
+  luatvietnam: scrapeLuatVietnam,
 };
 
 export {
   scrapeComeco,
   scrapeGiaxanghomnay,
+  scrapeLuatVietnam,
   scrapeMipec,
   scrapePetrolimex,
   scrapePetrotimes,

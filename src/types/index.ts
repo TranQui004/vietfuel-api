@@ -46,7 +46,8 @@ export type SourceId =
   | 'saigonpetro'
   | 'petrotimes'
   | 'webgia'
-  | 'giaxanghomnay';
+  | 'giaxanghomnay'
+  | 'luatvietnam';
 
 export interface SourceMetadata {
   id: SourceId;

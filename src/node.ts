@@ -194,7 +194,9 @@ function startNodeServer(): void {
   const nodeHost = new Hono();
   nodeHost.get('/css/*', staticMiddleware);
   nodeHost.get('/js/*', staticMiddleware);
+  nodeHost.get('/ui/*', staticMiddleware);
   nodeHost.get('/brand/*', staticMiddleware);
+  nodeHost.get('/vietnam_fuel_api_logo.webp', staticMiddleware);
 
   const serveTextFile = (filename: string, contentType: string) => {
     const fullPath = path.join(ROOT_DIR, 'public', filename);
@@ -207,6 +209,8 @@ function startNodeServer(): void {
   nodeHost.get('/llms-full.txt', serveTextFile('llms-full.txt', 'text/plain'));
   nodeHost.get('/docs.md', serveTextFile('docs.md', 'text/markdown'));
   nodeHost.get('/docs.en.md', serveTextFile('docs.en.md', 'text/markdown'));
+  nodeHost.get('/cli.md', serveTextFile('cli.md', 'text/markdown'));
+  nodeHost.get('/cli.en.md', serveTextFile('cli.en.md', 'text/markdown'));
 
   nodeHost.get('/', (c) => {
     const accept = c.req.header('Accept') ?? '';
@@ -223,6 +227,8 @@ function startNodeServer(): void {
     ['/history.html', 'history.html'],
     ['/docs', 'docs.html'],
     ['/docs.html', 'docs.html'],
+    ['/cli', 'cli.html'],
+    ['/cli.html', 'cli.html'],
     ['/playground', 'playground.html'],
     ['/playground.html', 'playground.html'],
     ['/legal', 'legal.html'],

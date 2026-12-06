@@ -74,6 +74,10 @@ export async function apiSecurityMiddleware(c: Context<AppEnv>, next: Next) {
 
   await next();
 
+  const ct = c.res.headers.get('Content-Type');
+  if (ct && ct.toLowerCase() === 'application/json') {
+    c.res.headers.set('Content-Type', 'application/json; charset=utf-8');
+  }
   c.header('X-Request-Id', requestId);
   c.header('X-Robots-Tag', 'noindex, nofollow');
   c.header('X-Content-Type-Options', 'nosniff');

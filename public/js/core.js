@@ -101,16 +101,19 @@ const DICT = {
     'nav.home': 'Trang chủ',
     'nav.live': 'Giá trực tiếp',
     'nav.history': 'Lịch sử giá',
-    'nav.docs': 'Tài liệu API',
+    'nav.docs': 'Tài liệu',
+    'nav.userDocs': 'Hướng dẫn người dùng',
+    'nav.devDocs': 'Tài liệu Lập trình viên',
     'nav.cli': 'CLI',
     'nav.playground': 'Thử API',
     'nav.legal': 'Pháp lý',
     'nav.skip': 'Chuyển đến nội dung chính',
-    'title.home': "VietFuel API — API Giá Xăng Dầu Việt Nam",
+    'title.home': "VietFuel API — Giá Xăng Dầu Việt Nam & REST API",
     'title.live': "Giá trực tiếp — VietFuel API",
     'title.history': "Lịch sử giá — VietFuel API",
-    'title.docs': "Tài liệu API — VietFuel API",
-    'title.cli': "Terminal CLI — VietFuel API",
+    'title.docs': "Hướng dẫn sử dụng — VietFuel API",
+    'title.devDocs': "Tài liệu Lập trình viên & API — VietFuel API",
+    'title.cli': "Terminal CLI (vietfuel) — VietFuel API",
     'title.playground': "API Playground — VietFuel API",
     'title.legal': "Pháp lý — VietFuel API",
     'aria.theme': "Đổi giao diện sáng/tối",
@@ -148,40 +151,41 @@ const DICT = {
     'common.statusHealthy': 'Hệ thống ổn định — 12/12 nguồn sẵn sàng',
     'common.statusDegraded': 'API trực tuyến — đồng bộ nguồn theo yêu cầu',
     'common.statusError': 'Không kết nối được /api/v1/health',
-    'footer.about': 'REST API cộng đồng mã nguồn mở tổng hợp giá xăng dầu bán lẻ tại Việt Nam từ 12 đơn vị phân phối công khai và 63 tỉnh thành. Chỉ mang tính tham khảo kỹ thuật, không đại diện cho doanh nghiệp hay cơ quan nhà nước.',
+    'footer.about': 'Dự án cộng đồng mã nguồn mở giúp tra cứu giá xăng dầu Việt Nam từ 12 đầu mối công khai và 63 tỉnh thành cũ (34 sau sáp nhập). Vận hành trên hạ tầng Cloudflare Workers miễn phí với giới hạn sử dụng công bằng; dữ liệu chỉ mang tính tham khảo.',
     'footer.explore': 'Khám phá',
     'footer.resources': 'Tài nguyên & Pháp lý',
     'footer.openapi': 'Đặc tả OpenAPI 3.1 (JSON)',
     'footer.health': 'Trạng thái hệ thống (JSON)',
     'footer.github': 'Mã nguồn GitHub',
     'footer.legal': 'Miễn trừ, Điều khoản & Bảo mật',
-    'footer.license': 'Phát hành theo giấy phép MIT • Dữ liệu đối chiếu trực tiếp từ các website nguồn công khai.',
+    'footer.license': 'Phát hành theo giấy phép MIT • Vận hành trên Cloudflare Free Tier • Dữ liệu đối chiếu trực tiếp từ nguồn công khai.',
 
     // Home
-    'home.title': 'API giá xăng dầu Việt Nam nhanh, nhẹ và minh bạch nguồn gốc.',
-    'home.lead': 'Tổng hợp thời gian thực từ 12 đầu mối phân phối và 63 tỉnh thành (Vùng 1 & Vùng 2) qua chuẩn OpenAPI 3.1. Không cần API key — xem trực quan trên Web hoặc truy vấn ngay từ Terminal.',
+    'home.title': 'Tra cứu giá xăng dầu Việt Nam nhanh, chuẩn và minh bạch nguồn gốc.',
+    'home.lead': 'Cập nhật giá bán lẻ từ 12 đầu mối lớn và 63 tỉnh thành cũ (34 sau sáp nhập) theo phân vùng V1 & V2. Miễn phí hoàn toàn — xem ngay trên Web, cài CLI bằng npm hoặc tích hợp REST API không cần API key.',
     'home.ctaLive': 'Xem bảng giá trực tiếp',
-    'home.ctaDocs': 'Đọc tài liệu API',
+    'home.ctaDocs': 'Hướng dẫn người dùng',
+    'home.ctaDevDocs': 'Tài liệu Lập trình viên',
     'home.ctaOpenapi': 'Mở OpenAPI 3.1',
     'home.quickTitle': 'Giá Petrolimex hiện hành',
-    'home.quickSub': 'Mốc tham chiếu thị trường chính thức — bấm vào liên kết nguồn để tự kiểm chứng trực tiếp.',
+    'home.quickSub': 'Mốc tham chiếu phổ biến nhất thị trường — bấm vào liên kết nguồn để kiểm chứng trực tiếp.',
     'home.quickMore': 'So sánh đủ 12 nguồn →',
     'home.metricDate': 'Kỳ điều chỉnh',
     'home.metricSources': 'Nguồn đang hoạt động',
     'home.metricProvinces': 'Tỉnh / Thành phố',
     'home.metricProvincesNote': '(34 sau sáp nhập)',
-    'home.metricTtl': 'Cache TTL còn lại',
-    'home.devTitle': 'Dùng theo cách bạn thích: Web, HTTP hay Terminal CLI',
-    'home.devSub': 'Mọi endpoint trả JSON chuẩn hóa, hỗ trợ CORS đầy đủ, kèm tiện ích CLI cài sẵn cho dev chuộng dòng lệnh.',
+    'home.metricTtl': 'Chu kỳ làm mới còn lại',
+    'home.devTitle': 'Dùng theo cách bạn thích: Web, CLI (npm) hay REST API',
+    'home.devSub': 'Cài nhanh công cụ dòng lệnh vietfuel trên npm chỉ với 1 dòng, hoặc gọi trực tiếp API bằng PowerShell, CMD, cURL, JavaScript hay Python.',
     'home.sourcesTitle': '12 Nguồn dữ liệu & Liên kết đối chiếu trực tiếp',
     'home.sourcesSub': 'Bấm vào từng liên kết bên dưới để mở website chính thức của đơn vị phân phối và kiểm tra độ chính xác của mức giá hiển thị.',
-    'home.archTitle': 'Kiến trúc v2.0 — Tối ưu tốc độ & độ tin cậy',
-    'home.feat1Title': 'Thuần HTTP & Edge Cache',
-    'home.feat1Desc': 'Loại bỏ hoàn toàn trình duyệt headless. Chạy mượt trên Cloudflare Workers (~339 KiB gzip) với Cache SWR và chống cache stampede.',
-    'home.feat2Title': 'Chuẩn hóa OpenAPI 3.1 & Zod',
-    'home.feat2Desc': 'Toàn bộ tham số và phản hồi được kiểm định bằng Zod, tự động xuất /openapi.json cho Postman, Bruno, Insomnia và AI Agent.',
-    'home.feat3Title': 'Adaptive Cron theo Nghị định 80',
-    'home.feat3Desc': 'Tự động tăng tần suất cào mỗi 15 phút vào chiều Thứ 5 (14:00–17:00 giờ Việt Nam UTC+7) và lưu lịch sử 90 ngày không trùng lặp.',
+    'home.archTitle': 'Tối ưu cho cả người dùng phổ thông & lập trình viên',
+    'home.feat1Title': 'Nhanh & Tiết kiệm trên Cloudflare Edge',
+    'home.feat1Desc': 'Tối ưu Edge Cache giúp phản hồi tức thì, chạy gọn nhẹ trên Cloudflare Workers gói miễn phí kèm bảo vệ chống spam theo IP.',
+    'home.feat2Title': 'CLI npm 0 dependency & OpenAPI 3.1',
+    'home.feat2Desc': 'Cài ngay bằng npm install -g vietfuel (chỉ ~12 kB, hỗ trợ tiếng Việt/Anh) hoặc tải /openapi.json và /llms.txt cho ứng dụng và AI Agent.',
+    'home.feat3Title': 'Tự động cập nhật theo Nghị định 80',
+    'home.feat3Desc': 'Tăng tần suất kiểm tra mỗi 15 phút vào chiều Thứ 5 (14:00–17:00 giờ Việt Nam) và tự động lưu lịch sử giá trong 90 ngày gần nhất.',
 
     // Live
     'live.title': 'Bảng giá xăng dầu trực tiếp',
@@ -204,7 +208,7 @@ const DICT = {
 
     // History
     'history.title': 'Lịch sử & Thống kê giá xăng dầu',
-    'history.lead': 'Tra cứu dữ liệu lịch sử lưu trong Cloudflare D1 / SQLite (tự động lưu giữ 90 ngày gần nhất). Có thể lọc theo nhiên liệu, nguồn phân phối và khoảng ngày.',
+    'history.lead': 'Tra cứu diễn biến giá xăng dầu được hệ thống tự động lưu giữ trong 90 ngày gần nhất. Lọc nhanh theo loại nhiên liệu, đầu mối phân phối và khoảng ngày.',
     'history.chartTitle': 'Biểu đồ giá gần nhất theo bộ lọc',
     'history.filterFuel': 'Nhiên liệu',
     'history.filterSource': 'Nguồn',
@@ -216,25 +220,28 @@ const DICT = {
     'history.reset': 'Xóa bộ lọc',
 
     // Docs
-    'docs.title': 'Tài liệu REST API & CLI',
-    'docs.lead': 'Hướng dẫn tích hợp đầy đủ cho VietFuel API v2.0. Tất cả route công khai /api/v1/* đều giữ tương thích ngược tại /api/*.',
+    'docs.title': 'Hướng dẫn dành cho Người dùng',
+    'docs.lead': 'Cách tra cứu giá xăng dầu trên Web, cài đặt công cụ dòng lệnh vietfuel, hiểu bảng giá V1/V2 và giải đáp câu hỏi thường gặp.',
+    'devDocs.title': 'Tài liệu Lập trình viên & AI Agent',
+    'devDocs.lead': 'Tài liệu tích hợp REST API v2.0 đầy đủ: danh sách endpoint, ví dụ PowerShell / CMD / cURL / JS / Python, giới hạn Cloudflare Free Tier, mã lỗi và công cụ cho LLM.',
     'docs.tocTitle': 'Mục lục tài liệu',
 
     // CLI Docs
-    'cli.title': 'Tài liệu Terminal CLI',
-    'cli.lead': 'Tra cứu giá xăng dầu Việt Nam từ 12 đầu mối & 63 tỉnh thành cũ (34 sau sáp nhập) ngay trên dòng lệnh. Hỗ trợ menu tương tác tiếng Việt/Anh, bảng Unicode tự co giãn và cờ --json cho script.',
+    'cli.title': 'Tài liệu Terminal CLI (vietfuel)',
+    'cli.lead': 'Tra cứu giá xăng dầu Việt Nam từ 12 đầu mối & 63 tỉnh thành cũ (34 sau sáp nhập) ngay trên dòng lệnh. Cài nhanh bằng npm install -g vietfuel (0 dependency), hỗ trợ menu tiếng Việt/Anh và --json.',
     'cli.demoTitle': 'Xem trước kết quả thực tế của từng lệnh CLI',
     'cli.demoSub': 'Chọn menu tương tác hoặc bất kỳ lệnh nào bên trái để xem đúng cấu trúc bảng Unicode và phản hồi thực tế khi chạy trong terminal.',
     'cli.refTitle': 'Danh mục lệnh & tùy chọn đầy đủ',
-    'cli.refSub': 'Tất cả lệnh con, cờ toàn cục và biến môi trường được hỗ trợ trong cli/index.ts.',
+    'cli.refSub': 'Tất cả lệnh con, cờ toàn cục và biến môi trường được hỗ trợ bởi gói npm vietfuel.',
 
     // Playground
     'pg.title': 'API Playground tương tác',
-    'pg.lead': 'Gửi request trực tiếp đến hệ thống, kiểm tra status code, thời gian phản hồi, header X-Cache và sao chép lệnh cURL tương ứng.',
+    'pg.lead': 'Gửi request trực tiếp đến hệ thống, kiểm tra status code, độ trễ, header X-Cache / X-RateLimit và sao chép lệnh cho cURL (Bash/CMD) hoặc PowerShell.',
     'pg.presets': 'Endpoint mẫu',
     'pg.send': 'Gửi request',
     'pg.copyJson': 'Sao chép JSON',
     'pg.copyCurl': 'Sao chép cURL',
+    'pg.copyPs': 'Sao chép PowerShell',
     'pg.tokenLabel': 'Admin Bearer Token (chỉ cần cho POST /admin/* hoặc ?refresh=1)',
     'pg.tokenPh': 'Để trống với các endpoint công khai…',
 
@@ -246,16 +253,19 @@ const DICT = {
     'nav.home': 'Home',
     'nav.live': 'Live Prices',
     'nav.history': 'Price History',
-    'nav.docs': 'API Docs',
+    'nav.docs': 'Docs',
+    'nav.userDocs': 'User Guide',
+    'nav.devDocs': 'Developer Docs',
     'nav.cli': 'CLI',
     'nav.playground': 'Playground',
     'nav.legal': 'Legal',
     'nav.skip': 'Skip to main content',
-    'title.home': "VietFuel API — Vietnam Fuel Price API",
+    'title.home': "VietFuel API — Vietnam Retail Fuel Prices & REST API",
     'title.live': "Live Prices — VietFuel API",
     'title.history': "Price History — VietFuel API",
-    'title.docs': "API Documentation — VietFuel API",
-    'title.cli': "Terminal CLI — VietFuel API",
+    'title.docs': "User Guide — VietFuel API",
+    'title.devDocs': "Developer & API Docs — VietFuel API",
+    'title.cli': "Terminal CLI (vietfuel) — VietFuel API",
     'title.playground': "API Playground — VietFuel API",
     'title.legal': "Legal — VietFuel API",
     'aria.theme': "Switch light/dark theme",
@@ -293,40 +303,41 @@ const DICT = {
     'common.statusHealthy': 'All systems operational — 12/12 sources ready',
     'common.statusDegraded': 'API online — syncing sources on demand',
     'common.statusError': 'Unable to reach /api/v1/health',
-    'footer.about': 'Independent open-source REST API aggregating retail fuel prices in Vietnam from 12 public distributor websites and 63 provinces. Provided strictly for reference; not affiliated with any company or government agency.',
+    'footer.about': 'Independent open-source project aggregating Vietnam retail fuel prices from 12 public distributors and 63 legacy provinces (34 post-merger). Hosted on Cloudflare Workers Free Tier with fair-use limits; reference only.',
     'footer.explore': 'Explore',
     'footer.resources': 'Resources & Legal',
     'footer.openapi': 'OpenAPI 3.1 Spec (JSON)',
     'footer.health': 'System Health (JSON)',
     'footer.github': 'GitHub Repository',
     'footer.legal': 'Disclaimer, Terms & Privacy',
-    'footer.license': 'Released under the MIT License • Every displayed price links directly to its public source.',
+    'footer.license': 'MIT License • Hosted on Cloudflare Free Tier • Every price links directly to its public source.',
 
     // Home
-    'home.title': 'Fast, lightweight Vietnam fuel price API with verifiable sources.',
-    'home.lead': 'Real-time retail prices aggregated from 12 distributors and 63 provinces (Region 1 & Region 2) with OpenAPI 3.1. Zero auth required — inspect on the Web or query straight from your Terminal.',
-    'home.ctaLive': 'Open live prices',
-    'home.ctaDocs': 'Read API docs',
+    'home.title': 'Check Vietnam retail fuel prices fast, clearly, and with verifiable sources.',
+    'home.lead': 'Live prices from 12 distributors and 63 legacy provinces (34 post-merger) across Region 1 & Region 2. Completely free — browse on the Web, install the npm CLI, or integrate the REST API with zero API key.',
+    'home.ctaLive': 'View live prices',
+    'home.ctaDocs': 'User Guide',
+    'home.ctaDevDocs': 'Developer Docs',
     'home.ctaOpenapi': 'Open OpenAPI 3.1',
     'home.quickTitle': 'Current Petrolimex benchmark',
-    'home.quickSub': 'Primary market benchmark — click the source hyperlink to verify directly on Petrolimex.',
+    'home.quickSub': 'Primary market reference — click the source link to verify directly on Petrolimex.',
     'home.quickMore': 'Compare all 12 sources →',
     'home.metricDate': 'Effective date',
     'home.metricSources': 'Active sources',
     'home.metricProvinces': 'Provinces & Cities',
     'home.metricProvincesNote': '(34 post-merger)',
-    'home.metricTtl': 'Cache TTL left',
-    'home.devTitle': 'Use your preferred workflow: Web, HTTP, or Terminal CLI',
-    'home.devSub': 'Clean JSON responses with CORS enabled plus a built-in CLI dashboard for terminal-first developers.',
+    'home.metricTtl': 'Refresh window left',
+    'home.devTitle': 'Use it your way: Web, npm CLI, or REST API',
+    'home.devSub': 'Install the zero-dependency vietfuel CLI in one command, or call the API directly from PowerShell, CMD, cURL, JavaScript, or Python.',
     'home.sourcesTitle': '12 Data Sources & Direct Verification Links',
     'home.sourcesSub': 'Click any distributor link below to open its official website and cross-check displayed prices.',
-    'home.archTitle': 'v2.0 Architecture — Fast, Lean & Reliable',
-    'home.feat1Title': 'Pure HTTP & Edge Cache',
-    'home.feat1Desc': 'Zero headless browsers. Runs natively on Cloudflare Workers (~339 KiB gzip) with SWR caching and stampede protection.',
-    'home.feat2Title': 'OpenAPI 3.1 & Zod Validation',
-    'home.feat2Desc': 'Every route parameter and response is validated with Zod, auto-generating /openapi.json for Postman, Bruno, and AI agents.',
-    'home.feat3Title': 'Decree 80 Adaptive Cron',
-    'home.feat3Desc': 'Polls every 15 minutes during Thursday price adjustments (14:00–17:00 ICT / UTC+7) and retains deduplicated 90-day history.',
+    'home.archTitle': 'Built for both everyday users & developers',
+    'home.feat1Title': 'Fast & Lean on Cloudflare Edge',
+    'home.feat1Desc': 'Edge-cached responses for instant reads, running cleanly on Cloudflare Workers Free Tier with per-IP fair-use protection.',
+    'home.feat2Title': 'Zero-Dep npm CLI & OpenAPI 3.1',
+    'home.feat2Desc': 'Install globally via npm install -g vietfuel (~12 kB, VI/EN) or consume /openapi.json and /llms.txt in apps and AI agents.',
+    'home.feat3Title': 'Decree 80 Adaptive Schedule',
+    'home.feat3Desc': 'Automatically polls every 15 minutes during Thursday adjustments (14:00–17:00 ICT / UTC+7) and retains 90-day history.',
 
     // Live
     'live.title': 'Live Retail Fuel Prices',
@@ -349,7 +360,7 @@ const DICT = {
 
     // History
     'history.title': 'Fuel Price History & Analytics',
-    'history.lead': 'Query recorded snapshots persisted in Cloudflare D1 / SQLite (auto-pruned after 90 days). Filter by fuel, distributor, and date range.',
+    'history.lead': 'Explore automatically recorded fuel price snapshots from the past 90 days. Filter by fuel product, distributor, and date range.',
     'history.chartTitle': 'Latest Filtered Price Chart',
     'history.filterFuel': 'Fuel',
     'history.filterSource': 'Source',
@@ -361,25 +372,28 @@ const DICT = {
     'history.reset': 'Reset',
 
     // Docs
-    'docs.title': 'REST API & CLI Documentation',
-    'docs.lead': 'Complete integration guide for VietFuel API v2.0. All public /api/v1/* endpoints remain backward-compatible under /api/*.',
+    'docs.title': 'User Guide',
+    'docs.lead': 'How to check prices on the Web, install the vietfuel CLI, read V1/V2/Flat labels, and find answers to common questions.',
+    'devDocs.title': 'Developer & AI Agent Documentation',
+    'devDocs.lead': 'Complete REST API v2.0 integration guide: endpoints, PowerShell / CMD / cURL / JS / Python snippets, Cloudflare Free Tier limits, error codes, and LLM tools.',
     'docs.tocTitle': 'On this page',
 
     // CLI Docs
-    'cli.title': 'Terminal CLI Documentation',
-    'cli.lead': 'Query Vietnam retail fuel prices across 12 distributors & 63 legacy provinces (34 post-merger) straight from your terminal. Ships with a bilingual interactive menu, responsive Unicode tables, and --json output.',
+    'cli.title': 'Terminal CLI Documentation (vietfuel)',
+    'cli.lead': 'Query Vietnam retail fuel prices across 12 distributors & 63 legacy provinces (34 post-merger) straight from your terminal. Install globally via npm install -g vietfuel (zero dependencies), bilingual VI/EN, with --json output.',
     'cli.demoTitle': 'Real CLI Output Preview',
     'cli.demoSub': 'Pick the interactive menu or any subcommand on the left to inspect the exact Unicode table layout and output produced in your terminal.',
     'cli.refTitle': 'Complete Commands & Flags Reference',
-    'cli.refSub': 'All subcommands, global flags, and environment variables supported by cli/index.ts.',
+    'cli.refSub': 'All subcommands, global flags, and environment variables supported by the vietfuel npm package.',
 
     // Playground
     'pg.title': 'Interactive API Playground',
-    'pg.lead': 'Send live requests against this deployment, inspect HTTP status, latency, X-Cache headers, and copy generated cURL commands.',
+    'pg.lead': 'Send live requests, inspect HTTP status, latency, X-Cache / X-RateLimit headers, and copy ready-to-run commands for cURL (Bash/CMD) or PowerShell.',
     'pg.presets': 'Quick presets',
     'pg.send': 'Send request',
     'pg.copyJson': 'Copy JSON',
     'pg.copyCurl': 'Copy cURL',
+    'pg.copyPs': 'Copy PowerShell',
     'pg.tokenLabel': 'Admin Bearer Token (only needed for POST /admin/* or ?refresh=1)',
     'pg.tokenPh': 'Leave blank for public endpoints…',
 
@@ -548,6 +562,8 @@ export function initShell(activePage) {
     { id: 'legal', href: '/legal', key: 'nav.legal' },
   ];
 
+  const isNavActive = (id) => id === activePage || (id === 'docs' && activePage === 'devDocs');
+
   const headerHost = document.getElementById('site-header');
   if (headerHost) {
     headerHost.className = 'site-header';
@@ -563,7 +579,7 @@ export function initShell(activePage) {
           ${navItems
             .map(
               (item) =>
-                `<a href="${item.href}" data-i18n="${item.key}"${item.id === activePage ? ' aria-current="page"' : ''}></a>`
+                `<a href="${item.href}" data-i18n="${item.key}"${isNavActive(item.id) ? ' aria-current="page"' : ''}></a>`
             )
             .join('')}
         </nav>
@@ -587,7 +603,7 @@ export function initShell(activePage) {
           ${navItems
             .map(
               (item) =>
-                `<a href="${item.href}" data-i18n="${item.key}"${item.id === activePage ? ' aria-current="page"' : ''}></a>`
+                `<a href="${item.href}" data-i18n="${item.key}"${isNavActive(item.id) ? ' aria-current="page"' : ''}></a>`
             )
             .join('')}
         </div>
@@ -652,7 +668,8 @@ export function initShell(activePage) {
             <ul class="footer-list">
               <li><a href="/live" data-i18n="nav.live"></a></li>
               <li><a href="/history" data-i18n="nav.history"></a></li>
-              <li><a href="/docs" data-i18n="nav.docs"></a></li>
+              <li><a href="/docs" data-i18n="nav.userDocs"></a></li>
+              <li><a href="/dev-docs" data-i18n="nav.devDocs"></a></li>
               <li><a href="/cli" data-i18n="nav.cli"></a></li>
               <li><a href="/playground" data-i18n="nav.playground"></a></li>
             </ul>
@@ -661,7 +678,9 @@ export function initShell(activePage) {
             <h4 data-i18n="footer.resources"></h4>
             <ul class="footer-list">
               <li><a href="/openapi.json" target="_blank" rel="noopener noreferrer" data-i18n="footer.openapi"></a></li>
+              <li><a href="/llms.txt" target="_blank" rel="noopener noreferrer">llms.txt (AI / LLM)</a></li>
               <li><a href="/api/v1/health" target="_blank" rel="noopener noreferrer" data-i18n="footer.health"></a></li>
+              <li><a href="https://www.npmjs.com/package/vietfuel" target="_blank" rel="noopener noreferrer">npm: vietfuel</a></li>
               <li><a href="https://github.com/TranQui004/vietfuel-api" target="_blank" rel="noopener noreferrer" data-i18n="footer.github"></a></li>
               <li><a href="/legal" data-i18n="footer.legal"></a></li>
             </ul>

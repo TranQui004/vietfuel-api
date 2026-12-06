@@ -16,22 +16,34 @@ import {
 
 const ORIGIN = window.location.origin;
 
-/** Code samples with comments in the active language (code itself is identical). */
+/** Code samples with comments in the active language (code itself is verified across Windows/macOS/Linux). */
 function getSnippets() {
   const en = getLang() === 'en';
   return {
-    curl: `# ${en ? 'Aggregated prices from 12 sources (VND/litre)' : 'Giá tổng hợp từ 12 nguồn (VNĐ/lít)'}
-curl -s ${ORIGIN}/api/v1/fuel-prices | jq '.data[] | {name, region1, region2}'
+    cli: `# ${en ? 'Install globally via npm (0 dependencies, Node >= 18)' : 'Cài đặt toàn cục qua npm (0 dependency, Node >= 18)'}
+npm install -g vietfuel
+
+# ${en ? 'Open interactive menu or query directly from terminal' : 'Mở menu tương tác hoặc tra cứu nhanh trên terminal'}
+vietfuel${en ? ' --lang en' : ''}
+vietfuel prices
+vietfuel province ha-noi
+
+# ${en ? 'Or run directly without installing' : 'Hoặc chạy ngay không cần cài đặt'}
+npx vietfuel prices --zone 1`,
+    powershell: `# ${en ? 'Windows PowerShell — native JSON parsing (no jq needed!)' : 'Windows PowerShell — đọc JSON trực tiếp (không cần cài jq!)'}
+(Invoke-RestMethod "${ORIGIN}/api/v1/fuel-prices").data | Format-Table name, region1, region2
+
+# ${en ? 'Prices for Hanoi (or use curl.exe instead of curl in PowerShell)' : 'Tra cứu tỉnh Hà Nội (trong PowerShell nhớ dùng curl.exe thay vì curl)'}
+(Invoke-RestMethod "${ORIGIN}/api/v1/fuel-prices/province/ha-noi").data | Format-Table name, region1
+curl.exe -s "${ORIGIN}/api/v1/fuel-prices/province/ha-noi"`,
+    curl: `# ${en ? 'macOS / Linux / Git Bash / Windows CMD (PowerShell: use curl.exe)' : 'macOS / Linux / Git Bash / Windows CMD (PowerShell: dùng curl.exe)'}
+curl -s "${ORIGIN}/api/v1/fuel-prices"
 
 # ${en ? 'Prices for Hanoi only' : 'Tra cứu riêng tỉnh Hà Nội'}
-curl -s ${ORIGIN}/api/v1/fuel-prices/province/ha-noi`,
-    cli: `# ${en ? 'Interactive terminal dashboard (auto-detects :8787 / :3000 / production)' : 'Chạy Terminal Dashboard tương tác (tự nhận diện :8787 / :3000 / production)'}
-npm run cli
+curl -s "${ORIGIN}/api/v1/fuel-prices/province/ha-noi"
 
-# ${en ? 'Or run one-shot commands without a browser' : 'Hoặc chạy lệnh nhanh không cần mở trình duyệt'}
-npm run cli -- prices
-npm run cli -- province ha-noi
-npm run cli -- source petrolimex --json${en ? '\nnpm run cli -- prices --lang en   # English output' : ''}`,
+# ${en ? 'Optional: pretty-print if jq is installed' : 'Tùy chọn: lọc gọn nếu máy đã cài jq'}
+curl -s "${ORIGIN}/api/v1/fuel-prices" | jq '.data[] | {name, region1, region2}'`,
     js: `const res = await fetch('${ORIGIN}/api/v1/fuel-prices');
 const { meta, data } = await res.json();
 
@@ -46,7 +58,7 @@ for item in payload["data"]:
   };
 }
 
-let activeTab = 'curl';
+let activeTab = 'cli';
 let latestSources = [];
 let latestHealth = null;
 let latestPlx = null;
@@ -56,8 +68,9 @@ function renderCodeTab() {
   if (!mount) return;
   const snippets = getSnippets();
   const tabs = [
-    { id: 'curl', label: 'cURL', lang: 'curl', code: snippets.curl },
-    { id: 'cli', label: 'Terminal CLI', lang: 'cli', code: snippets.cli },
+    { id: 'cli', label: 'CLI (npm)', lang: 'cli', code: snippets.cli },
+    { id: 'powershell', label: 'PowerShell', lang: 'powershell', code: snippets.powershell },
+    { id: 'curl', label: 'cURL (Bash/CMD)', lang: 'curl', code: snippets.curl },
     { id: 'js', label: 'JavaScript', lang: 'js', code: snippets.js },
     { id: 'python', label: 'Python', lang: 'python', code: snippets.python },
   ];

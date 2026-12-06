@@ -14,8 +14,8 @@
 
   <main id="main-content" class="container">
     <section class="page-hero" style="padding-block-end:1.25rem">
-      <span class="badge badge-accent" data-lang-only="vi">Cập nhật lần cuối: 05/12/2026</span>
-      <span class="badge badge-accent" data-lang-only="en" hidden>Last updated: 05 Dec 2026</span>
+      <span class="badge badge-accent" data-lang-only="vi">Cập nhật lần cuối: 06/12/2026</span>
+      <span class="badge badge-accent" data-lang-only="en" hidden>Last updated: 06 Dec 2026</span>
       <h1 style="margin-block-start:0.75rem">
         <span data-lang-only="vi">Pháp lý &amp; Quyền riêng tư</span>
         <span data-lang-only="en" hidden>Legal &amp; Privacy</span>
@@ -139,8 +139,23 @@
               </ul>
             </div>
           </div>
-          <p class="muted" data-lang-only="vi">Gợi ý ghi nguồn: <code>Nguồn: VietFuel API, tổng hợp từ trang công khai của các đơn vị phân phối.</code></p>
-          <p class="muted" data-lang-only="en" hidden>Suggested attribution: <code>Source: VietFuel API, aggregated from distributors' public pages.</code></p>
+          <aside class="infra-notice" style="margin-block-start:1rem">
+            <div class="infra-notice-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            </div>
+            <div class="infra-notice-body">
+              <strong data-lang-only="vi">Hạ tầng miễn phí &amp; Giới hạn tốc độ (Cloudflare Free Tier)</strong>
+              <strong data-lang-only="en" hidden>Free Infrastructure &amp; Fair-Use Rate Limits (Cloudflare Free Tier)</strong>
+              <p data-lang-only="vi">
+                Dịch vụ chạy trên <strong>Cloudflare Workers Free Tier</strong> (hạn mức chung <code>100.000</code> request API/ngày). Hệ thống áp dụng giới hạn <strong>60 req/phút/IP</strong> (<strong>25 req/phút/IP</strong> cho lịch sử &amp; tra cứu tỉnh) và trả <code>429 Retry-After</code> nếu vượt ngưỡng. Nếu bạn cần lưu lượng lớn, vui lòng tự triển khai từ mã nguồn MIT.
+              </p>
+              <p data-lang-only="en" hidden>
+                This public instance runs on <strong>Cloudflare Workers Free Tier</strong> (shared <code>100,000</code> API requests/day). Per-IP rate limits apply (<strong>60 req/min/IP</strong> general, <strong>25 req/min/IP</strong> for history &amp; province routes), returning <code>429 Retry-After</code> when exceeded. For high-volume usage, please self-host under the MIT license.
+              </p>
+            </div>
+          </aside>
+          <p class="muted" style="margin-block-start:0.875rem" data-lang-only="vi">Gợi ý ghi nguồn: <code>Nguồn: VietFuel API, tổng hợp từ trang công khai của các đơn vị phân phối.</code></p>
+          <p class="muted" style="margin-block-start:0.875rem" data-lang-only="en" hidden>Suggested attribution: <code>Source: VietFuel API, aggregated from distributors' public pages.</code></p>
         </section>
 
         <section id="privacy" class="panel legal-section">

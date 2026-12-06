@@ -16,6 +16,10 @@
     <section class="page-hero">
       <h1 data-i18n="pg.title">API Playground tương tác</h1>
       <p class="lead" data-i18n="pg.lead"></p>
+      <p class="muted" style="margin-block-start:0.5rem;font-size:0.875rem">
+        <span data-lang-only="vi">Lưu ý hạ tầng Cloudflare Free Tier: tối đa <strong>60 req/phút/IP</strong> (<strong>25 req/phút/IP</strong> cho <code>/history</code> &amp; <code>/province/*</code>). Trên Windows PowerShell hãy dùng nút <strong>Sao chép PowerShell</strong> hoặc lệnh <code>curl.exe</code>.</span>
+        <span data-lang-only="en" hidden>Cloudflare Free Tier note: rate-limited to <strong>60 req/min/IP</strong> (<strong>25 req/min/IP</strong> for <code>/history</code> &amp; <code>/province/*</code>). On Windows PowerShell, use <strong>Copy PowerShell</strong> or <code>curl.exe</code>.</span>
+      </p>
     </section>
 
     <section class="section" style="padding-block-start:0">
@@ -55,10 +59,12 @@
             <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center">
               <button type="button" id="pg-copy-json" class="btn btn-subtle btn-sm" data-i18n="pg.copyJson">Sao chép JSON</button>
               <button type="button" id="pg-copy-curl" class="btn btn-subtle btn-sm" data-i18n="pg.copyCurl">Sao chép cURL</button>
-              <span id="pg-status-wrap" style="display:inline-flex;align-items:center;gap:0.625rem;margin-inline-start:auto" hidden>
+              <button type="button" id="pg-copy-ps" class="btn btn-subtle btn-sm" data-i18n="pg.copyPs">Sao chép PowerShell</button>
+              <span id="pg-status-wrap" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:0.625rem;margin-inline-start:auto" hidden>
                 <span id="pg-status" class="badge">—</span>
                 <span id="pg-latency" class="muted tabular">—</span>
                 <span id="pg-cache" class="muted">—</span>
+                <span id="pg-ratelimit" class="muted tabular" hidden></span>
               </span>
             </div>
           </form>

@@ -3,39 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="Tài liệu VietFuel API v2 dạng Markdown, đọc được bởi người và LLM. Kèm /llms.txt và OpenAPI 3.1.">
+  <meta name="description" content="Hướng dẫn dành cho người dùng VietFuel — cách tra cứu giá xăng dầu Việt Nam trên Web, cài đặt CLI vietfuel, đọc ký hiệu V1/V2 và câu hỏi thường gặp.">
   <meta name="color-scheme" content="light dark">
-  <title>Tài liệu API — VietFuel API</title>
+  <title>Hướng dẫn sử dụng — VietFuel API</title>
   <link rel="icon" type="image/webp" href="/vietnam_fuel_api_logo.webp">
-  <link rel="alternate" type="text/markdown" href="/docs.md" title="Tài liệu (Markdown, Tiếng Việt)">
-  <link rel="alternate" type="text/markdown" href="/docs.en.md" title="Documentation (Markdown, English)">
+  <link rel="alternate" type="text/markdown" href="/docs.md" title="Hướng dẫn người dùng (Markdown, Tiếng Việt)">
+  <link rel="alternate" type="text/markdown" href="/docs.en.md" title="User Guide (Markdown, English)">
+  <link rel="alternate" type="text/markdown" href="/dev-docs.md" title="Tài liệu Lập trình viên (Markdown, Tiếng Việt)">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
   <link rel="stylesheet" href="/css/app.css">
 </head>
 <body>
   <header id="site-header"></header>
 
-  <main id="main-content" class="container">
+  <main id="main-content" class="container" data-docs-mode="user">
     <section class="page-hero" style="padding-block-end:1rem">
-      <h1 data-i18n="docs.title">Tài liệu REST API &amp; CLI</h1>
-      <p class="lead" data-lang-only="vi">Một trang Markdown duy nhất mô tả toàn bộ API — người đọc trên web, LLM và agent đọc bản thô <code>/docs.md</code> hoặc chỉ mục <code>/llms.txt</code>. Nội dung hai nơi luôn giống nhau.</p>
-      <p class="lead" data-lang-only="en" hidden>One Markdown page describes the whole API — humans read it here, LLMs and agents read the raw <code>/docs.en.md</code> or the <code>/llms.txt</code> index. Both always carry the same content.</p>
+      <h1 data-i18n="docs.title">Hướng dẫn dành cho Người dùng</h1>
+      <p class="lead" data-lang-only="vi">Tài liệu ngắn gọn, dễ hiểu dành cho người tra cứu giá xăng dầu trên Web hoặc Terminal CLI (<code>vietfuel</code>). Bản Markdown thô tại <code>/docs.md</code> giúp cả người và AI Agent đọc cùng một nội dung.</p>
+      <p class="lead" data-lang-only="en" hidden>Plain-language guide for checking Vietnam fuel prices on the Web or Terminal CLI (<code>vietfuel</code>). Raw Markdown lives at <code>/docs.en.md</code> so humans and AI agents share one source of truth.</p>
 
-      <div class="audience-grid">
-        <a class="audience-card" href="#danh-cho-nguoi-dung" data-anchor-vi="danh-cho-nguoi-dung" data-anchor-en="for-users">
-          <strong><span data-lang-only="vi">Người dùng</span><span data-lang-only="en" hidden>Users</span></strong>
-          <span data-lang-only="vi">Xem giá ở đâu, đọc bảng V1 / V2 / Đồng giá, câu hỏi thường gặp.</span>
-          <span data-lang-only="en" hidden>Where to see prices, reading V1 / V2 / Flat, FAQ.</span>
+      <div class="audience-grid" role="navigation" aria-label="Chọn đối tượng tài liệu">
+        <a class="audience-card is-active" href="/docs" aria-current="page">
+          <strong>
+            <span data-lang-only="vi">Dành cho Người dùng</span><span data-lang-only="en" hidden>For Users</span>
+            <span class="badge badge-accent" style="margin-inline-start:0.375rem"><span data-lang-only="vi">Đang xem</span><span data-lang-only="en" hidden>Active</span></span>
+          </strong>
+          <span data-lang-only="vi">Cách xem bảng giá trực tiếp, cài đặt CLI vietfuel, đọc ký hiệu V1/V2/Đồng giá, hạ tầng miễn phí &amp; FAQ.</span>
+          <span data-lang-only="en" hidden>How to browse live prices, install the vietfuel CLI, read V1/V2/Flat labels, free-tier notice &amp; FAQ.</span>
         </a>
-        <a class="audience-card" href="#danh-cho-lap-trinh-vien" data-anchor-vi="danh-cho-lap-trinh-vien" data-anchor-en="for-developers">
-          <strong><span data-lang-only="vi">Lập trình viên</span><span data-lang-only="en" hidden>Developers</span></strong>
-          <span data-lang-only="vi">Endpoint, mã mẫu JS / Python / PHP, mã lỗi, thực hành tốt.</span>
-          <span data-lang-only="en" hidden>Endpoints, JS / Python / PHP samples, error codes, best practices.</span>
-        </a>
-        <a class="audience-card" href="#danh-cho-ai-va-agent" data-anchor-vi="danh-cho-ai-va-agent" data-anchor-en="for-ai-and-agents">
-          <strong><span data-lang-only="vi">AI &amp; agent</span><span data-lang-only="en" hidden>AI &amp; agents</span></strong>
-          <span data-lang-only="vi">llms.txt, định nghĩa tool cho function calling, mẫu system prompt.</span>
-          <span data-lang-only="en" hidden>llms.txt, function-calling tool definition, system prompt template.</span>
+        <a class="audience-card" href="/dev-docs">
+          <strong>
+            <span data-lang-only="vi">Dành cho Lập trình viên &amp; AI →</span><span data-lang-only="en" hidden>For Developers &amp; AI →</span>
+          </strong>
+          <span data-lang-only="vi">REST API endpoints, ví dụ PowerShell / CMD / cURL / JS / Python, mã lỗi HTTP, Rate Limit &amp; tích hợp LLM.</span>
+          <span data-lang-only="en" hidden>REST API endpoints, PowerShell / CMD / cURL / JS / Python samples, HTTP error codes, rate limits &amp; LLM tools.</span>
         </a>
       </div>
 
@@ -59,19 +60,26 @@
             <div class="open-menu-popover" id="md-open-list" role="menu" hidden>
               <a class="open-menu-item" role="menuitem" id="md-raw" href="/docs.md" target="_blank" rel="noopener noreferrer">
                 <span class="open-menu-item-title">
-                  <span data-lang-only="vi">Bản Markdown thô</span><span data-lang-only="en" hidden>Raw Markdown</span>
+                  <span data-lang-only="vi">Bản Markdown thô (Người dùng)</span><span data-lang-only="en" hidden>Raw Markdown (User Guide)</span>
                 </span>
                 <span class="open-menu-item-meta" id="md-raw-path">/docs.md</span>
+              </a>
+              <a class="open-menu-item" role="menuitem" href="/dev-docs.md" target="_blank" rel="noopener noreferrer">
+                <span class="open-menu-item-title">
+                  <span data-lang-only="vi">Tài liệu Dev (Markdown)</span><span data-lang-only="en" hidden>Developer Docs (Markdown)</span>
+                </span>
+                <span class="open-menu-item-meta">/dev-docs.md</span>
+              </a>
+              <a class="open-menu-item" role="menuitem" href="/cli.md" target="_blank" rel="noopener noreferrer">
+                <span class="open-menu-item-title">
+                  <span data-lang-only="vi">Tài liệu CLI (Markdown)</span><span data-lang-only="en" hidden>CLI Docs (Markdown)</span>
+                </span>
+                <span class="open-menu-item-meta">/cli.md</span>
               </a>
               <a class="open-menu-item" role="menuitem" href="/llms.txt" target="_blank" rel="noopener noreferrer">
                 <span class="open-menu-item-title">llms.txt</span>
                 <span class="open-menu-item-meta" data-lang-only="vi">Chỉ mục ngắn cho LLM</span>
                 <span class="open-menu-item-meta" data-lang-only="en" hidden>LLM discovery index</span>
-              </a>
-              <a class="open-menu-item" role="menuitem" href="/openapi.json" target="_blank" rel="noopener noreferrer">
-                <span class="open-menu-item-title">openapi.json</span>
-                <span class="open-menu-item-meta" data-lang-only="vi">Đặc tả OpenAPI 3.1</span>
-                <span class="open-menu-item-meta" data-lang-only="en" hidden>OpenAPI 3.1 spec</span>
               </a>
             </div>
           </div>

@@ -17,8 +17,8 @@ function getCliSections() {
       desc: en
         ? 'Run with no arguments to open the interactive menu. Press 1–7 to explore live prices, searchable pickers, history, health, or admin actions.'
         : 'Chạy không kèm tham số để mở menu tương tác. Nhập số 1–7 để xem giá, tìm nhanh đầu mối/tỉnh thành, xem lịch sử hoặc quản trị.',
-      cmd: en ? 'npm run cli -- --lang en' : 'npm run cli',
-      windowTitle: en ? 'npm run cli -- --lang en' : 'npm run cli',
+      cmd: en ? 'vietfuel --lang en' : 'vietfuel',
+      windowTitle: en ? 'vietfuel --lang en' : 'vietfuel',
       ansi: CLI_REAL_SAMPLES.menu[langKey],
     },
     {
@@ -27,8 +27,8 @@ function getCliSections() {
       desc: en
         ? 'Displays all subcommands, flags, and environment variables directly in the terminal.'
         : 'Hiển thị đầy đủ danh sách lệnh con, cờ tùy chọn và biến môi trường ngay trên terminal.',
-      cmd: en ? 'npm run cli -- --help --lang en' : 'npm run cli -- --help',
-      windowTitle: 'npm run cli -- --help',
+      cmd: en ? 'vietfuel --help --lang en' : 'vietfuel --help',
+      windowTitle: 'vietfuel --help',
       ansi: CLI_REAL_SAMPLES.help[langKey],
     },
     {
@@ -37,8 +37,8 @@ function getCliSections() {
       desc: en
         ? 'Real output comparing all active distributors, automatically chunked into clean rounded Unicode tables that fit your terminal width.'
         : 'Kết quả thực tế so sánh tất cả đầu mối đang hoạt động, tự động chia nhóm bảng Unicode bo góc vừa khít độ rộng terminal.',
-      cmd: en ? 'npm run cli -- prices --lang en' : 'npm run cli -- prices',
-      windowTitle: 'npm run cli -- prices',
+      cmd: en ? 'vietfuel prices --lang en' : 'vietfuel prices',
+      windowTitle: 'vietfuel prices',
       ansi: CLI_REAL_SAMPLES.prices[langKey],
     },
     {
@@ -47,8 +47,8 @@ function getCliSections() {
       desc: en
         ? 'Inspect full Region 1 / Region 2 / Flat prices and official verification URL for a single distributor.'
         : 'Xem chi tiết giá Vùng 1 / Vùng 2 / Đồng giá cùng URL gốc đối chiếu của một đầu mối cụ thể.',
-      cmd: en ? 'npm run cli -- source petrolimex --lang en' : 'npm run cli -- source petrolimex',
-      windowTitle: 'npm run cli -- source petrolimex',
+      cmd: en ? 'vietfuel source petrolimex --lang en' : 'vietfuel source petrolimex',
+      windowTitle: 'vietfuel source petrolimex',
       ansi: CLI_REAL_SAMPLES.source[langKey],
     },
     {
@@ -57,8 +57,8 @@ function getCliSections() {
       desc: en
         ? 'Real output for any of the 63 legacy Vietnamese provinces (34 post-merger administrative units, matching official tariff lists).'
         : 'Kết quả thực tế khi tra cứu bất kỳ tỉnh nào trong danh sách 63 tỉnh thành cũ (34 tỉnh/thành sau sáp nhập, đúng bảng phân vùng ngành xăng dầu).',
-      cmd: en ? 'npm run cli -- province ha-noi --lang en' : 'npm run cli -- province ha-noi',
-      windowTitle: 'npm run cli -- province ha-noi',
+      cmd: en ? 'vietfuel province ha-noi --lang en' : 'vietfuel province ha-noi',
+      windowTitle: 'vietfuel province ha-noi',
       ansi: CLI_REAL_SAMPLES.province[langKey],
     },
     {
@@ -68,31 +68,31 @@ function getCliSections() {
         ? 'Filter provinces by pricing zone (--region 1|2) or name/slug substring (--q).'
         : 'Lọc danh sách tỉnh theo phân vùng (--region 1|2) hoặc chuỗi tên/slug (--q).',
       cmd: en
-        ? 'npm run cli -- provinces --region 2 --q lao --lang en'
-        : 'npm run cli -- provinces --region 2 --q lao',
-      windowTitle: 'npm run cli -- provinces --region 2 --q lao',
+        ? 'vietfuel provinces --region 2 --q lao --lang en'
+        : 'vietfuel provinces --region 2 --q lao',
+      windowTitle: 'vietfuel provinces --region 2 --q lao',
       ansi: CLI_REAL_SAMPLES.provinces[langKey],
     },
     {
       id: 'cli-history',
       title: en ? '5. Price History (90 Days)' : '5. Lịch sử giá (90 ngày)',
       desc: en
-        ? 'Query persisted Cloudflare D1 / SQLite snapshots filtered by fuel name, source, date range, and row limit.'
-        : 'Truy vấn các bản ghi lịch sử lưu trong Cloudflare D1 / SQLite theo tên nhiên liệu, nguồn, khoảng ngày và số dòng.',
+        ? 'Query persisted snapshots from the last 90 days filtered by fuel name, source, date range, and row limit.'
+        : 'Truy vấn các bản ghi lịch sử trong 90 ngày gần nhất theo tên nhiên liệu, nguồn, khoảng ngày và số dòng.',
       cmd: en
-        ? 'npm run cli -- history --fuel "RON 95" --limit 5 --lang en'
-        : 'npm run cli -- history --fuel "RON 95" --limit 5',
-      windowTitle: 'npm run cli -- history --fuel "RON 95" --limit 5',
+        ? 'vietfuel history --fuel "RON 95" --limit 5 --lang en'
+        : 'vietfuel history --fuel "RON 95" --limit 5',
+      windowTitle: 'vietfuel history --fuel "RON 95" --limit 5',
       ansi: CLI_REAL_SAMPLES.history[langKey],
     },
     {
       id: 'cli-health',
       title: en ? '6. System Health & Cache TTL' : '6. Trạng thái hệ thống & Cache TTL',
       desc: en
-        ? 'Real output inspecting overall status, KV/D1 storage backends, and remaining TTL across all 12 distributors.'
-        : 'Kết quả thực tế kiểm tra trạng thái hệ thống, storage KV/D1 đang dùng và thời gian cache còn lại của 12 nguồn.',
-      cmd: en ? 'npm run cli -- health --lang en' : 'npm run cli -- health',
-      windowTitle: 'npm run cli -- health',
+        ? 'Real output inspecting overall status, storage backends, and remaining TTL across all 12 distributors.'
+        : 'Kết quả thực tế kiểm tra trạng thái hệ thống, hạ tầng lưu trữ và thời gian cache còn lại của 12 nguồn.',
+      cmd: en ? 'vietfuel health --lang en' : 'vietfuel health',
+      windowTitle: 'vietfuel health',
       ansi: CLI_REAL_SAMPLES.health[langKey],
     },
     {
@@ -101,18 +101,18 @@ function getCliSections() {
       desc: en
         ? 'Real output triggering an on-demand scrape for luatvietnam (no token needed in local Wrangler dev; pass --token in production).'
         : 'Kết quả thực tế khi kích hoạt cào mới ngay cho nguồn luatvietnam (mở sẵn trên Wrangler local; cần --token ở production).',
-      cmd: en ? 'npm run cli -- scrape luatvietnam --lang en' : 'npm run cli -- scrape luatvietnam',
-      windowTitle: 'npm run cli -- scrape luatvietnam',
+      cmd: en ? 'vietfuel scrape luatvietnam --lang en' : 'vietfuel scrape luatvietnam',
+      windowTitle: 'vietfuel scrape luatvietnam',
       ansi: CLI_REAL_SAMPLES.scrape[langKey],
     },
     {
       id: 'cli-json',
       title: en ? 'JSON Pipe Output (--json)' : 'Xuất JSON cho Script (--json)',
       desc: en
-        ? 'Real JSON payload printed directly to stdout for piping into jq, CI pipelines, or AI agents.'
-        : 'Dữ liệu JSON thực tế xuất thẳng ra stdout để kết hợp với jq, CI/CD hoặc AI Agent.',
-      cmd: 'npm run cli -- prices --json',
-      windowTitle: 'npm run cli -- prices --json',
+        ? 'Real JSON payload printed directly to stdout for piping into PowerShell, jq, CI pipelines, or AI agents.'
+        : 'Dữ liệu JSON thực tế xuất thẳng ra stdout để kết hợp với PowerShell, jq, CI/CD hoặc AI Agent.',
+      cmd: 'vietfuel prices --json',
+      windowTitle: 'vietfuel prices --json',
       jsonPayload: CLI_REAL_SAMPLES.json,
     },
   ];

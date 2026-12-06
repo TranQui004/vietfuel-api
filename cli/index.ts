@@ -506,7 +506,7 @@ async function cmdProvinces(
 
   renderHeaderCard(`${L("TỈNH THÀNH VIỆT NAM", "VIETNAM PROVINCES")} (${payload.meta.total})`, [
     [L("Bộ lọc", "Filter"), payload.meta.filterApplied ?? L("Tất cả 63 tỉnh", "All 63 provinces")],
-    [L("Mẹo", "Tip"), L("Chạy: npm run cli -- province <slug>", "Run: npm run cli -- province <slug>")],
+    [L("Mẹo", "Tip"), L("Chạy: vietfuel province <slug>", "Run: vietfuel province <slug>")],
   ]);
 
   const rows = payload.data.map((p) => [

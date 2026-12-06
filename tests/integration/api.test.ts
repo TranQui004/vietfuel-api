@@ -208,6 +208,7 @@ describe('VietFuel API v2 Integration', () => {
     expect(bigPayloadRes.status).toBe(413);
 
     const okRes = await app.request('/api/v1/health', {}, env);
+    expect(okRes.headers.get('Content-Type')).toBe('application/json; charset=utf-8');
     expect(okRes.headers.get('X-Robots-Tag')).toBe('noindex, nofollow');
     expect(okRes.headers.get('X-Frame-Options')).toBe('DENY');
     expect(okRes.headers.get('Permissions-Policy')).toContain('geolocation=()');

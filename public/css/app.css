@@ -2639,11 +2639,23 @@ select {
   transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
 }
 
-.audience-card strong { font-size: 1rem; }
+.audience-card strong {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 1rem;
+}
 
 .audience-card span {
   font-size: 0.875rem;
   color: var(--color-text-secondary);
+}
+
+.audience-card.is-active {
+  border-color: var(--color-accent-solid);
+  background: color-mix(in srgb, var(--color-accent-solid) 6%, var(--color-bg-surface));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-accent-solid) 25%, transparent);
 }
 
 @media (hover: hover) {
@@ -2651,6 +2663,41 @@ select {
     border-color: var(--color-accent-solid);
     box-shadow: var(--shadow-card);
   }
+}
+
+/* ── Free-tier infrastructure notice ────────────────────────────────────── */
+.infra-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+  padding: 1rem 1.125rem;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-accent-solid) 6%, var(--color-bg-surface));
+  border: 1px solid color-mix(in srgb, var(--color-accent-solid) 26%, var(--color-border-subtle));
+}
+
+.infra-notice-icon {
+  flex-shrink: 0;
+  color: var(--color-accent-solid);
+  padding-top: 0.125rem;
+}
+
+.infra-notice-body {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.infra-notice-body strong {
+  font-size: 0.9375rem;
+  color: var(--color-text-primary);
+}
+
+.infra-notice-body p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
 }
 
 

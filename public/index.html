@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="VietFuel API v2 — REST API giá xăng dầu Việt Nam thời gian thực từ 12 đầu mối phân phối và 63 tỉnh thành (Vùng 1 & Vùng 2).">
+  <meta name="description" content="VietFuel API v2 — Tra cứu giá xăng dầu Việt Nam từ 12 đầu mối phân phối và 63 tỉnh thành cũ (34 sau sáp nhập) qua Web, Terminal CLI (npm: vietfuel) và REST API miễn phí.">
   <meta name="color-scheme" content="light dark">
-  <title>VietFuel API — API Giá Xăng Dầu Việt Nam</title>
+  <title>VietFuel API — Giá Xăng Dầu Việt Nam &amp; REST API</title>
   <link rel="icon" type="image/webp" href="/vietnam_fuel_api_logo.webp">
   <link rel="stylesheet" href="/css/app.css">
 </head>
@@ -21,12 +21,12 @@
             <span class="status-dot" aria-hidden="true"></span>
             <span id="home-status-text" data-i18n="common.loading">Đang kiểm tra trạng thái API…</span>
           </div>
-          <h1 data-i18n="home.title">API giá xăng dầu Việt Nam nhanh, nhẹ và minh bạch nguồn gốc.</h1>
+          <h1 data-i18n="home.title">Tra cứu giá xăng dầu Việt Nam nhanh, chuẩn và minh bạch nguồn gốc.</h1>
           <p class="lead" data-i18n="home.lead"></p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="/live" data-i18n="home.ctaLive">Xem bảng giá trực tiếp</a>
-            <a class="btn btn-subtle" href="/docs" data-i18n="home.ctaDocs">Đọc tài liệu API</a>
-            <a class="btn btn-ghost" href="/openapi.json" target="_blank" rel="noopener noreferrer" data-i18n="home.ctaOpenapi">Mở OpenAPI 3.1</a>
+            <a class="btn btn-subtle" href="/docs" data-i18n="home.ctaDocs">Hướng dẫn người dùng</a>
+            <a class="btn btn-ghost" href="/dev-docs" data-i18n="home.ctaDevDocs">Tài liệu Lập trình viên</a>
           </div>
         </div>
 
@@ -135,6 +135,23 @@
           <p class="section-desc" data-i18n="home.feat3Desc"></p>
         </article>
       </div>
+
+      <!-- Free-tier infrastructure transparency notice -->
+      <aside class="infra-notice" style="margin-block-start:1.25rem" aria-label="Hạ tầng miễn phí Cloudflare">
+        <div class="infra-notice-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        </div>
+        <div class="infra-notice-body">
+          <strong data-lang-only="vi">Lưu ý về hạ tầng miễn phí (Cloudflare Workers Free Tier)</strong>
+          <strong data-lang-only="en" hidden>Free Infrastructure Notice (Cloudflare Workers Free Tier)</strong>
+          <p data-lang-only="vi">
+            Dự án cộng đồng này vận hành hoàn toàn trên <strong>Cloudflare Free Tier</strong> (giới hạn chung <code>100.000</code> request API/ngày). Để giữ dịch vụ ổn định cho mọi người, hệ thống bật Edge Cache và giới hạn tốc độ <strong>60 req/phút/IP</strong> (<strong>25 req/phút/IP</strong> cho lịch sử &amp; tra cứu tỉnh). Nếu bạn tích hợp vào ứng dụng có lưu lượng lớn, vui lòng cache phía client 15–60 phút hoặc <a href="/dev-docs#tu-trien-khai">tự triển khai miễn phí trên tài khoản Cloudflare của riêng bạn</a>.
+          </p>
+          <p data-lang-only="en" hidden>
+            This community service runs entirely on <strong>Cloudflare Workers Free Tier</strong> (shared <code>100,000</code> API requests/day quota). To keep it reliable for everyone, Edge Caching and per-IP rate limits apply (<strong>60 req/min/IP</strong> general, <strong>25 req/min/IP</strong> for history &amp; province lookups). For high-traffic apps, please cache responses for 15–60 minutes or <a href="/dev-docs#self-hosting">self-host for free on your own Cloudflare account</a>.
+          </p>
+        </div>
+      </aside>
     </section>
   </main>
 

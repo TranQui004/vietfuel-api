@@ -34,7 +34,7 @@ vietfuel prices --json
 
 | Command | Flags | Description |
 | --- | --- | --- |
-| `npm run cli` | `--lang vi\|en`, `--url` | Interactive numbered menu (1–7) |
+| `vietfuel` | `--lang vi\|en`, `--url`, `--version` | Interactive numbered menu (1–7) |
 | `prices` | `--zone both\|1\|2`, `--json` | Aggregated retail prices across all 12 sources |
 | `source <id>` | `--json` | Single distributor prices (`petrolimex`, `pvoil`, `luatvietnam`, etc.) |
 | `province <slug>` | `--json` | Retail prices for any of the 63 legacy provinces (`ha-noi`, `ho-chi-minh`, etc.) |
@@ -46,7 +46,7 @@ vietfuel prices --json
 
 ## Real Captured Outputs
 
-### Interactive Menu (`npm run cli -- --lang en`)
+### Interactive Menu (`vietfuel --lang en`)
 
 ```text
 ╭──────────────────────────────────────────────────────╮
@@ -74,13 +74,13 @@ vietfuel prices --json
 Select option (0-7): 
 ```
 
-### Help (`npm run cli -- --help --lang en`)
+### Help (`vietfuel --help --lang en`)
 
 ```text
 ╭───────────────────────────────────────────────────────────────────────╮
 │  VIETFUEL API v2 — TERMINAL CLI                                       │
 ├───────────────────────────────────────────────────────────────────────┤
-│  Usage: npm run cli [-- <command> [args] [options]]                   │
+│  Usage: vietfuel [<command> [args] [options]]                         │
 │  Default: Auto-detects :8787 (Wrangler), :3000 (Node), or production  │
 ╰───────────────────────────────────────────────────────────────────────╯
 
@@ -100,7 +100,7 @@ Select option (0-7):
 Global flags: --url <baseUrl>  --token <ADMIN_TOKEN>  --json  --lang vi|en  --help
 ```
 
-### 1. Aggregated Prices (`npm run cli -- prices --lang en`)
+### 1. Aggregated Prices (`vietfuel prices --lang en`)
 
 ```text
 ╭──────────────────────────────────────────────────────────╮
@@ -149,7 +149,7 @@ Source verification URLs:
   LVN    LuatVietnam      https://luatvietnam.vn/bang-gia-xang-dau-hom-nay.html
 ```
 
-### 2. Single Distributor (`npm run cli -- source petrolimex --lang en`)
+### 2. Single Distributor (`vietfuel source petrolimex --lang en`)
 
 ```text
 ╭──────────────────────────────────────────────────────╮
@@ -172,7 +172,7 @@ Source verification URLs:
 ╰─────────────────────┴──────────┴──────────┴──────────────╯
 ```
 
-### 3. Province Lookup (`npm run cli -- province ha-noi --lang en`)
+### 3. Province Lookup (`vietfuel province ha-noi --lang en`)
 
 ```text
 ╭───────────────────────────────────────────────────────────╮
@@ -195,14 +195,14 @@ Source verification URLs:
 ╰─────────────────────┴────────────────╯
 ```
 
-### 4. Filter 63 Provinces (`npm run cli -- provinces --region 2 --q lao --lang en`)
+### 4. Filter 63 Provinces (`vietfuel provinces --region 2 --q lao --lang en`)
 
 ```text
 ╭──────────────────────────────────────────────────────╮
 │  VIETNAM PROVINCES (1)                               │
 ├──────────────────────────────────────────────────────┤
 │  Filter: region=2&q=lao                              │
-│  Tip: Run: npm run cli -- province <slug>            │
+│  Tip: Run: vietfuel province <slug>                  │
 ╰──────────────────────────────────────────────────────╯
 
 ╭─────────┬─────────────────┬────────╮
@@ -212,7 +212,7 @@ Source verification URLs:
 ╰─────────┴─────────────────┴────────╯
 ```
 
-### 5. Price History (`npm run cli -- history --fuel "RON 95" --limit 5 --lang en`)
+### 5. Price History (`vietfuel history --fuel "RON 95" --limit 5 --lang en`)
 
 ```text
 ╭──────────────────────────────────────────────────────╮
@@ -233,7 +233,7 @@ Source verification URLs:
 ╰────────────┴─────────────────┴─────────────────────┴────────┴────────╯
 ```
 
-### 6. System Health (`npm run cli -- health --lang en`)
+### 6. System Health (`vietfuel health --lang en`)
 
 ```text
 ╭───────────────────────────────────────────────────────╮
@@ -263,7 +263,7 @@ Source verification URLs:
 ╰────────────────────┴─────────────────────┴─────────┴───────╯
 ```
 
-### 7. Admin Scrape (`npm run cli -- scrape luatvietnam --lang en`)
+### 7. Admin Scrape (`vietfuel scrape luatvietnam --lang en`)
 
 ```text
 ╭──────────────────────────────────────────────────────╮
@@ -292,7 +292,7 @@ Source verification URLs:
 ╰────────────────────┴─────────────────────┴────────┴────────╯
 ```
 
-### JSON Output (`npm run cli -- prices --json`)
+### JSON Output (`vietfuel prices --json`)
 
 ```json
 {

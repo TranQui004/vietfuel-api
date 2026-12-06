@@ -5,7 +5,7 @@ import { getLang, onLangChange } from './core.js';
 /**
  * VietFuel API Flow Orbit — Interactive 3D Slanted Orbit Illustration
  * Adapted from the Model Orbit pattern:
- * - 8 independent Vietnamese fuel distributors sit evenly on a slanted elliptical rim
+ * - 9 independent Vietnamese fuel distributors sit evenly on a slanted elliptical rim
  * - Curved Bezier data beams arc from every distributor into the central VietFuel Edge Hub
  * - Luminous sparks stream continuously along beams (honoring prefers-reduced-motion)
  * - Drag sideways with inertia glide or use Left/Right arrow keys; hover any tile for tooltip

@@ -209,6 +209,8 @@ function startNodeServer(): void {
   nodeHost.get('/llms-full.txt', serveTextFile('llms-full.txt', 'text/plain'));
   nodeHost.get('/docs.md', serveTextFile('docs.md', 'text/markdown'));
   nodeHost.get('/docs.en.md', serveTextFile('docs.en.md', 'text/markdown'));
+  nodeHost.get('/dev-docs.md', serveTextFile('dev-docs.md', 'text/markdown'));
+  nodeHost.get('/dev-docs.en.md', serveTextFile('dev-docs.en.md', 'text/markdown'));
   nodeHost.get('/cli.md', serveTextFile('cli.md', 'text/markdown'));
   nodeHost.get('/cli.en.md', serveTextFile('cli.en.md', 'text/markdown'));
 
@@ -227,6 +229,8 @@ function startNodeServer(): void {
     ['/history.html', 'history.html'],
     ['/docs', 'docs.html'],
     ['/docs.html', 'docs.html'],
+    ['/dev-docs', 'dev-docs.html'],
+    ['/dev-docs.html', 'dev-docs.html'],
     ['/cli', 'cli.html'],
     ['/cli.html', 'cli.html'],
     ['/playground', 'playground.html'],

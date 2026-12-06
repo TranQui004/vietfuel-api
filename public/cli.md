@@ -37,7 +37,7 @@ vietfuel prices --json
 
 | Lệnh | Cờ hỗ trợ | Mô tả |
 | --- | --- | --- |
-| `npm run cli` | `--lang vi\|en`, `--url` | Menu tương tác đánh số 1–7 |
+| `vietfuel` | `--lang vi\|en`, `--url`, `--version` | Menu tương tác đánh số 1–7 |
 | `prices` | `--zone both\|1\|2`, `--json` | Giá bán lẻ tổng hợp từ 12 nguồn |
 | `source <id>` | `--json` | Giá chi tiết của 1 đầu mối (`petrolimex`, `pvoil`, `luatvietnam`…) |
 | `province <slug>` | `--json` | Giá tại 1 trong 63 tỉnh thành cũ (`ha-noi`, `ho-chi-minh`…) |
@@ -49,7 +49,7 @@ vietfuel prices --json
 
 ## Kết quả chạy thực tế
 
-### Menu tương tác (`npm run cli`)
+### Menu tương tác (`vietfuel`)
 
 ```text
 ╭──────────────────────────────────────────────────────╮
@@ -77,13 +77,13 @@ vietfuel prices --json
 Chọn chức năng (0-7): 
 ```
 
-### Trợ giúp (`npm run cli -- --help`)
+### Trợ giúp (`vietfuel --help`)
 
 ```text
 ╭──────────────────────────────────────────────────────────────────╮
 │  VIETFUEL API v2 — CÔNG CỤ DÒNG LỆNH                             │
 ├──────────────────────────────────────────────────────────────────┤
-│  Cách dùng: npm run cli [-- <command> [args] [options]]          │
+│  Cách dùng: vietfuel [<command> [args] [options]]                │
 │  Mặc định: Tự dò :8787 (Wrangler), :3000 (Node), rồi production  │
 ╰──────────────────────────────────────────────────────────────────╯
 
@@ -103,7 +103,7 @@ Chọn chức năng (0-7):
 Tùy chọn chung: --url <baseUrl>  --token <ADMIN_TOKEN>  --json  --lang vi|en  --help
 ```
 
-### 1. Giá tổng hợp 12 nguồn (`npm run cli -- prices`)
+### 1. Giá tổng hợp 12 nguồn (`vietfuel prices`)
 
 ```text
 ╭──────────────────────────────────────────────────────────╮
@@ -152,7 +152,7 @@ Trang gốc để đối chiếu:
   LVN    LuatVietnam      https://luatvietnam.vn/bang-gia-xang-dau-hom-nay.html
 ```
 
-### 2. Giá theo 1 đầu mối (`npm run cli -- source petrolimex`)
+### 2. Giá theo 1 đầu mối (`vietfuel source petrolimex`)
 
 ```text
 ╭──────────────────────────────────────────────────────╮
@@ -175,7 +175,7 @@ Trang gốc để đối chiếu:
 ╰─────────────────────┴────────┴────────┴──────────╯
 ```
 
-### 3. Giá theo tỉnh thành (`npm run cli -- province ha-noi`)
+### 3. Giá theo tỉnh thành (`vietfuel province ha-noi`)
 
 ```text
 ╭─────────────────────────────────────────────────────────────╮
@@ -198,14 +198,14 @@ Trang gốc để đối chiếu:
 ╰─────────────────────┴────────────────╯
 ```
 
-### 4. Lọc 63 tỉnh thành (`npm run cli -- provinces --region 2 --q lao`)
+### 4. Lọc 63 tỉnh thành (`vietfuel provinces --region 2 --q lao`)
 
 ```text
 ╭──────────────────────────────────────────────────────╮
 │  TỈNH THÀNH VIỆT NAM (1)                             │
 ├──────────────────────────────────────────────────────┤
 │  Bộ lọc: region=2&q=lao                              │
-│  Mẹo: Chạy: npm run cli -- province <slug>           │
+│  Mẹo: Chạy: vietfuel province <slug>                 │
 ╰──────────────────────────────────────────────────────╯
 
 ╭────────────────┬──────────────────┬────────╮
@@ -215,7 +215,7 @@ Trang gốc để đối chiếu:
 ╰────────────────┴──────────────────┴────────╯
 ```
 
-### 5. Lịch sử giá (`npm run cli -- history --fuel "RON 95" --limit 5`)
+### 5. Lịch sử giá (`vietfuel history --fuel "RON 95" --limit 5`)
 
 ```text
 ╭──────────────────────────────────────────────────────╮
@@ -236,7 +236,7 @@ Trang gốc để đối chiếu:
 ╰────────────┴─────────────────┴─────────────────────┴────────┴────────╯
 ```
 
-### 6. Trạng thái hệ thống (`npm run cli -- health`)
+### 6. Trạng thái hệ thống (`vietfuel health`)
 
 ```text
 ╭────────────────────────────────────────────────────────────╮
@@ -266,7 +266,7 @@ Trang gốc để đối chiếu:
 ╰────────────────────┴─────────────────────┴────────────┴───────╯
 ```
 
-### 7. Quản trị Admin (`npm run cli -- scrape luatvietnam`)
+### 7. Quản trị Admin (`vietfuel scrape luatvietnam`)
 
 ```text
 ╭──────────────────────────────────────────────────────╮
@@ -295,7 +295,7 @@ Trang gốc để đối chiếu:
 ╰────────────────────┴─────────────────────┴──────────────┴──────────╯
 ```
 
-### Xuất JSON (`npm run cli -- prices --json`)
+### Xuất JSON (`vietfuel prices --json`)
 
 ```json
 {

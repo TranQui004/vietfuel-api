@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Tài liệu Lập trình viên & AI Agent cho VietFuel API v2 — REST endpoints, ví dụ PowerShell/CMD/cURL/JS/Python, Rate Limit, OpenAPI 3.1 và /llms.txt.">
+  <meta name="color-scheme" content="light dark">
+  <title>Tài liệu Lập trình viên &amp; API — VietFuel API</title>
+  <link rel="icon" type="image/webp" href="/vietnam_fuel_api_logo.webp">
+  <link rel="alternate" type="text/markdown" href="/dev-docs.md" title="Tài liệu Lập trình viên (Markdown, Tiếng Việt)">
+  <link rel="alternate" type="text/markdown" href="/dev-docs.en.md" title="Developer Documentation (Markdown, English)">
+  <link rel="alternate" type="text/markdown" href="/docs.md" title="Hướng dẫn người dùng (Markdown, Tiếng Việt)">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main id="main-content" class="container" data-docs-mode="dev">
+    <section class="page-hero" style="padding-block-end:1rem">
+      <h1 data-i18n="devDocs.title">Tài liệu Lập trình viên &amp; AI Agent</h1>
+      <p class="lead" data-lang-only="vi">Đặc tả kỹ thuật đầy đủ của VietFuel REST API v2.0 — hỗ trợ Windows PowerShell, CMD, cURL, JS, Python, CLI npm và chuẩn đọc máy cho LLM (<code>/dev-docs.md</code>, <code>/llms.txt</code>, <code>/openapi.json</code>).</p>
+      <p class="lead" data-lang-only="en" hidden>Complete technical reference for VietFuel REST API v2.0 — PowerShell, CMD, cURL, JS, Python, npm CLI, and machine-readable LLM resources (<code>/dev-docs.en.md</code>, <code>/llms.txt</code>, <code>/openapi.json</code>).</p>
+
+      <div class="audience-grid" role="navigation" aria-label="Chọn đối tượng tài liệu">
+        <a class="audience-card" href="/docs">
+          <strong>
+            <span data-lang-only="vi">← Dành cho Người dùng</span><span data-lang-only="en" hidden>← For Users</span>
+          </strong>
+          <span data-lang-only="vi">Hướng dẫn xem giá trên Web, cài đặt nhanh CLI vietfuel, đọc bảng V1/V2/Đồng giá &amp; FAQ không cần biết code.</span>
+          <span data-lang-only="en" hidden>Plain-language guide for Web lookup, vietfuel CLI install, V1/V2/Flat labels &amp; FAQ — no coding needed.</span>
+        </a>
+        <a class="audience-card is-active" href="/dev-docs" aria-current="page">
+          <strong>
+            <span data-lang-only="vi">Dành cho Lập trình viên &amp; AI</span><span data-lang-only="en" hidden>For Developers &amp; AI</span>
+            <span class="badge badge-accent" style="margin-inline-start:0.375rem"><span data-lang-only="vi">Đang xem</span><span data-lang-only="en" hidden>Active</span></span>
+          </strong>
+          <span data-lang-only="vi">Endpoints, ví dụ PowerShell / CMD / cURL / JS / Python, Edge Cache, Rate Limit 429, Function Calling &amp; Tự triển khai.</span>
+          <span data-lang-only="en" hidden>Endpoints, PowerShell / CMD / cURL / JS / Python, Edge Cache, 429 Rate Limits, Function Calling &amp; Self-hosting.</span>
+        </a>
+      </div>
+
+      <div class="md-toolbar">
+        <div class="md-toolbar-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="md-copy">
+            <span data-lang-only="vi">Sao chép Markdown cho LLM</span><span data-lang-only="en" hidden>Copy Markdown for LLM</span>
+          </button>
+          <div class="open-menu" id="md-open-menu">
+            <button
+              type="button"
+              class="btn btn-subtle btn-sm open-menu-trigger"
+              id="md-open-trigger"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls="md-open-list"
+            >
+              <span data-lang-only="vi">Mở</span><span data-lang-only="en" hidden>Open</span>
+              <svg class="cb-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="open-menu-popover" id="md-open-list" role="menu" hidden>
+              <a class="open-menu-item" role="menuitem" id="md-raw" href="/dev-docs.md" target="_blank" rel="noopener noreferrer">
+                <span class="open-menu-item-title">
+                  <span data-lang-only="vi">Bản Markdown thô (Dev)</span><span data-lang-only="en" hidden>Raw Markdown (Dev)</span>
+                </span>
+                <span class="open-menu-item-meta" id="md-raw-path">/dev-docs.md</span>
+              </a>
+              <a class="open-menu-item" role="menuitem" href="/llms.txt" target="_blank" rel="noopener noreferrer">
+                <span class="open-menu-item-title">llms.txt</span>
+                <span class="open-menu-item-meta" data-lang-only="vi">Chỉ mục ngắn cho LLM</span>
+                <span class="open-menu-item-meta" data-lang-only="en" hidden>LLM discovery index</span>
+              </a>
+              <a class="open-menu-item" role="menuitem" href="/openapi.json" target="_blank" rel="noopener noreferrer">
+                <span class="open-menu-item-title">openapi.json</span>
+                <span class="open-menu-item-meta" data-lang-only="vi">Đặc tả OpenAPI 3.1</span>
+                <span class="open-menu-item-meta" data-lang-only="en" hidden>OpenAPI 3.1 spec</span>
+              </a>
+              <a class="open-menu-item" role="menuitem" href="/docs.md" target="_blank" rel="noopener noreferrer">
+                <span class="open-menu-item-title">
+                  <span data-lang-only="vi">Hướng dẫn người dùng (.md)</span><span data-lang-only="en" hidden>User Guide (.md)</span>
+                </span>
+                <span class="open-menu-item-meta">/docs.md</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="docs-layout" style="padding-block-start:0.5rem">
+      <aside class="docs-sidebar" id="docs-sidebar">
+        <nav class="rail-toc" id="rail-toc" data-i18n-aria-label="aria.docsToc" aria-label="Mục lục tài liệu">
+          <button type="button" class="docs-toc-toggle" id="docs-toc-toggle" aria-expanded="false" aria-controls="md-toc">
+            <span class="docs-toc-toggle-left">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+                <path d="M2 4h12M2 8h8M2 12h10" />
+              </svg>
+              <span data-i18n="docs.tocTitle">Mục lục tài liệu</span>
+              <span class="docs-toc-current" id="docs-toc-current"></span>
+            </span>
+            <svg class="cb-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <p class="rail-toc-title">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+              <path d="M2 4h12M2 8h8M2 12h10" />
+            </svg>
+            <span data-i18n="docs.tocTitle">Mục lục tài liệu</span>
+          </p>
+          <ul class="rail-toc-list" id="md-toc"></ul>
+        </nav>
+      </aside>
+
+      <article class="md-body" id="md-body" aria-live="polite">
+        <p class="empty-cell" data-i18n="common.loading">Đang tải dữ liệu…</p>
+      </article>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module" src="/js/docs.js"></script>
+</body>
+</html>

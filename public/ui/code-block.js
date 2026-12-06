@@ -11,6 +11,7 @@ const CODE_LANG_META = {
   cli: { label: 'Terminal CLI', family: 'shell' },
   terminal: { label: 'Terminal', family: 'shell' },
   powershell: { label: 'PowerShell', family: 'shell' },
+  cmd: { label: 'CMD', family: 'shell' },
   js: { label: 'JavaScript', family: 'js' },
   javascript: { label: 'JavaScript', family: 'js' },
   ts: { label: 'TypeScript', family: 'js' },
@@ -29,7 +30,7 @@ function highlightCodeLine(line, family) {
   if (family === 'shell') {
     if (/^\s*#/.test(line)) return `<span class="ck-comment">${escaped}</span>`;
     return escaped.replace(
-      /(#[^\n]*$)|(&quot;[^&]*?&quot;|&#39;[^&]*?&#39;|'[^']*?')|(https?:\/\/[^\s"'<>]+)|(\s--?[a-zA-Z0-9-]+)|(\b(?:curl|npm|npx|node|jq|git|docker|wrangler|cd|cp)\b)/g,
+      /(#[^\n]*$)|(&quot;[^&]*?&quot;|&#39;[^&]*?&#39;|'[^']*?')|(https?:\/\/[^\s"'<>]+)|(\s--?[a-zA-Z0-9-]+)|(\b(?:vietfuel|curl\.exe|curl|Invoke-RestMethod|Format-Table|npm|npx|node|jq|git|docker|wrangler|cd|cp)\b)/g,
       (m, comment, str, url, flag, cmd) => {
         if (comment) return `<span class="ck-comment">${comment}</span>`;
         if (str) return `<span class="ck-str">${str}</span>`;

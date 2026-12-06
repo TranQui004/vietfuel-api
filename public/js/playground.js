@@ -14,10 +14,22 @@ function buildCurlCommand() {
   const token = document.getElementById('pg-token')?.value?.trim() || '';
   const url = `${ORIGIN}${path.startsWith('/') ? path : `/${path}`}`;
 
-  const parts = ['curl'];
+  const parts = ['curl', '-s'];
   if (method !== 'GET') parts.push(`-X ${method}`);
   if (token) parts.push(`-H "Authorization: Bearer ${token}"`);
   parts.push(`"${url}"`);
+  return parts.join(' ');
+}
+
+function buildPowerShellCommand() {
+  const method = selectedMethod || 'GET';
+  const path = document.getElementById('pg-path')?.value?.trim() || '/api/v1/fuel-prices';
+  const token = document.getElementById('pg-token')?.value?.trim() || '';
+  const url = `${ORIGIN}${path.startsWith('/') ? path : `/${path}`}`;
+
+  const parts = [`Invoke-RestMethod -Uri "${url}"`];
+  if (method !== 'GET') parts.push(`-Method ${method}`);
+  if (token) parts.push(`-Headers @{ Authorization = "Bearer ${token}" }`);
   return parts.join(' ');
 }
 
@@ -33,6 +45,7 @@ async function executeRequest() {
   const statusEl = document.getElementById('pg-status');
   const latencyEl = document.getElementById('pg-latency');
   const cacheEl = document.getElementById('pg-cache');
+  const rateLimitEl = document.getElementById('pg-ratelimit');
 
   if (sendBtn) sendBtn.disabled = true;
 
@@ -45,6 +58,8 @@ async function executeRequest() {
     const ms = Math.round(performance.now() - started);
     const contentType = res.headers.get('Content-Type') || '';
     const cacheHdr = res.headers.get('X-Cache') || '—';
+    const rlLimit = res.headers.get('X-RateLimit-Limit');
+    const rlRem = res.headers.get('X-RateLimit-Remaining');
     const text = await res.text();
 
     let formatted = text;
@@ -72,6 +87,14 @@ async function executeRequest() {
     }
     if (latencyEl) latencyEl.textContent = `${ms} ms`;
     if (cacheEl) cacheEl.textContent = `X-Cache: ${cacheHdr}`;
+    if (rateLimitEl) {
+      if (rlLimit && rlRem !== null) {
+        rateLimitEl.hidden = false;
+        rateLimitEl.textContent = `RateLimit: ${rlRem}/${rlLimit}`;
+      } else {
+        rateLimitEl.hidden = true;
+      }
+    }
   } catch (err) {
     lastResponseText = '';
     renderJsonBlock(outEl, { error: err.message }, { method, label: path, status: 500 });
@@ -136,6 +159,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('pg-copy-curl')?.addEventListener('click', () => {
     copyText(buildCurlCommand());
+  });
+
+  document.getElementById('pg-copy-ps')?.addEventListener('click', () => {
+    copyText(buildPowerShellCommand());
   });
 
   if (queryEndpoint) {

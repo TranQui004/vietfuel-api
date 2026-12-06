@@ -13,6 +13,7 @@ import { copyText, escapeHtml, getLang, initShell, onLangChange } from './core.j
 
 const ORIGIN = window.location.origin;
 const PROD = 'https://vietfuel-api.tranqui.workers.dev';
+const DOCS_MODE = document.getElementById('main-content')?.getAttribute('data-docs-mode') === 'dev' ? 'dev' : 'user';
 
 let currentMarkdown = '';
 let teardownRailToc = null;
@@ -204,7 +205,8 @@ function initOpenMenu() {
 
 async function loadDocs() {
   const lang = getLang();
-  const path = lang === 'en' ? '/docs.en.md' : '/docs.md';
+  const baseName = DOCS_MODE === 'dev' ? 'dev-docs' : 'docs';
+  const path = lang === 'en' ? `/${baseName}.en.md` : `/${baseName}.md`;
   const body = document.getElementById('md-body');
   const tocEl = document.getElementById('md-toc');
   const rawLink = document.getElementById('md-raw');
@@ -259,7 +261,7 @@ async function loadDocs() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  initShell('docs');
+  initShell(DOCS_MODE === 'dev' ? 'devDocs' : 'docs');
   initOpenMenu();
   initMobileTocToggle(document.getElementById('docs-sidebar'), document.getElementById('docs-toc-toggle'));
 

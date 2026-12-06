@@ -1,35 +1,42 @@
 # VietFuel API
 
-> JSON REST API for Vietnam retail fuel prices from 12 distributors and 63 provinces, with Region 1 and Region 2 pricing. No API key required. Prices are integer VND per litre; dates are YYYY-MM-DD in Vietnam time (UTC+7).
+> JSON REST API & npm CLI (`vietfuel`) for Vietnam retail fuel prices from 12 distributors and 63 legacy provinces (34 post-merger), with Region 1 and Region 2 pricing. No API key required. Prices are integer VND per litre; dates are YYYY-MM-DD in Vietnam time (UTC+7).
 
 Key facts for agents:
 
 - Base URL: https://vietfuel-api.tranqui.workers.dev
 - All read endpoints are `GET` under `/api/v1/` and need no authentication.
 - `region1` = Region 1 price, `region2` = Region 2 price (max +2%), `price` = flat nationwide price for distributors without zones. Any of them can be `null`; do not guess missing values.
+- Hosted on Cloudflare Workers Free Tier: `60 req/min/IP` general, `25 req/min/IP` for `/history*` and `/fuel-prices/province/*` (`429 Retry-After` when exceeded). Public `GET` responses use Edge Cache (`X-Cache: EDGE-HIT`).
+- Standalone zero-dependency CLI published on npm: `npm install -g vietfuel` or `npx vietfuel prices --json`.
 - Every source has an official URL to cite; see `GET /api/v1/sources` or the docs table.
 
 ## Docs
 
-- [Full documentation (English, Markdown)](/docs.en.md): users, developers and AI sections; endpoints, errors, tool definition, prompt template
-- [Full documentation in one file](/llms-full.txt): same content as docs.en.md for single-fetch ingestion
-- [Tài liệu đầy đủ (Tiếng Việt, Markdown)](/docs.md): cùng nội dung bằng tiếng Việt
-- [Terminal CLI documentation (English, Markdown)](/cli.en.md): CLI commands, flags, and verbatim terminal outputs
-- [Tài liệu Terminal CLI (Tiếng Việt, Markdown)](/cli.md): toàn bộ lệnh CLI và kết quả chạy thực tế
+- [Developer & API documentation (English, Markdown)](/dev-docs.en.md): endpoints, OS shell examples (PowerShell/CMD/Bash), rate limits, error codes, tool definition, prompt template
+- [Tài liệu Lập trình viên & AI (Tiếng Việt, Markdown)](/dev-docs.md): toàn bộ đặc tả API và hướng dẫn tích hợp tiếng Việt
+- [Full developer reference in one file](/llms-full.txt): same content as dev-docs.en.md for single-fetch ingestion
+- [User Guide (English, Markdown)](/docs.en.md): plain-language guide for Web lookup, npm CLI, V1/V2/Flat labels, free-tier notice & FAQ
+- [Hướng dẫn người dùng (Tiếng Việt, Markdown)](/docs.md): hướng dẫn tra cứu cho người dùng phổ thông
+- [Terminal CLI documentation (English, Markdown)](/cli.en.md): `vietfuel` CLI commands, flags, and real terminal outputs
+- [Tài liệu Terminal CLI (Tiếng Việt, Markdown)](/cli.md): toàn bộ lệnh CLI `vietfuel` và kết quả chạy thực tế
 - [OpenAPI 3.1 specification](/openapi.json): machine-readable schema for every endpoint
 
 ## API
 
-- [Aggregated prices](/api/v1/fuel-prices): all sources grouped by product, with per-source prices in `data[].sources`
+- [Aggregated prices](/api/v1/fuel-prices): all 12 sources grouped by product, with per-source prices in `data[].sources`
 - [Prices by source](/api/v1/fuel-prices/petrolimex): replace `petrolimex` with any source ID
 - [Prices by province](/api/v1/fuel-prices/province/ha-noi): replace `ha-noi` with any province slug
-- [Provinces](/api/v1/provinces): 63 provinces with `slug` and `region`; filter with `?region=1|2&q=`
+- [Provinces](/api/v1/provinces): 63 legacy provinces (34 post-merger) with `slug` and `region`; filter with `?region=1|2&q=`
 - [Sources](/api/v1/sources): 12 sources with official URLs and cache status
-- [History](/api/v1/history): stored snapshots; filter with `?fuel=&source=&from=&to=&limit=`
+- [History](/api/v1/history): 90-day stored snapshots; filter with `?fuel=&source=&from=&to=&limit=`
 - [Health](/api/v1/health): system status and storage backends
 
 ## Optional
 
-- [Interactive playground](/playground): send requests from the browser
-- [Live price table](/live): human-readable comparison with source links
+- [User Guide (Web)](/docs): plain-language web guide
+- [Developer Docs (Web)](/dev-docs): interactive API & AI reference
+- [Interactive playground](/playground): send requests from the browser (with cURL & PowerShell copy)
+- [Live price table](/live): human-readable comparison with official source links
+- [npm package: vietfuel](https://www.npmjs.com/package/vietfuel): zero-dependency terminal CLI
 - [Source code](https://github.com/TranQui004/vietfuel-api): MIT licensed

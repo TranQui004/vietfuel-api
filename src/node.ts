@@ -237,6 +237,8 @@ function startNodeServer(): void {
     ['/playground.html', 'playground.html'],
     ['/legal', 'legal.html'],
     ['/legal.html', 'legal.html'],
+    ['/support', 'support.html'],
+    ['/support.html', 'support.html'],
   ];
 
   for (const [routePath, file] of pages) {

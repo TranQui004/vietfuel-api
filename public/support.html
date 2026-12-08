@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Ủng hộ duy trì và nâng cấp VietFuel API qua Vietcombank (VietQR), PayPal và GitHub Sponsors.">
+  <meta name="color-scheme" content="light dark">
+  <title>Ủng hộ dự án — VietFuel API</title>
+  <link rel="icon" type="image/webp" href="/vietnam_fuel_api_logo.webp">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main id="main-content" class="container">
+    <section class="page-hero" style="padding-block-end:1.25rem">
+      <span class="badge badge-accent">
+        <span data-lang-only="vi">Dự án cộng đồng • Miễn phí &amp; Không quảng cáo</span>
+        <span data-lang-only="en" hidden>Community Project • Free &amp; Ad-Free</span>
+      </span>
+      <h1 style="margin-block-start:0.75rem" data-i18n="support.title">Ủng hộ duy trì &amp; nâng cấp VietFuel API</h1>
+      <p class="lead" data-i18n="support.lead"></p>
+    </section>
+
+    <section class="section" style="padding-block-start:0">
+      <div class="support-grid">
+        <!-- Vietcombank + Dynamic VietQR -->
+        <article class="panel support-card support-card-vcb">
+          <div class="support-card-head">
+            <div>
+              <span class="badge badge-ok">VietQR • 24/7</span>
+              <h2 style="margin-block:0.5rem 0.25rem">
+                <span data-lang-only="vi">Chuyển khoản Ngân hàng (Vietcombank)</span>
+                <span data-lang-only="en" hidden>Vietnam Bank Transfer (Vietcombank)</span>
+              </h2>
+              <p class="section-desc" data-lang-only="vi">Quét mã VietQR bằng bất kỳ ứng dụng ngân hàng Việt Nam hoặc ví điện tử hỗ trợ Napas 247.</p>
+              <p class="section-desc" data-lang-only="en" hidden>Scan the VietQR code with any Vietnamese banking app or Napas 247 e-wallet.</p>
+            </div>
+          </div>
+
+          <div class="support-vcb-body">
+            <div class="support-qr-frame">
+              <img
+                id="vietqr-img"
+                src="https://img.vietqr.io/image/VCB-1031469938-compact2.png?addInfo=Ung%20ho%20VietFuel%20API"
+                alt="Mã VietQR Vietcombank 1031469938 — Ủng hộ VietFuel API"
+                width="260"
+                height="310"
+                loading="eager"
+                decoding="async"
+              >
+            </div>
+
+            <div class="support-vcb-details">
+              <div class="support-amount-wrap">
+                <span class="support-label" data-lang-only="vi">Chọn nhanh số tiền tạo QR (tùy chọn):</span>
+                <span class="support-label" data-lang-only="en" hidden>Quick amount preset (optional):</span>
+                <div class="support-presets" id="qr-amount-presets" role="group" aria-label="Chọn số tiền ủng hộ">
+                  <button type="button" class="date-preset-btn" data-amount="" aria-pressed="true">
+                    <span data-lang-only="vi">Tùy chọn</span><span data-lang-only="en" hidden>Custom</span>
+                  </button>
+                  <button type="button" class="date-preset-btn" data-amount="20000" aria-pressed="false">20.000đ</button>
+                  <button type="button" class="date-preset-btn" data-amount="50000" aria-pressed="false">50.000đ</button>
+                  <button type="button" class="date-preset-btn" data-amount="100000" aria-pressed="false">100.000đ</button>
+                  <button type="button" class="date-preset-btn" data-amount="200000" aria-pressed="false">200.000đ</button>
+                </div>
+              </div>
+
+              <dl class="support-info-list">
+                <div class="support-info-row">
+                  <dt><span data-lang-only="vi">Ngân hàng</span><span data-lang-only="en" hidden>Bank</span></dt>
+                  <dd><strong>Vietcombank (VCB)</strong></dd>
+                </div>
+                <div class="support-info-row">
+                  <dt><span data-lang-only="vi">Số tài khoản</span><span data-lang-only="en" hidden>Account No.</span></dt>
+                  <dd class="support-copy-cell">
+                    <code class="tabular" id="vcb-account">1031469938</code>
+                    <button type="button" class="btn btn-subtle btn-sm" id="copy-vcb-account" data-i18n="common.copy">Sao chép</button>
+                  </dd>
+                </div>
+                <div class="support-info-row">
+                  <dt><span data-lang-only="vi">Nội dung gợi ý</span><span data-lang-only="en" hidden>Transfer note</span></dt>
+                  <dd class="support-copy-cell">
+                    <code id="vcb-memo">Ung ho VietFuel API</code>
+                    <button type="button" class="btn btn-subtle btn-sm" id="copy-vcb-memo" data-i18n="common.copy">Sao chép</button>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </article>
+
+        <!-- International & GitHub column -->
+        <div class="support-side-stack">
+          <!-- PayPal -->
+          <article class="panel support-card">
+            <span class="badge">International</span>
+            <h2 style="margin-block:0.5rem 0.25rem">PayPal</h2>
+            <p class="section-desc" data-lang-only="vi">Ủng hộ nhanh qua PayPal cho người dùng quốc tế hoặc thanh toán bằng thẻ Visa / Mastercard.</p>
+            <p class="section-desc" data-lang-only="en" hidden>Quick one-time donation via PayPal for international supporters or card payments.</p>
+
+            <div class="support-link-box">
+              <code>paypal.me/TranQui004</code>
+            </div>
+
+            <div class="support-actions">
+              <a class="btn btn-primary" href="https://paypal.me/TranQui004" target="_blank" rel="noopener noreferrer">
+                <span data-lang-only="vi">Mở PayPal.me</span>
+                <span data-lang-only="en" hidden>Open PayPal.me</span>
+              </a>
+              <button type="button" class="btn btn-subtle" id="copy-paypal" data-i18n="common.copy">Sao chép</button>
+            </div>
+          </article>
+
+          <!-- GitHub Sponsors -->
+          <article class="panel support-card">
+            <span class="badge badge-accent">GitHub</span>
+            <h2 style="margin-block:0.5rem 0.25rem">GitHub Sponsors</h2>
+            <p class="section-desc" data-lang-only="vi">Tài trợ trực tiếp qua GitHub Sponsors (1 lần hoặc hằng tháng) — hiển thị huy hiệu nhà tài trợ trên GitHub của bạn.</p>
+            <p class="section-desc" data-lang-only="en" hidden>Sponsor directly via GitHub Sponsors (one-time or monthly) to support long-term maintenance and upgrades.</p>
+
+            <div class="support-actions">
+              <a class="btn btn-primary" href="https://github.com/sponsors/TranQui004" target="_blank" rel="noopener noreferrer">
+                <span data-lang-only="vi">Sponsor trên GitHub</span>
+                <span data-lang-only="en" hidden>Sponsor on GitHub</span>
+              </a>
+              <a class="btn btn-subtle" href="https://github.com/TranQui004/vietfuel-api" target="_blank" rel="noopener noreferrer">
+                <span data-lang-only="vi">Tặng sao (Star) miễn phí</span>
+                <span data-lang-only="en" hidden>Star repo (Free)</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <aside class="infra-notice" style="margin-block-start:1.25rem">
+        <div class="infra-notice-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <div class="infra-notice-body">
+          <strong data-lang-only="vi">Đóng góp của bạn được dùng vào việc gì?</strong>
+          <strong data-lang-only="en" hidden>How your support helps</strong>
+          <p data-lang-only="vi">
+            Toàn bộ các tính năng Web, CLI (<code>vietfuel</code>) và REST API luôn miễn phí cho cộng đồng và không bắt buộc ủng hộ. Mọi khoản đóng góp giúp duy trì tên miền riêng, nâng cấp hạn mức Cloudflare Workers/KV/D1 khi lưu lượng tăng cao và cập nhật nhanh bộ thu thập dữ liệu khi 12 trang đầu mối thay đổi giao diện. Cảm ơn bạn đã đồng hành!
+          </p>
+          <p data-lang-only="en" hidden>
+            All Web, CLI (<code>vietfuel</code>), and REST API features remain free with no obligation to donate. Contributions help cover a custom domain, higher Cloudflare Workers/KV/D1 capacity as traffic grows, and ongoing maintenance of all 12 distributor scrapers. Thank you!
+          </p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module" src="/js/support.js"></script>
+</body>
+</html>

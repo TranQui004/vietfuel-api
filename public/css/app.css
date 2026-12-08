@@ -2131,9 +2131,15 @@ select {
   gap: 1.5rem;
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 40rem) {
   .footer-grid {
-    grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 56rem) {
+  .footer-grid {
+    grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -2698,6 +2704,135 @@ select {
   font-size: 0.875rem;
   line-height: 1.55;
   color: var(--color-text-secondary);
+}
+
+/* ── Support / Donation page ─────────────────────────────────────────────── */
+.support-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (min-width: 56rem) {
+  .support-grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+}
+
+.support-card {
+  display: grid;
+  gap: 0.875rem;
+}
+
+.support-vcb-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (min-width: 36rem) {
+  .support-vcb-body {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+}
+
+.support-qr-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem;
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  border: 1px solid var(--color-border-subtle);
+  justify-self: center;
+}
+
+.support-qr-frame img {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  border-radius: var(--radius-sm);
+}
+
+.support-vcb-details {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.support-amount-wrap {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.support-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.support-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.support-info-list {
+  display: grid;
+  gap: 0.625rem;
+  margin: 0;
+}
+
+.support-info-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-block: 0.5rem;
+  border-block-end: 1px solid var(--color-border-subtle);
+}
+
+.support-info-row:last-child {
+  border-block-end: none;
+  padding-block-end: 0;
+}
+
+.support-info-row dt {
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+}
+
+.support-info-row dd {
+  margin: 0;
+}
+
+.support-copy-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.support-side-stack {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.support-link-box {
+  padding: 0.625rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border-subtle);
+  overflow-x: auto;
+}
+
+.support-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 

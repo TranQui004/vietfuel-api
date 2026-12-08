@@ -116,6 +116,7 @@ const DICT = {
     'title.cli': "Terminal CLI (vietfuel) — VietFuel API",
     'title.playground': "API Playground — VietFuel API",
     'title.legal': "Pháp lý — VietFuel API",
+    'title.support': "Ủng hộ dự án — VietFuel API",
     'aria.theme': "Đổi giao diện sáng/tối",
     'aria.docsToc': "Mục lục tài liệu",
     'aria.legalToc': "Mục lục",
@@ -158,6 +159,10 @@ const DICT = {
     'footer.health': 'Trạng thái hệ thống (JSON)',
     'footer.github': 'Mã nguồn GitHub',
     'footer.legal': 'Miễn trừ, Điều khoản & Bảo mật',
+    'footer.support': 'Ủng hộ dự án',
+    'footer.supportPage': 'VietQR (Vietcombank)',
+    'footer.paypal': 'PayPal (TranQui004)',
+    'footer.sponsors': 'GitHub Sponsors',
     'footer.license': 'Phát hành theo giấy phép MIT • Vận hành trên Cloudflare Free Tier • Dữ liệu đối chiếu trực tiếp từ nguồn công khai.',
 
     // Home
@@ -248,6 +253,10 @@ const DICT = {
     // Legal
     'legal.title': 'Miễn trừ trách nhiệm, Điều khoản & Quyền riêng tư',
     'legal.lead': 'Thông tin minh bạch về nguồn gốc dữ liệu, phạm vi sử dụng và quyền riêng tư của dự án cộng đồng VietFuel API.',
+
+    // Support
+    'support.title': 'Ủng hộ duy trì & nâng cấp VietFuel API',
+    'support.lead': 'VietFuel API hoàn toàn miễn phí và không quảng cáo. Nếu dự án giúp ích cho bạn, bạn có thể mời tác giả một ly cà phê để duy trì tên miền, nâng cấp hạ tầng Cloudflare và cập nhật liên tục 12 nguồn dữ liệu.',
   },
   en: {
     'nav.home': 'Home',
@@ -268,6 +277,7 @@ const DICT = {
     'title.cli': "Terminal CLI (vietfuel) — VietFuel API",
     'title.playground': "API Playground — VietFuel API",
     'title.legal': "Legal — VietFuel API",
+    'title.support': "Support the Project — VietFuel API",
     'aria.theme': "Switch light/dark theme",
     'aria.docsToc': "Documentation contents",
     'aria.legalToc': "Contents",
@@ -310,6 +320,10 @@ const DICT = {
     'footer.health': 'System Health (JSON)',
     'footer.github': 'GitHub Repository',
     'footer.legal': 'Disclaimer, Terms & Privacy',
+    'footer.support': 'Support',
+    'footer.supportPage': 'VietQR (Vietcombank)',
+    'footer.paypal': 'PayPal (TranQui004)',
+    'footer.sponsors': 'GitHub Sponsors',
     'footer.license': 'MIT License • Hosted on Cloudflare Free Tier • Every price links directly to its public source.',
 
     // Home
@@ -400,6 +414,10 @@ const DICT = {
     // Legal
     'legal.title': 'Disclaimer, Terms of Use & Privacy Policy',
     'legal.lead': 'Transparency around public data sources, usage terms, and zero-tracking privacy for the VietFuel API community project.',
+
+    // Support
+    'support.title': 'Support VietFuel API',
+    'support.lead': 'VietFuel API is free and ad-free. If this project helps you, consider supporting its domain, Cloudflare infrastructure upgrades, and maintenance of all 12 data sources.',
   },
 };
 
@@ -683,6 +701,14 @@ export function initShell(activePage) {
               <li><a href="https://www.npmjs.com/package/vietfuel" target="_blank" rel="noopener noreferrer">npm: vietfuel</a></li>
               <li><a href="https://github.com/TranQui004/vietfuel-api" target="_blank" rel="noopener noreferrer" data-i18n="footer.github"></a></li>
               <li><a href="/legal" data-i18n="footer.legal"></a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 data-i18n="footer.support"></h4>
+            <ul class="footer-list">
+              <li><a href="/support" data-i18n="footer.supportPage"></a></li>
+              <li><a href="https://paypal.me/TranQui004" target="_blank" rel="noopener noreferrer" data-i18n="footer.paypal"></a></li>
+              <li><a href="https://github.com/sponsors/TranQui004" target="_blank" rel="noopener noreferrer" data-i18n="footer.sponsors"></a></li>
             </ul>
           </div>
         </div>

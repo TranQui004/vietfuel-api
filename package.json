@@ -32,7 +32,7 @@
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2",
-    "wrangler": "^4.170.0"
+    "wrangler": "^4.171.1"
   },
   "engines": {
     "node": ">=18.0.0"

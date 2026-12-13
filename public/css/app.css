@@ -2835,6 +2835,20 @@ select {
   gap: 0.5rem;
 }
 
+/* ── Comparison table ────────────────────────────────────────────────────── */
+.compare-table th,
+.compare-table td {
+  vertical-align: top;
+}
+
+.compare-table .is-vietfuel {
+  background: color-mix(in srgb, var(--color-accent-solid) 6%, transparent);
+}
+
+.compare-table th.is-vietfuel {
+  color: var(--color-accent-text);
+}
+
 
 /* ── Stable filter bar & unified combobox slots ─────────────────────────── */
 #live-table-sub {

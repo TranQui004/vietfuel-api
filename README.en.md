@@ -16,60 +16,79 @@
 ## Highlights
 
 * **API-first with OpenAPI 3.1:** Auto-generated specification at `/openapi.json` ready for Postman, Bruno, Insomnia, and SDK generators.
-* **AI Agent & LLM-ready:** Serves clean Markdown documentation at `/docs.en.md` (English), `/docs.md` (Vietnamese), `/llms.txt` index, and `/llms-full.txt` for single-fetch ingestion.
-* **Fast & lightweight:** Pure HTTP scraping (`fetch` + `cheerio`), zero headless browsers, ~339 KiB gzipped Cloudflare Worker bundle, served directly from KV/edge cache (`fuel:v2:`) with corrupt-price validation.
-* **6-page Bilingual Web UI (VI / EN):** Zero-framework web application featuring the interactive **VietFuel Edge Hub** 3D flow diagram, live 12-source comparison with direct verification hyperlinks to every official distributor page, 63-province lookup, 90-day price history, Markdown docs, API Playground, and Legal page — complete with OKLCH Light/Dark themes and WCAG 2.2 AA accessibility.
-* **Bilingual Terminal CLI (`npm run cli`):** Vietnamese by default (`--lang en` or `VIETFUEL_LANG=en` for English), offering both an interactive searchable console menu and scriptable `--json` subcommands.
+* **AI Agent & LLM-ready:** Serves split Markdown docs for Users (`/docs.en.md`, `/docs.md`) and Developers (`/dev-docs.en.md`, `/dev-docs.md`, `/cli.en.md`), `/llms.txt` index, and `/llms-full.txt` for single-fetch ingestion.
+* **Fast & lightweight:** Pure HTTP scraping (`fetch` + `cheerio`), zero headless browsers, ~343 KiB gzipped Cloudflare Worker bundle, served from Edge Cache (`EDGE-HIT`) / KV (`fuel:v2:`) with free-tier rate limits (`60 req/min/IP` general, `25 req/min/IP` for history & province lookups).
+* **9-page Bilingual Web UI (VI / EN):** Zero-framework web application featuring the interactive **VietFuel Edge Hub**, live 12-source comparison with direct verification links, 63-province lookup, 90-day history, User Guide (`/docs`), Developer Docs (`/dev-docs`), CLI Docs (`/cli`), API Playground (`/playground`), Legal (`/legal`), and Support (`/support` with VietQR & PayPal).
+* **Standalone npm CLI (`vietfuel`):** Install globally via `npm install -g vietfuel` (~12 kB, zero dependencies, VI default, `--lang en` for English), offering both an interactive console menu and scriptable `--json` subcommands.
 * **12 sources & 63 provinces:** Petrolimex (+ 3 regional mirrors: KV2, Saigon, Vung Tau), PVOil, Mipec, COMECO, Saigon Petro, Petro Times, WebGia, GiaXangHomNay, and LuatVietnam.
 * **Normalized price history:** Stored on Cloudflare D1 or local SQLite with canonical product normalization, NULL-safe deduplication, and automated 90-day retention & corrupt-row pruning via an adaptive Cron schedule (every 15 minutes during Thursday 14:00–16:59 ICT price adjustments under Decree 80/2023/NĐ-CP).
 * **Secure by default:** Privileged endpoints (`POST /api/v1/admin/*`, `?refresh=1`) require `Authorization: Bearer <ADMIN_TOKEN>` (fail-closed in production; open for local convenience when `ENVIRONMENT=development`).
 
 ---
 
+## How VietFuel Compares
+
+| Criteria | VietFuel API | Typical price websites | Paid / single-source APIs |
+| :--- | :--- | :--- | :--- |
+| **Multi-Source & Direct Links** | **12 sources** (9 independent distributors + 3 Petrolimex mirrors), every price links directly to the official distributor page | Usually a single summary table with few direct verification links | Often relies on a single upstream source; fragile if that site changes layout |
+| **Zones (V1/V2) & 63 Provinces** | Cleanly separates `region1`, `region2`, and `price` (Flat), covering all **63 legacy provinces (34 post-merger)** | Often merges zones into one column or lacks per-province lookup | Rarely supports all 63 provinces with clean V1/V2 separation |
+| **4 Access Channels** | **Web + npm CLI** (`vietfuel` ~12 kB, 0 deps) + **REST API** (OpenAPI 3.1, UTF-8 for PowerShell/CMD/Bash) + **AI/LLM** | Manual browser viewing only | JSON API only — no Web dashboard or Terminal CLI included |
+| **AI Agent & LLM-Ready** | Ships `/llms.txt`, `/llms-full.txt`, split User & Dev Markdown docs, and Function Calling schemas | Not structured for machine or AI ingestion | Requires building wrappers, schemas, and prompts from scratch |
+| **90-Day History & Thu Schedule** | Deduplicated 90-day history, 15-minute polling on Thursday adjustments (14:00–17:00 ICT), filterable via Web & API | Scattered news posts per adjustment cycle | Current prices only, or historical data gated behind paid tiers |
+| **Zero Ads, Zero Auth, Zero Tracking** | 100% free, zero ad banners, no API key required, and zero tracking cookies | Heavy ad banners and third-party tracking scripts | Requires account sign-up, API key management, or paid plans |
+| **Lightweight & Self-Hostable** | MIT open-source, pure HTTP scraping (~343 KiB gzip), Edge Cached, deployable on Cloudflare / Node / Docker in minutes | Closed source; cannot be self-hosted | Closed source or resource-heavy headless browser stacks |
+
+---
+
 ## Quick Start
 
-### 1. HTTP / `curl`
+### 1. HTTP (`PowerShell` / `CMD` / `Bash`)
+
+```powershell
+# Windows PowerShell (no jq required)
+(Invoke-RestMethod "https://vietfuel-api.tranqui.workers.dev/api/v1/fuel-prices").data | Format-Table name, region1, region2
+curl.exe -s "https://vietfuel-api.tranqui.workers.dev/api/v1/fuel-prices/province/ha-noi"
+```
 
 ```bash
-# Aggregated prices across all 12 distributors
-curl -s https://vietfuel-api.tranqui.workers.dev/api/v1/fuel-prices | jq '.data[] | {name, region1, region2}'
-
-# Single distributor
-curl -s https://vietfuel-api.tranqui.workers.dev/api/v1/fuel-prices/petrolimex
-
-# Province retail prices (63 provinces)
-curl -s https://vietfuel-api.tranqui.workers.dev/api/v1/fuel-prices/province/ha-noi
-
-# OpenAPI 3.1 schema & LLM index
-curl -s https://vietfuel-api.tranqui.workers.dev/openapi.json
-curl -s https://vietfuel-api.tranqui.workers.dev/llms.txt
+# macOS / Linux / Git Bash / Windows CMD
+curl -s "https://vietfuel-api.tranqui.workers.dev/api/v1/fuel-prices"
+curl -s "https://vietfuel-api.tranqui.workers.dev/api/v1/fuel-prices/province/ha-noi"
+curl -s "https://vietfuel-api.tranqui.workers.dev/openapi.json"
 ```
 
 ### 2. Web Dashboard
 
-Open the deployment root URL in your browser (or `http://localhost:8787` / `http://localhost:3000` locally):
+Open `https://vietfuel-api.tranqui.workers.dev` (or `http://127.0.0.1:8787` / `http://127.0.0.1:3000` locally):
 
-* `/` — Overview, Petrolimex benchmark, and interactive **VietFuel Edge Hub** flow diagram
-* `/live` — Live 12-source comparison (Region 1 / Region 2 / Flat), visual chart, and 63-province lookup
+* `/` — Overview, Petrolimex benchmark, comparison table, and interactive **VietFuel Edge Hub**
+* `/live` — Live 12-source comparison (Region 1 / Region 2 / Flat), visual chart, and 63-legacy-province lookup (34 post-merger)
 * `/history` — 90-day historical snapshots filterable by fuel, distributor, and date range
-* `/docs` — Markdown documentation tailored for users, developers, and AI agents
-* `/playground` — Interactive request tester with status codes, latency, `X-Cache` header, and cURL generator
+* `/docs` — User Guide in Markdown (`/docs.md`, `/docs.en.md`)
+* `/dev-docs` — Developer & AI Agent Documentation (`/dev-docs.md`, `/dev-docs.en.md`)
+* `/cli` — Terminal CLI `vietfuel` docs with real captured outputs (`/cli.md`, `/cli.en.md`)
+* `/playground` — Interactive request tester with `X-Cache`, `X-RateLimit`, and cURL / PowerShell copy
 * `/legal` — Disclaimer, Terms of Use, Privacy Policy, and 12 official source attributions
+* `/support` — Support the project via VietQR (Vietcombank), PayPal, and GitHub Sponsors
 
-### 3. Terminal CLI
+### 3. Terminal CLI (`npm: vietfuel`)
 
 ```bash
-# Interactive menu (auto-detects :8787, :3000, or production)
-npm run cli -- --lang en
+# Install globally (0 dependencies, Node >= 18) or run directly with npx
+npm install -g vietfuel
+npx vietfuel prices --lang en
 
-# Direct subcommands
-npm run cli -- prices --lang en
-npm run cli -- source petrolimex --lang en
-npm run cli -- province ho-chi-minh --lang en
-npm run cli -- provinces --region 2 --lang en
-npm run cli -- history --fuel "RON 95" --limit 20 --lang en
-npm run cli -- health --lang en
-npm run cli -- prices --json
+# Interactive menu (auto-detects :8787, :3000, or production)
+vietfuel --lang en
+
+# Direct subcommands (inside the repo you can also use: npm run cli -- <cmd>)
+vietfuel prices --lang en
+vietfuel source petrolimex --lang en
+vietfuel province ho-chi-minh --lang en
+vietfuel provinces --region 2 --lang en
+vietfuel history --fuel "RON 95" --limit 20 --lang en
+vietfuel health --lang en
+vietfuel prices --json
 ```
 
 ---

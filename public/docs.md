@@ -15,6 +15,16 @@ Tài liệu này là Markdown thuần, cùng nội dung với trang `/docs`, th�
 | Lịch cập nhật | Tự động tăng tần suất mỗi 15 phút vào chiều Thứ 5 (14:00–17:00 giờ Việt Nam) |
 | Công cụ dòng lệnh | Cài qua npm: `npm install -g vietfuel` hoặc chạy ngay `npx vietfuel` |
 
+## Điểm khác biệt của VietFuel
+
+So với các trang web tra cứu giá xăng dầu thông thường, VietFuel nổi bật ở:
+
+- **12 nguồn & Đối chiếu tận gốc:** Tổng hợp từ 9 đầu mối độc lập (+3 bản sao Petrolimex); mỗi mức giá đều gắn liên kết mở thẳng trang chính thức của doanh nghiệp để bạn tự kiểm chứng.
+- **Tách rõ V1 / V2 / Đồng giá & đủ 63 tỉnh cũ (34 sau sáp nhập):** Không gộp chung một cột giá; giữ đúng danh sách 63 tỉnh thành theo bảng phân vùng gốc của ngành xăng dầu.
+- **Sạch sẽ, không quảng cáo, không theo dõi:** Không banner quảng cáo, không pop-up, không cookie theo dõi, không cần đăng ký tài khoản.
+- **Đủ 4 kênh từ một nguồn dữ liệu:** Xem trực quan trên Web (`/live`), tra cứu lịch sử 90 ngày (`/history`), dùng trên Terminal qua gói npm `vietfuel`, hoặc kết nối cho AI / ứng dụng.
+- **Tự động cập nhật đúng nhịp Thứ 5:** Hệ thống tăng tần suất kiểm tra mỗi 15 phút trong khung giờ điều chỉnh giá 14:00–17:00 chiều Thứ 5 (UTC+7).
+
 ## Xem giá ở đâu?
 
 ### 1. Bảng giá trực tiếp trên Web (`/live`)

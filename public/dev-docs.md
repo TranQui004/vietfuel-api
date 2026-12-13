@@ -16,6 +16,18 @@ Tài liệu này là Markdown thuần, cùng nội dung với trang `/dev-docs`,
 | Cache & Edge | `Cache-Control: public, max-age=<ttl>, stale-while-revalidate=60` và `X-Cache: EDGE-HIT \| HIT \| MISS \| STALE \| BYPASS` |
 | Giới hạn (Free Tier) | `60 req/phút/IP` chung • `25 req/phút/IP` cho `/history` & `/province/*` • Payload tối đa 4 KB |
 
+## Điểm khác biệt so với các nguồn & API tương tự
+
+| Tiêu chí | VietFuel API | Trang tra cứu thông thường | API trả phí / nguồn đơn lẻ |
+| --- | --- | --- | --- |
+| **Đa nguồn & Đối chiếu gốc** | **12 nguồn** (9 đầu mối độc lập + 3 bản sao Petrolimex), mọi mức giá gắn link mở thẳng trang chính thức của doanh nghiệp | Thường chỉ có 1 bảng tổng hợp chung, ít liên kết đối chiếu trực tiếp | Thường phụ thuộc 1 nguồn duy nhất, dễ đứt gãy khi trang nguồn đổi giao diện |
+| **Phân vùng V1/V2 & 63 tỉnh** | Tách rõ `region1`, `region2`, `price` (Đồng giá) và giữ đủ **63 tỉnh thành cũ (34 sau sáp nhập)** | Thường gộp chung 1 cột giá hoặc thiếu tra cứu từng tỉnh | Hiếm khi hỗ trợ đầy đủ cả 63 tỉnh thành và V1/V2 |
+| **Đa kênh truy cập (4 kênh)** | **Web + npm CLI** (`vietfuel` ~12 kB, 0 dependency) + **REST API** (OpenAPI 3.1, UTF-8 chuẩn PowerShell/CMD/Bash) + **AI/LLM** | Chỉ xem thủ công trên trình duyệt | Chỉ có JSON API, không kèm Web hay CLI |
+| **Sẵn sàng cho AI / LLM** | Có sẵn `/llms.txt`, `/llms-full.txt`, tài liệu Markdown tách riêng Người dùng & Dev, mẫu Function Calling | Không tối ưu cho AI/Agent đọc máy | Phải tự viết wrapper, schema và prompt từ đầu |
+| **Lịch sử 90 ngày & Lịch Thứ 5** | Tự lưu lịch sử 90 ngày chống trùng lặp, tăng tần suất 15 phút/lần vào chiều Thứ 5 (14:00–17:00 UTC+7) | Chỉ xem bài viết rời rạc từng kỳ | Chỉ trả giá hiện tại hoặc thu phí riêng lịch sử |
+| **Không quảng cáo, không Key** | Miễn phí 100%, không quảng cáo, không cần API key, không cookie theo dõi | Nhiều banner quảng cáo & script tracking | Bắt đăng ký tài khoản, quản lý API key hoặc trả phí |
+| **Siêu nhẹ & Tự triển khai** | Mã nguồn mở MIT, cào thuần HTTP (~343 KiB gzip), Edge Cache, tự deploy Cloudflare/Node/Docker trong vài phút | Đóng mã, không tự vận hành được | Đóng mã hoặc nặng tài nguyên do chạy browser ảo |
+
 ## Hạ tầng Cloudflare Free Tier & Giới hạn tốc độ (Rate Limit)
 
 Bản public tại `https://vietfuel-api.tranqui.workers.dev` vận hành hoàn toàn trên **Cloudflare Workers Free Tier** (hạn mức chung `100.000` Worker requests/ngày, `100.000` KV reads/ngày, `1.000` KV writes/ngày). Để giữ dịch vụ ổn định và công bằng cho cộng đồng:

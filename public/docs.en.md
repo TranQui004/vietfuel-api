@@ -15,6 +15,16 @@ This page is plain Markdown matching `/docs`, readable by both humans and AI ass
 | Update Schedule | Polls every 15 minutes during Thursday adjustments (14:00–17:00 ICT / UTC+7) |
 | Terminal CLI | Install via npm: `npm install -g vietfuel` or run `npx vietfuel` |
 
+## Why Choose VietFuel?
+
+Compared to typical fuel-price news sites, VietFuel offers:
+
+- **12 Sources with Direct Verification:** Aggregates 9 independent distributors (+3 Petrolimex mirrors), with direct links to each official distributor website so you can cross-check any price.
+- **Clean V1 / V2 / Flat Split & 63 Legacy Provinces (34 Post-Merger):** Separates Region 1, Region 2, and Flat prices clearly and preserves all 63 legacy provincial tariff zones.
+- **Zero Ads, Zero Tracking, Zero Sign-Up:** No ad banners, no pop-ups, no tracking cookies, and no account required.
+- **4 Access Channels from One Core:** Browse on the Web (`/live`), inspect 90-day charts (`/history`), query from your terminal via `vietfuel`, or integrate with AI & apps.
+- **Thursday Adjustment Schedule:** Automatically polls every 15 minutes during the 14:00–17:00 ICT Thursday adjustment window.
+
 ## Where to Check Prices
 
 ### 1. Live Price Table on the Web (`/live`)

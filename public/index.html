@@ -116,6 +116,140 @@
       </div>
     </section>
 
+    <!-- Comparison / Differentiators -->
+    <section id="compare" class="section">
+      <div class="section-header">
+        <div>
+          <h2>
+            <span data-lang-only="vi">Điểm khác biệt so với các nguồn &amp; API tương tự</span>
+            <span data-lang-only="en" hidden>How VietFuel Compares</span>
+          </h2>
+          <p class="section-desc" data-lang-only="vi">So sánh trực tiếp VietFuel API với các trang web tra cứu giá xăng dầu thông thường và các API đơn lẻ / trả phí khác.</p>
+          <p class="section-desc" data-lang-only="en" hidden>A direct comparison between VietFuel API, typical fuel-price news sites, and single-source or paid APIs.</p>
+        </div>
+      </div>
+
+      <div class="table-frame">
+        <table class="data-table compare-table">
+          <thead>
+            <tr>
+              <th scope="col"><span data-lang-only="vi">Tiêu chí</span><span data-lang-only="en" hidden>Criteria</span></th>
+              <th scope="col" class="is-vietfuel">VietFuel API</th>
+              <th scope="col"><span data-lang-only="vi">Trang tra cứu thông thường</span><span data-lang-only="en" hidden>Typical price websites</span></th>
+              <th scope="col"><span data-lang-only="vi">API trả phí / nguồn đơn lẻ</span><span data-lang-only="en" hidden>Paid / single-source APIs</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong><span data-lang-only="vi">Đa nguồn &amp; Đối chiếu gốc</span><span data-lang-only="en" hidden>Multi-Source &amp; Direct Links</span></strong></td>
+              <td class="is-vietfuel" style="white-space:normal">
+                <span data-lang-only="vi"><strong>12 nguồn</strong> (9 đầu mối độc lập + 3 bản sao Petrolimex), mọi mức giá gắn link mở thẳng trang chính thức của doanh nghiệp.</span>
+                <span data-lang-only="en" hidden><strong>12 sources</strong> (9 independent distributors + 3 Petrolimex mirrors), every price links directly to the official distributor page.</span>
+              </td>
+              <td style="white-space:normal">
+                <span data-lang-only="vi">Thường chỉ tổng hợp 1 bảng chung, ít liên kết đối chiếu trực tiếp từng đầu mối.</span>
+                <span data-lang-only="en" hidden>Usually a single summary table with few direct verification links.</span>
+              </td>
+              <td style="white-space:normal">
+                <span data-lang-only="vi">Thường phụ thuộc 1 nguồn duy nhất, dễ đứt gãy khi trang nguồn đổi giao diện.</span>
+                <span data-lang-only="en" hidden>Often relies on a single upstream source; fragile if that site changes layout.</span>
+              </td>
+            </tr>
+            <tr>
+              <td><strong><span data-lang-only="vi">Phân vùng V1 / V2 &amp; 63 tỉnh</span><span data-lang-only="en" hidden>Zones (V1/V2) &amp; 63 Provinces</span></strong></td>
+              <td class="is-vietfuel" style="white-space:normal">
+                <span data-lang-only="vi">Tách rõ <code>region1</code>, <code>region2</code>, <code>price</code> (Đồng giá) và giữ đủ <strong>63 tỉnh thành cũ (34 sau sáp nhập)</strong> đúng bảng phân vùng ngành.</span>
+                <span data-lang-only="en" hidden>Cleanly separates <code>region1</code>, <code>region2</code>, and <code>price</code> (Flat), covering all <strong>63 legacy provinces (34 post-merger)</strong>.</span>
+              </td>
+              <td style="white-space:normal">
+                <span data-lang-only="vi">Thường gộp chung 1 cột giá hoặc thiếu tra cứu chi tiết theo từng tỉnh.</span>
+                <span data-lang-only="en" hidden>Often merges zones into one column or lacks per-province lookup.</span>
+              </td>
+              <td style="white-space:normal">
+                <span data-lang-only="vi">Hiếm khi hỗ trợ đầy đủ cả 63 tỉnh thành và phân tách V1/V2 chuẩn.</span>
+                <span data-lang-only="en" hidden>Rarely supports all 63 provinces with clean V1/V2 separation.</span>
+              </td>
+            </tr>
+            <tr>
+              <td><strong><span data-lang-only="vi">Đa kênh truy cập (4 kênh)</span><span data-lang-only="en" hidden>4 Access Channels</span></strong></td>
+              <td class="is-vietfuel" style="white-space:normal">
+                <span data-lang-only="vi">Đủ <strong>Web + npm CLI</strong> (<code>vietfuel</code> ~12 kB, 0 dependency) + <strong>REST API</strong> (OpenAPI 3.1, UTF-8 chuẩn PowerShell/CMD/Bash) + <strong>AI/LLM</strong>.</span>
+                <span data-lang-only="en" hidden><strong>Web + npm CLI</strong> (<code>vietfuel</code> ~12 kB, 0 deps) + <strong>REST API</strong> (OpenAPI 3.1, UTF-8 for PowerShell/CMD/Bash) + <strong>AI/LLM</strong>.</span>
+              </td>
+              <td style="white-space:normal">
+                <span data-lang-only="vi">Chỉ xem thủ công trên trình duyệt.</span>
+                <span data-lang-only="en" hidden>Manual browser viewing only.</span>
+              </td>
+              <td style="white-space:normal">
+                <span data-lang-only="vi">Chỉ có JSON API, không kèm giao diện Web hay Terminal CLI.</span>
+                <span data-lang-only="en" hidden>JSON API only — no Web dashboard or Terminal CLI included.</span>
+              </td>
+            </tr>
+            <tr>
+              <td><strong><span data-lang-only="vi">Sẵn sàng cho AI Agent / LLM</span><span data-lang-only="en" hidden>AI Agent &amp; LLM-Ready</span></strong></td>
+              <td class="is-vietfuel" style="white-space:normal">
+                <span data-lang-only="vi">Có sẵn <code>/llms.txt</code>, <code>/llms-full.txt</code>, tài liệu Markdown tách riêng Người dùng &amp; Dev và mẫu Function Calling.</span>
+                <span data-lang-only="en" hidden>Ships <code>/llms.txt</code>, <code>/llms-full.txt</code>, split User &amp; Dev Markdown docs, and Function Calling schemas.</span>
+              </td>
+              <td style="white-space:normal">
+                <span data-lang-only="vi">Không tối ưu cho AI/Agent đọc máy.</span>
+                <span data-lang-only="en" hidden>Not structured for machine or AI ingestion.</span>
+              </td>
+              <td style="white-space:normal">
+                <span data-lang-only="vi">Phải tự viết wrapper, schema và prompt từ đầu.</span>
+                <span data-lang-only="en" hidden>Requires building wrappers, schemas, and prompts from scratch.</span>
+              </td>
+            </tr>
+            <tr>
+              <td><strong><span data-lang-only="vi">Lịch sử 90 ngày &amp; Lịch Thứ 5</span><span data-lang-only="en" hidden>90-Day History &amp; Thu Schedule</span></strong></td>
+              <td class="is-vietfuel" style="white-space:normal">
+                <span data-lang-only="vi">Tự lưu lịch sử 90 ngày chống trùng lặp, tăng tần suất 15 phút/lần vào chiều Thứ 5 (14:00–17:00 UTC+7), lọc qua Web &amp; API.</span>
+                <span data-lang-only="en" hidden>Deduplicated 90-day history, 15-minute polling on Thursday adjustments (14:00–17:00 ICT), filterable via Web &amp; API.</span>
+              </td>
+              <td style="white-space:normal">
+                <span data-lang-only="vi">Chỉ xem bài viết rời rạc theo từng kỳ điều chỉnh.</span>
+                <span data-lang-only="en" hidden>Scattered news posts per adjustment cycle.</span>
+              </td>
+              <td style="white-space:normal">
+                <span data-lang-only="vi">Chỉ trả giá hiện tại hoặc thu phí riêng tính năng lịch sử.</span>
+                <span data-lang-only="en" hidden>Current prices only, or historical data gated behind paid tiers.</span>
+              </td>
+            </tr>
+            <tr>
+              <td><strong><span data-lang-only="vi">Không quảng cáo, không Key</span><span data-lang-only="en" hidden>Zero Ads, Zero Auth, Zero Tracking</span></strong></td>
+              <td class="is-vietfuel" style="white-space:normal">
+                <span data-lang-only="vi">Miễn phí 100%, không banner quảng cáo, không cần API key, không cookie theo dõi.</span>
+                <span data-lang-only="en" hidden>100% free, zero ad banners, no API key required, and zero tracking cookies.</span>
+              </td>
+              <td style="white-space:normal">
+                <span data-lang-only="vi">Nhiều banner quảng cáo và script theo dõi người dùng.</span>
+                <span data-lang-only="en" hidden>Heavy ad banners and third-party tracking scripts.</span>
+              </td>
+              <td style="white-space:normal">
+                <span data-lang-only="vi">Bắt đăng ký tài khoản, quản lý API key hoặc trả phí theo gói.</span>
+                <span data-lang-only="en" hidden>Requires account sign-up, API key management, or paid plans.</span>
+              </td>
+            </tr>
+            <tr>
+              <td><strong><span data-lang-only="vi">Siêu nhẹ &amp; Tự triển khai</span><span data-lang-only="en" hidden>Lightweight &amp; Self-Hostable</span></strong></td>
+              <td class="is-vietfuel" style="white-space:normal">
+                <span data-lang-only="vi">Mã nguồn mở MIT, cào thuần HTTP (~343 KiB gzip), chạy Edge Cache hoặc tự deploy lên Cloudflare / Node / Docker trong vài phút.</span>
+                <span data-lang-only="en" hidden>MIT open-source, pure HTTP scraping (~343 KiB gzip), Edge Cached, deployable on Cloudflare / Node / Docker in minutes.</span>
+              </td>
+              <td style="white-space:normal">
+                <span data-lang-only="vi">Đóng mã, không tự vận hành được.</span>
+                <span data-lang-only="en" hidden>Closed source; cannot be self-hosted.</span>
+              </td>
+              <td style="white-space:normal">
+                <span data-lang-only="vi">Đóng mã hoặc nặng tài nguyên do chạy trình duyệt ảo.</span>
+                <span data-lang-only="en" hidden>Closed source or resource-heavy headless browser stacks.</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <!-- Architecture Highlights -->
     <section class="section">
       <div class="section-header">

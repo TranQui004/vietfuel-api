@@ -16,6 +16,18 @@ This page is plain Markdown matching `/dev-docs`, readable by both developers an
 | Caching & Edge | `Cache-Control: public, max-age=<ttl>, stale-while-revalidate=60` and `X-Cache: EDGE-HIT \| HIT \| MISS \| STALE \| BYPASS` |
 | Free-Tier Limits | `60 req/min/IP` general • `25 req/min/IP` for `/history` & `/province/*` • 4 KB max payload |
 
+## How VietFuel Compares
+
+| Criteria | VietFuel API | Typical price websites | Paid / single-source APIs |
+| --- | --- | --- | --- |
+| **Multi-Source & Direct Links** | **12 sources** (9 independent distributors + 3 Petrolimex mirrors), every price links directly to the official distributor page | Usually a single summary table with few direct verification links | Often relies on a single upstream source; fragile if that site changes layout |
+| **Zones (V1/V2) & 63 Provinces** | Cleanly separates `region1`, `region2`, and `price` (Flat), covering all **63 legacy provinces (34 post-merger)** | Often merges zones into one column or lacks per-province lookup | Rarely supports all 63 provinces with clean V1/V2 separation |
+| **4 Access Channels** | **Web + npm CLI** (`vietfuel` ~12 kB, 0 deps) + **REST API** (OpenAPI 3.1, UTF-8 for PowerShell/CMD/Bash) + **AI/LLM** | Manual browser viewing only | JSON API only — no Web dashboard or Terminal CLI included |
+| **AI Agent & LLM-Ready** | Ships `/llms.txt`, `/llms-full.txt`, split User & Dev Markdown docs, and Function Calling schemas | Not structured for machine or AI ingestion | Requires building wrappers, schemas, and prompts from scratch |
+| **90-Day History & Thu Schedule** | Deduplicated 90-day history, 15-minute polling on Thursday adjustments (14:00–17:00 ICT), filterable via Web & API | Scattered news posts per adjustment cycle | Current prices only, or historical data gated behind paid tiers |
+| **Zero Ads, Zero Auth, Zero Tracking** | 100% free, zero ad banners, no API key required, and zero tracking cookies | Heavy ad banners and third-party tracking scripts | Requires account sign-up, API key management, or paid plans |
+| **Lightweight & Self-Hostable** | MIT open-source, pure HTTP scraping (~343 KiB gzip), Edge Cached, deployable on Cloudflare / Node / Docker in minutes | Closed source; cannot be self-hosted | Closed source or resource-heavy headless browser stacks |
+
 ## Cloudflare Free Tier Infrastructure & Rate Limits
 
 The public instance at `https://vietfuel-api.tranqui.workers.dev` runs entirely on **Cloudflare Workers Free Tier** (shared `100,000` Worker requests/day, `100,000` KV reads/day, `1,000` KV writes/day). To protect shared capacity and prevent abuse:

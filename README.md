@@ -16,63 +16,79 @@
 ## Tính năng nổi bật
 
 * **API-first & OpenAPI 3.1:** Tự động sinh đặc tả chuẩn tại `/openapi.json` để import vào Postman, Bruno, Insomnia hoặc sinh SDK.
-* **Sẵn sàng cho AI Agent / LLM:** Cung cấp trực tiếp tài liệu Markdown nguyên bản tại `/docs.md` (Tiếng Việt), `/docs.en.md` (Tiếng Anh), chỉ mục `/llms.txt` và toàn văn `/llms-full.txt`.
-* **Nhanh & siêu nhẹ:** Cào dữ liệu thuần HTTP (`fetch` + `cheerio`), không dùng trình duyệt headless, bundle Cloudflare Workers ~339 KiB gzip, phản hồi trực tiếp từ Edge Cache / KV (`fuel:v2:`) kèm bộ lọc loại trừ giá bất thường.
-* **Web Dashboard 6 trang song ngữ (VI / EN):** Giao diện trực quan không phụ thuộc framework nặng — gồm Trang chủ với sơ đồ tương tác **VietFuel Edge Hub**, Bảng so sánh giá 12 nguồn & 63 tỉnh thành kèm liên kết đối chiếu thẳng đến trang gốc của từng doanh nghiệp, Lịch sử 90 ngày, Tài liệu Markdown, API Playground và trang Pháp lý; hỗ trợ chế độ Sáng/Tối (OKLCH) và chuẩn trợ năng WCAG 2.2 AA.
-* **Terminal CLI song ngữ (`npm run cli`):** Mặc định tiếng Việt (chuyển tiếng Anh bằng `--lang en` hoặc `VIETFUEL_LANG=en`), hỗ trợ cả menu tương tác có tìm kiếm lẫn chế độ câu lệnh nhanh `--json`.
+* **Sẵn sàng cho AI Agent / LLM:** Cung cấp trực tiếp tài liệu Markdown tách riêng Người dùng (`/docs.md`) & Lập trình viên (`/dev-docs.md`, `/dev-docs.en.md`, `/cli.md`), chỉ mục `/llms.txt` và toàn văn `/llms-full.txt`.
+* **Nhanh & siêu nhẹ:** Cào dữ liệu thuần HTTP (`fetch` + `cheerio`), không dùng trình duyệt headless, bundle Cloudflare Workers ~343 KiB gzip, phản hồi trực tiếp từ Edge Cache (`EDGE-HIT`) / KV (`fuel:v2:`) kèm rate limit bảo vệ gói Free (`60 req/phút/IP`, `25 req/phút/IP` cho lịch sử & tỉnh).
+* **Web Dashboard 9 trang song ngữ (VI / EN):** Giao diện trực quan không phụ thuộc framework nặng — Trang chủ với sơ đồ tương tác **VietFuel Edge Hub**, Bảng giá trực tiếp 12 nguồn & 63 tỉnh thành, Lịch sử 90 ngày, Hướng dẫn người dùng (`/docs`), Tài liệu Lập trình viên (`/dev-docs`), Tài liệu CLI (`/cli`), API Playground (`/playground`), Pháp lý (`/legal`) và Ủng hộ (`/support` với VietQR & PayPal).
+* **Terminal CLI độc lập trên npm (`vietfuel`):** Cài 1 dòng bằng `npm install -g vietfuel` (~12 kB, 0 dependency, mặc định tiếng Việt, `--lang en` cho tiếng Anh), hỗ trợ menu tương tác và xuất `--json`.
 * **12 nguồn & 63 tỉnh thành:** Petrolimex (+ 3 bản sao KV2, Sài Gòn, Vũng Tàu), PVOil, Mipec, COMECO, Saigon Petro, Petro Times, WebGia, GiaXangHomNay và LuatVietnam.
 * **Lịch sử giá chuẩn hóa:** Lưu trữ trên Cloudflare D1 hoặc SQLite cục bộ, chuẩn hóa tên mặt hàng, chống trùng lặp bản ghi, tự động dọn dữ liệu cũ hơn 90 ngày và dữ liệu lỗi theo lịch Cron thích ứng (15 phút/lần vào khung giờ điều chỉnh 14:00–16:59 thứ Năm theo Nghị định 80/2023/NĐ-CP).
 * **Bảo mật mặc định:** Các thao tác quản trị (`POST /api/v1/admin/*`, `?refresh=1`) yêu cầu `Authorization: Bearer <ADMIN_TOKEN>` (fail-closed ở production, mở tiện lợi ở chế độ `ENVIRONMENT=development` cục bộ).
 
 ---
 
+## Điểm khác biệt so với các nguồn & API tương tự
+
+| Tiêu chí | VietFuel API | Trang tra cứu thông thường | API trả phí / nguồn đơn lẻ |
+| :--- | :--- | :--- | :--- |
+| **Đa nguồn & Đối chiếu gốc** | **12 nguồn** (9 đầu mối độc lập + 3 bản sao Petrolimex), mọi mức giá gắn link mở thẳng trang chính thức của doanh nghiệp | Thường chỉ có 1 bảng tổng hợp chung, ít liên kết đối chiếu trực tiếp | Thường phụ thuộc 1 nguồn duy nhất, dễ đứt gãy khi trang nguồn đổi giao diện |
+| **Phân vùng V1/V2 & 63 tỉnh** | Tách rõ `region1`, `region2`, `price` (Đồng giá) và giữ đủ **63 tỉnh thành cũ (34 sau sáp nhập)** | Thường gộp chung 1 cột giá hoặc thiếu tra cứu từng tỉnh | Hiếm khi hỗ trợ đầy đủ cả 63 tỉnh thành và V1/V2 |
+| **Đa kênh truy cập (4 kênh)** | **Web + npm CLI** (`vietfuel` ~12 kB, 0 dependency) + **REST API** (OpenAPI 3.1, UTF-8 chuẩn PowerShell/CMD/Bash) + **AI/LLM** | Chỉ xem thủ công trên trình duyệt | Chỉ có JSON API, không kèm Web hay CLI |
+| **Sẵn sàng cho AI / LLM** | Có sẵn `/llms.txt`, `/llms-full.txt`, tài liệu Markdown tách riêng Người dùng & Dev, mẫu Function Calling | Không tối ưu cho AI/Agent đọc máy | Phải tự viết wrapper, schema và prompt từ đầu |
+| **Lịch sử 90 ngày & Lịch Thứ 5** | Tự lưu lịch sử 90 ngày chống trùng lặp, tăng tần suất 15 phút/lần vào chiều Thứ 5 (14:00–17:00 UTC+7) | Chỉ xem bài viết rời rạc từng kỳ | Chỉ trả giá hiện tại hoặc thu phí riêng lịch sử |
+| **Không quảng cáo, không Key** | Miễn phí 100%, không quảng cáo, không cần API key, không cookie theo dõi | Nhiều banner quảng cáo & script tracking | Bắt đăng ký tài khoản, quản lý API key hoặc trả phí |
+| **Siêu nhẹ & Tự triển khai** | Mã nguồn mở MIT, cào thuần HTTP (~343 KiB gzip), Edge Cache, tự deploy Cloudflare/Node/Docker trong vài phút | Đóng mã, không tự vận hành được | Đóng mã hoặc nặng tài nguyên do chạy browser ảo |
+
+---
+
 ## Dùng ngay
 
-### 1. Qua HTTP / `curl`
+### 1. Qua HTTP (`PowerShell` / `CMD` / `Bash`)
+
+```powershell
+# Windows PowerShell (không cần cài jq)
+(Invoke-RestMethod "https://vietfuel-api.tranqui.workers.dev/api/v1/fuel-prices").data | Format-Table name, region1, region2
+curl.exe -s "https://vietfuel-api.tranqui.workers.dev/api/v1/fuel-prices/province/ha-noi"
+```
 
 ```bash
-# Giá tổng hợp từ tất cả 12 nguồn phân phối
-curl -s https://vietfuel-api.tranqui.workers.dev/api/v1/fuel-prices | jq '.data[] | {name, region1, region2}'
-
-# Giá theo nguồn cụ thể
-curl -s https://vietfuel-api.tranqui.workers.dev/api/v1/fuel-prices/petrolimex
-
-# Giá theo tỉnh thành (63 tỉnh)
-curl -s https://vietfuel-api.tranqui.workers.dev/api/v1/fuel-prices/province/ha-noi
-
-# Đặc tả OpenAPI 3.1 & chỉ mục cho LLM
-curl -s https://vietfuel-api.tranqui.workers.dev/openapi.json
-curl -s https://vietfuel-api.tranqui.workers.dev/llms.txt
+# macOS / Linux / Git Bash / Windows CMD
+curl -s "https://vietfuel-api.tranqui.workers.dev/api/v1/fuel-prices"
+curl -s "https://vietfuel-api.tranqui.workers.dev/api/v1/fuel-prices/province/ha-noi"
+curl -s "https://vietfuel-api.tranqui.workers.dev/openapi.json"
 ```
 
 ### 2. Qua Web Dashboard
 
-Mở trình duyệt tại địa chỉ triển khai (hoặc `http://localhost:8787` / `http://localhost:3000` khi chạy cục bộ):
+Mở trình duyệt tại `https://vietfuel-api.tranqui.workers.dev` (hoặc `http://127.0.0.1:8787` / `http://127.0.0.1:3000` khi chạy cục bộ):
 
-* `/` — Tổng quan, giá chuẩn Petrolimex và sơ đồ luồng dữ liệu tương tác **VietFuel Edge Hub**
-* `/live` — So sánh trực tiếp 12 đầu mối (Vùng 1 / Vùng 2 / Đồng giá), biểu đồ và tra cứu 63 tỉnh thành
+* `/` — Tổng quan, giá chuẩn Petrolimex, bảng so sánh khác biệt và sơ đồ **VietFuel Edge Hub**
+* `/live` — So sánh trực tiếp 12 đầu mối (Vùng 1 / Vùng 2 / Đồng giá), biểu đồ và tra cứu 63 tỉnh thành cũ (34 sau sáp nhập)
 * `/history` — Lịch sử giá 90 ngày với bộ lọc theo nhiên liệu, nguồn và khoảng ngày
-* `/docs` — Tài liệu Markdown dành cho người dùng, lập trình viên và AI Agent
-* `/playground` — Thử gọi API trực tiếp, xem header `X-Cache`, độ trễ và sao chép cURL
+* `/docs` — Hướng dẫn dành cho Người dùng (Markdown: `/docs.md`, `/docs.en.md`)
+* `/dev-docs` — Tài liệu Lập trình viên & AI Agent (Markdown: `/dev-docs.md`, `/dev-docs.en.md`)
+* `/cli` — Tài liệu Terminal CLI `vietfuel` kèm kết quả chạy thực tế (`/cli.md`, `/cli.en.md`)
+* `/playground` — Thử gọi API trực tiếp, xem `X-Cache`, `X-RateLimit` và sao chép cURL / PowerShell
 * `/legal` — Miễn trừ trách nhiệm, điều khoản sử dụng, quyền riêng tư và danh mục 12 nguồn chính thức
+* `/support` — Ủng hộ duy trì & nâng cấp dự án qua VietQR (Vietcombank), PayPal và GitHub Sponsors
 
-### 3. Qua Terminal CLI
+### 3. Qua Terminal CLI (`npm: vietfuel`)
 
 ```bash
-# Menu tương tác (mặc định tiếng Việt, tự dò :8787, :3000 hoặc production)
-npm run cli
+# Cài đặt toàn cục (0 dependency, Node >= 18) hoặc chạy ngay qua npx
+npm install -g vietfuel
+npx vietfuel prices
 
-# Dùng tiếng Anh
-npm run cli -- --lang en
+# Menu tương tác (mặc định tiếng Việt, thêm --lang en cho tiếng Anh)
+vietfuel
 
-# Chế độ lệnh nhanh
-npm run cli -- prices
-npm run cli -- source petrolimex
-npm run cli -- province ho-chi-minh
-npm run cli -- provinces --region 2
-npm run cli -- history --fuel "RON 95" --limit 20
-npm run cli -- health
-npm run cli -- prices --json
+# Chế độ lệnh nhanh (trong repo có thể dùng: npm run cli -- <lệnh>)
+vietfuel prices
+vietfuel source petrolimex
+vietfuel province ho-chi-minh
+vietfuel provinces --region 2
+vietfuel history --fuel "RON 95" --limit 20
+vietfuel health
+vietfuel prices --json
 ```
 
 ---
@@ -85,7 +101,9 @@ npm run cli -- prices --json
 | :--- | :--- | :--- | :--- |
 | `GET` | `/openapi.json` | Công khai | Đặc tả OpenAPI 3.1 JSON |
 | `GET` | `/llms.txt` / `/llms-full.txt` | Công khai | Chỉ mục và toàn văn tài liệu tối ưu cho LLM |
-| `GET` | `/docs.md` / `/docs.en.md` | Công khai | Tài liệu Markdown nguyên bản (VI / EN) |
+| `GET` | `/docs.md` / `/docs.en.md` | Công khai | Hướng dẫn người dùng Markdown (VI / EN) |
+| `GET` | `/dev-docs.md` / `/dev-docs.en.md` | Công khai | Tài liệu Lập trình viên & AI Markdown (VI / EN) |
+| `GET` | `/cli.md` / `/cli.en.md` | Công khai | Tài liệu Terminal CLI Markdown (VI / EN) |
 | `GET` | `/api/v1/fuel-prices` | Công khai | Giá tổng hợp từ 12 nguồn phân phối |
 | `GET` | `/api/v1/fuel-prices/:source` | Công khai* | Giá của 1 nguồn (`?refresh=1` cần Bearer token) |
 | `GET` | `/api/v1/fuel-prices/province/:slug` | Công khai | Giá theo tỉnh/thành (Vùng 1 & Vùng 2) |

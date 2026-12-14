@@ -5,6 +5,9 @@ on:
     - cron: '0 2 * * 1' # Monday 09:00 ICT (UTC+7)
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   sync:
     runs-on: ubuntu-latest
@@ -20,7 +23,12 @@ jobs:
       - run: npm test
 
       - name: Validate & push stations to API (if ADMIN_TOKEN configured)
-        if: ${{ secrets.ADMIN_TOKEN != '' && vars.VIETFUEL_API_URL != '' }}
         env:
           ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
-        run: npm run sync:stations -- --api-url "${{ vars.VIETFUEL_API_URL }}"
+          VIETFUEL_API_URL: ${{ vars.VIETFUEL_API_URL }}
+        run: |
+          if [ -n "$ADMIN_TOKEN" ] && [ -n "$VIETFUEL_API_URL" ]; then
+            npm run sync:stations -- --api-url "$VIETFUEL_API_URL"
+          else
+            npm run sync:stations -- --dry-run
+          fi

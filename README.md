@@ -7,6 +7,14 @@
     <a href="README.en.md">English</a> ·
     <a href="docs/i18n.md">Đóng góp ngôn ngữ mới</a>
   </p>
+  <p>
+    <a href="https://unikorn.vn/p/vietfuel-api?ref=embed-vietfuel-api" target="_blank" rel="noopener noreferrer">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://unikorn.vn/api/widgets/badge/vietfuel-api?theme=dark" />
+        <img src="https://unikorn.vn/api/widgets/badge/vietfuel-api?theme=light" alt="VietFuel API trên Unikorn.vn" width="256" height="64" />
+      </picture>
+    </a>
+  </p>
 </div>
 
 ---

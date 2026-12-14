@@ -123,7 +123,7 @@ Searches ~3,150 official retail fuel stations in D1 (Petrolimex, COMECO, Saigon 
 * **Privacy & Cache:** Requests with `lat`/`lng` bypass shared Edge Cache and coordinates are never stored. Rate-limited to `25 req/min/IP`.
 
 ### `GET /api/v1/stations/:id`
-Returns full details for a single station, its verified fuel list, Google Maps directions URL, deep-linked `sourceUrl`, and **brand/zone reference retail prices** (with `disclaimer`).
+Returns full details for a single station, its verified fuel list, Google Maps directions URL, `sourceUrl` (`#:~:text=` for COMECO/Saigon Petro, `stations.html` plus Petrolimex portal JSON record link on `/stations`), and **brand/zone reference retail prices** (with `disclaimer`).
 
 ### `POST /api/v1/admin/stations/sync` *(Bearer `ADMIN_TOKEN`)*
 Accepts a Zod-validated `{ stations: StationUpsertInput[] }` batch to upsert into D1.

@@ -180,6 +180,9 @@ function renderStations() {
           <a class="btn btn-ghost btn-sm" href="${escapeHtml(st.sourceUrl)}" target="_blank" rel="noopener noreferrer">
             ${en ? 'Official source' : 'Nguồn gốc'}
           </a>
+          ${st.brand === 'petrolimex' && String(st.id || '').startsWith('petrolimex:')
+            ? `<a class="btn btn-ghost btn-sm" href="https://portals.petrolimex.com.vn/~apis/portals/cms.item/${encodeURIComponent(String(st.id).slice('petrolimex:'.length))}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(en ? 'Open Petrolimex official CMS JSON record' : 'Mở bản ghi JSON gốc từ cổng Petrolimex')}">${en ? 'Raw record (JSON)' : 'Bản ghi gốc (JSON)'}</a>`
+            : ''}
         </div>
         <div class="station-ref-prices" hidden></div>
       </article>`;

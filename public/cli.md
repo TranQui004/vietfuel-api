@@ -557,7 +557,7 @@ Trang gốc để đối chiếu:
 }
 ```
 
-### `vietfuel fuels` & `vietfuel stations` (v2.0.1+)
+### `vietfuel fuels` & `vietfuel stations` (v2.1.0)
 
 Tra cứu danh mục nhiên liệu tại trạm và tìm điểm bán theo nhiên liệu, tỉnh thành hoặc thương hiệu ngay trên terminal:
 

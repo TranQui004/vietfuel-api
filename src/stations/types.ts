@@ -48,7 +48,7 @@ export const StationUpsertInputSchema = z.object({
   hasSelfService: z.boolean().default(false),
   services: z.array(z.string().max(80)).max(20).default([]),
   verificationLevel: VerificationLevelSchema,
-  sourceUrl: z.string().url().max(300),
+  sourceUrl: z.string().url().max(500),
   updatedAt: z.string().min(10).max(40),
   fuels: z.array(StationFuelInputSchema).max(20),
 });

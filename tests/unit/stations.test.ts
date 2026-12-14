@@ -52,8 +52,7 @@ describe('stations domain, parsers & repository', () => {
     expect(st.lat).toBeCloseTo(21.018651, 5);
     expect(st.lng).toBeCloseTo(105.840503, 5);
     expect(st.verificationLevel).toBe('official');
-    expect(st.sourceUrl).toContain('latitude=21.018651');
-    expect(st.sourceUrl).toContain('longitude=105.840503');
+    expect(st.sourceUrl).toBe('https://www.petrolimex.com.vn/stations.html');
     expect(st.fuels.map((f) => f.fuelCode)).toEqual(['ron-95-v', 'do-0001s-v']);
     expect(st.fuels.every((f) => f.verificationLevel === 'official')).toBe(true);
     expect(JSON.stringify(st)).not.toContain('Nguyen Van A');
@@ -62,20 +61,20 @@ describe('stations domain, parsers & repository', () => {
 
   it('parses COMECO HTML with nullable lat/lng and official fuels', () => {
     const html = `
-      <div>
+      <div id="col-66428969"><div class="col-inner">
         <h3>CHI NHÁNH XĂNG DẦU SỐ 01</h3>
         <p>Địa chỉ: Góc Lý Thái Tổ – Lê Hồng Phong, Thành phố Hồ Chí Minh</p>
         <p>Điện thoại: (028) 38359704</p>
         <p>Các mặt hàng đang bán: Xăng E5 RON 92-II, Xăng E10 RON 95-III, Dầu DO 0,001S-V, dầu nhờn COMECO.</p>
         <p>Thời gian hoạt động: 24/7</p>
-      </div>
+      </div></div>
     `;
     const parsed = parseComecoStationsHtml(html);
     expect(parsed).toHaveLength(1);
     expect(parsed[0]!.lat).toBeNull();
     expect(parsed[0]!.lng).toBeNull();
     expect(parsed[0]!.fuels.every((f) => f.verificationLevel === 'official')).toBe(true);
-    expect(parsed[0]!.sourceUrl).toContain('comeco.vn/he-thong-chi-nhanh-xang-dau/#');
+    expect(parsed[0]!.sourceUrl).toContain('comeco.vn/he-thong-chi-nhanh-xang-dau/#:~:text=');
     expect(parsed[0]!.fuels.map((f) => f.fuelCode)).toEqual([
       'e5-ron-92-ii',
       'e10-ron-95-iii',

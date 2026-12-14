@@ -554,7 +554,7 @@ Source verification URLs:
 }
 ```
 
-### `vietfuel fuels` & `vietfuel stations` (v2.0.1+)
+### `vietfuel fuels` & `vietfuel stations` (v2.1.0)
 
 List the normalized station fuel catalog and search retail fuel stations by fuel, province, or brand directly from your terminal:
 

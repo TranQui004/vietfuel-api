@@ -123,7 +123,7 @@ Tìm kiếm ~3.150 cửa hàng xăng dầu chính thức từ D1 (Petrolimex, CO
 * **Quyền riêng tư & Cache:** Truy vấn có `lat`/`lng` tự động bỏ qua shared Edge Cache và không lưu tọa độ người dùng. Áp dụng rate limit `25 req/phút/IP`.
 
 ### `GET /api/v1/stations/:id`
-Trả về chi tiết 1 điểm bán, danh sách nhiên liệu kèm nhãn xác minh, link Google Maps chỉ đường, `sourceUrl` trỏ thẳng tới trạm trên trang gốc, và **giá bán lẻ tham khảo theo thương hiệu/khu vực** (kèm `disclaimer`).
+Trả về chi tiết 1 điểm bán, danh sách nhiên liệu kèm nhãn xác minh, link Google Maps chỉ đường, `sourceUrl` trỏ về trang gốc (`#:~:text=` cho COMECO/Saigon Petro, `stations.html` kèm link bản ghi JSON cổng Petrolimex trên `/stations`), và **giá bán lẻ tham khảo theo thương hiệu/khu vực** (kèm `disclaimer`).
 
 ### `POST /api/v1/admin/stations/sync` *(Bearer `ADMIN_TOKEN`)*
 Nhận batch `{ stations: StationUpsertInput[] }` đã validate qua Zod để upsert vào D1.

@@ -190,7 +190,7 @@ const DICT = {
     'home.feat1Title': 'Nhanh & Tiết kiệm trên Cloudflare Edge',
     'home.feat1Desc': 'Tối ưu Edge Cache giúp phản hồi tức thì, chạy gọn nhẹ trên Cloudflare Workers gói miễn phí kèm bảo vệ chống spam theo IP.',
     'home.feat2Title': 'CLI npm 0 dependency & OpenAPI 3.1',
-    'home.feat2Desc': 'Cài ngay bằng npm install -g vietfuel (0 dependency, menu 0–9 & tra cứu trạm) hoặc tải /openapi.json và /llms.txt cho ứng dụng và AI Agent.',
+    'home.feat2Desc': 'Cài ngay bằng npm install -g vietfuel (v2.1.0, 0 dependency, menu 0–9 & tra cứu trạm) hoặc tải /openapi.json và /llms.txt cho ứng dụng và AI Agent.',
     'home.feat3Title': 'Tự động cập nhật theo Nghị định 80',
     'home.feat3Desc': 'Tăng tần suất kiểm tra mỗi 15 phút vào chiều Thứ 5 (14:00–17:00 giờ Việt Nam) và tự động lưu lịch sử giá trong 90 ngày gần nhất.',
 
@@ -372,7 +372,7 @@ const DICT = {
     'home.feat1Title': 'Fast & Lean on Cloudflare Edge',
     'home.feat1Desc': 'Edge-cached responses for instant reads, running cleanly on Cloudflare Workers Free Tier with per-IP fair-use protection.',
     'home.feat2Title': 'Zero-Dep npm CLI & OpenAPI 3.1',
-    'home.feat2Desc': 'Install globally via npm install -g vietfuel (0 deps, menu 0–9 & station lookup) or consume /openapi.json and /llms.txt in apps and AI agents.',
+    'home.feat2Desc': 'Install globally via npm install -g vietfuel (v2.1.0, 0 deps, menu 0–9 & station lookup) or consume /openapi.json and /llms.txt in apps and AI agents.',
     'home.feat3Title': 'Decree 80 Adaptive Schedule',
     'home.feat3Desc': 'Automatically polls every 15 minutes during Thursday adjustments (14:00–17:00 ICT / UTC+7) and retains 90-day history.',
 

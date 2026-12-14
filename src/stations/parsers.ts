@@ -129,10 +129,7 @@ export function parsePetrolimexStationsPayload(
       hasSelfService: Boolean(raw.SelfService),
       services,
       verificationLevel: 'official',
-      sourceUrl:
-        lat !== null && lng !== null
-          ? `https://www.petrolimex.com.vn/stations.html?latitude=${lat}&longitude=${lng}`
-          : 'https://www.petrolimex.com.vn/stations.html',
+      sourceUrl: 'https://www.petrolimex.com.vn/stations.html',
       updatedAt,
       fuels: dedupeStationFuels(fuels),
     });
@@ -158,10 +155,7 @@ export function parseComecoStationsHtml(
     if (!/chi nhánh xăng dầu|cửa hàng xăng dầu|chxd/i.test(title)) return;
 
     const container = $(el).parent();
-    const colId = container.attr('id')?.trim();
-    const comecoSourceUrl = colId
-      ? `https://comeco.vn/he-thong-chi-nhanh-xang-dau/#${encodeURIComponent(colId)}`
-      : `https://comeco.vn/he-thong-chi-nhanh-xang-dau/#:~:text=${encodeURIComponent(title)}`;
+    const comecoSourceUrl = `https://comeco.vn/he-thong-chi-nhanh-xang-dau/#:~:text=${encodeURIComponent(title)}`;
     const paragraphs = container
       .find('p')
       .map((_, p) => $(p).text().replace(/\s+/g, ' ').trim())

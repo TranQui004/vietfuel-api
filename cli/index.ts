@@ -49,7 +49,7 @@ const C = {
   white: '\x1b[97m',
 };
 
-const CLI_VERSION = '2.0.1';
+const CLI_VERSION = '2.1.0';
 const PROD_URL = 'https://vietfuel-api.tranqui.workers.dev';
 const LOCAL_CANDIDATES = ['http://127.0.0.1:8787', 'http://127.0.0.1:3000'];
 

@@ -1,6 +1,6 @@
 {
   "name": "vietfuel",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "description": "Vietnam retail fuel price & station lookup CLI (12 distributors, 63 legacy / 34 post-merger provinces, ~3,150 official stations)",
   "type": "module",
   "bin": {

@@ -62,7 +62,7 @@ vietfuel health
 - **REST API & Playground:** https://vietfuel-api.tranqui.workers.dev/
 - **Source Code:** https://github.com/TranQui004/vietfuel-api
 
-### Station Lookup (`v2.0.1+`)
+### Station Lookup (`v2.1.0`)
 
 ```bash
 # List normalized fuel catalog & station counts

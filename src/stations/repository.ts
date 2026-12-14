@@ -52,6 +52,10 @@ async function runAll<T>(stmt: { all<U = T>(): Promise<{ results?: U[] } | U[]> 
   return Array.isArray(res) ? res : res.results ?? [];
 }
 
+function isMissingTableError(err: unknown): boolean {
+  return String(err).toLowerCase().includes('no such table');
+}
+
 function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): number {
   const toRad = (d: number) => (d * Math.PI) / 180;
   const R = 6371;
@@ -209,27 +213,35 @@ export async function upsertStationsBatch(
 export async function listFuelCatalogStats(
   db: DBAdapter
 ): Promise<Map<FuelCode, { total: number; official: number; brandDefault: number }>> {
-  const rows = await runAll<RawFuelStatsRow>(
-    db.prepare(`
-      SELECT
-        fuel_code,
-        COUNT(*) AS total,
-        SUM(CASE WHEN verification_level = 'official' THEN 1 ELSE 0 END) AS official,
-        SUM(CASE WHEN verification_level = 'brand_default' THEN 1 ELSE 0 END) AS brand_default
-      FROM station_fuels
-      GROUP BY fuel_code
-    `)
-  );
+  try {
+    const rows = await runAll<RawFuelStatsRow>(
+      db.prepare(`
+        SELECT
+          fuel_code,
+          COUNT(*) AS total,
+          SUM(CASE WHEN verification_level = 'official' THEN 1 ELSE 0 END) AS official,
+          SUM(CASE WHEN verification_level = 'brand_default' THEN 1 ELSE 0 END) AS brand_default
+        FROM station_fuels
+        GROUP BY fuel_code
+      `)
+    );
 
-  const map = new Map<FuelCode, { total: number; official: number; brandDefault: number }>();
-  for (const r of rows) {
-    map.set(r.fuel_code, {
-      total: Number(r.total) || 0,
-      official: Number(r.official) || 0,
-      brandDefault: Number(r.brand_default) || 0,
-    });
+    const map = new Map<FuelCode, { total: number; official: number; brandDefault: number }>();
+    for (const r of rows) {
+      map.set(r.fuel_code, {
+        total: Number(r.total) || 0,
+        official: Number(r.official) || 0,
+        brandDefault: Number(r.brand_default) || 0,
+      });
+    }
+    return map;
+  } catch (err) {
+    if (isMissingTableError(err)) {
+      console.warn('[StationsRepo] station_fuels table missing. Run `npm run db:init:local` to initialize D1.');
+      return new Map();
+    }
+    throw err;
   }
-  return map;
 }
 
 async function loadFuelsForStations(
@@ -268,117 +280,133 @@ export async function queryStations(
   db: DBAdapter,
   filters: StationQueryFilters
 ): Promise<{ total: number; items: StationSummary[] }> {
-  const conditions: string[] = [];
-  const params: unknown[] = [];
+  try {
+    const conditions: string[] = [];
+    const params: unknown[] = [];
 
-  if (filters.province) {
-    conditions.push('s.province_slug = ?');
-    params.push(filters.province);
-  }
+    if (filters.province) {
+      conditions.push('s.province_slug = ?');
+      params.push(filters.province);
+    }
 
-  if (filters.brand) {
-    conditions.push('s.brand = ?');
-    params.push(filters.brand);
-  }
+    if (filters.brand) {
+      conditions.push('s.brand = ?');
+      params.push(filters.brand);
+    }
 
-  if (filters.q) {
-    const like = `%${filters.q.trim()}%`;
-    conditions.push('(s.name LIKE ? OR s.address LIKE ? OR COALESCE(s.district, \'\') LIKE ?)');
-    params.push(like, like, like);
-  }
+    if (filters.q) {
+      const like = `%${filters.q.trim()}%`;
+      conditions.push('(s.name LIKE ? OR s.address LIKE ? OR COALESCE(s.district, \'\') LIKE ?)');
+      params.push(like, like, like);
+    }
 
-  if (filters.fuel) {
-    if (filters.verifiedOnly) {
+    if (filters.fuel) {
+      if (filters.verifiedOnly) {
+        conditions.push(
+          `EXISTS (SELECT 1 FROM station_fuels sf WHERE sf.station_id = s.id AND sf.fuel_code = ? AND sf.verification_level = 'official')`
+        );
+      } else {
+        conditions.push(
+          `EXISTS (SELECT 1 FROM station_fuels sf WHERE sf.station_id = s.id AND sf.fuel_code = ?)`
+        );
+      }
+      params.push(filters.fuel);
+    } else if (filters.verifiedOnly) {
       conditions.push(
-        `EXISTS (SELECT 1 FROM station_fuels sf WHERE sf.station_id = s.id AND sf.fuel_code = ? AND sf.verification_level = 'official')`
-      );
-    } else {
-      conditions.push(
-        `EXISTS (SELECT 1 FROM station_fuels sf WHERE sf.station_id = s.id AND sf.fuel_code = ?)`
+        `EXISTS (SELECT 1 FROM station_fuels sf WHERE sf.station_id = s.id AND sf.verification_level = 'official')`
       );
     }
-    params.push(filters.fuel);
-  } else if (filters.verifiedOnly) {
-    conditions.push(
-      `EXISTS (SELECT 1 FROM station_fuels sf WHERE sf.station_id = s.id AND sf.verification_level = 'official')`
+
+    const hasGps = typeof filters.lat === 'number' && typeof filters.lng === 'number';
+    const radiusKm = filters.radiusKm ?? 10;
+    if (hasGps) {
+      const lat = filters.lat as number;
+      const lng = filters.lng as number;
+      const latDelta = radiusKm / 111.32;
+      const cosLat = Math.max(0.2, Math.cos((lat * Math.PI) / 180));
+      const lngDelta = radiusKm / (111.32 * cosLat);
+      conditions.push('s.lat IS NOT NULL AND s.lng IS NOT NULL');
+      conditions.push('s.lat BETWEEN ? AND ?');
+      conditions.push('s.lng BETWEEN ? AND ?');
+      params.push(lat - latDelta, lat + latDelta, lng - lngDelta, lng + lngDelta);
+    }
+
+    const whereSql = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
+    const limit = Math.min(100, Math.max(1, filters.limit ?? 20));
+    const offset = Math.max(0, filters.offset ?? 0);
+
+    if (hasGps) {
+      const lat = filters.lat as number;
+      const lng = filters.lng as number;
+      const candidates = await runAll<RawStationRow>(
+        db.prepare(`SELECT s.* FROM fuel_stations s ${whereSql}`).bind(...params)
+      );
+
+      const withDist = candidates
+        .map((row) => ({
+          row,
+          distanceKm: Math.round(haversineKm(lat, lng, row.lat!, row.lng!) * 100) / 100,
+        }))
+        .filter((x) => x.distanceKm <= radiusKm)
+        .sort((a, b) => a.distanceKm - b.distanceKm);
+
+      const total = withDist.length;
+      const page = withDist.slice(offset, offset + limit);
+      const fuelMap = await loadFuelsForStations(
+        db,
+        page.map((p) => p.row.id)
+      );
+
+      return {
+        total,
+        items: page.map((p) => mapStationRow(p.row, fuelMap.get(p.row.id) ?? [], p.distanceKm)),
+      };
+    }
+
+    const countRows = await runAll<{ total: number }>(
+      db.prepare(`SELECT COUNT(*) AS total FROM fuel_stations s ${whereSql}`).bind(...params)
     );
-  }
+    const total = Number(countRows[0]?.total ?? 0);
 
-  const hasGps = typeof filters.lat === 'number' && typeof filters.lng === 'number';
-  const radiusKm = filters.radiusKm ?? 10;
-  if (hasGps) {
-    const lat = filters.lat as number;
-    const lng = filters.lng as number;
-    const latDelta = radiusKm / 111.32;
-    const cosLat = Math.max(0.2, Math.cos((lat * Math.PI) / 180));
-    const lngDelta = radiusKm / (111.32 * cosLat);
-    conditions.push('s.lat IS NOT NULL AND s.lng IS NOT NULL');
-    conditions.push('s.lat BETWEEN ? AND ?');
-    conditions.push('s.lng BETWEEN ? AND ?');
-    params.push(lat - latDelta, lat + latDelta, lng - lngDelta, lng + lngDelta);
-  }
-
-  const whereSql = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
-  const limit = Math.min(100, Math.max(1, filters.limit ?? 20));
-  const offset = Math.max(0, filters.offset ?? 0);
-
-  if (hasGps) {
-    const lat = filters.lat as number;
-    const lng = filters.lng as number;
-    const candidates = await runAll<RawStationRow>(
-      db.prepare(`SELECT s.* FROM fuel_stations s ${whereSql}`).bind(...params)
+    const rows = await runAll<RawStationRow>(
+      db
+        .prepare(`SELECT s.* FROM fuel_stations s ${whereSql} ORDER BY s.brand ASC, s.name ASC LIMIT ? OFFSET ?`)
+        .bind(...params, limit, offset)
     );
 
-    const withDist = candidates
-      .map((row) => ({
-        row,
-        distanceKm: Math.round(haversineKm(lat, lng, row.lat!, row.lng!) * 100) / 100,
-      }))
-      .filter((x) => x.distanceKm <= radiusKm)
-      .sort((a, b) => a.distanceKm - b.distanceKm);
-
-    const total = withDist.length;
-    const page = withDist.slice(offset, offset + limit);
     const fuelMap = await loadFuelsForStations(
       db,
-      page.map((p) => p.row.id)
+      rows.map((r) => r.id)
     );
 
     return {
       total,
-      items: page.map((p) => mapStationRow(p.row, fuelMap.get(p.row.id) ?? [], p.distanceKm)),
+      items: rows.map((r) => mapStationRow(r, fuelMap.get(r.id) ?? [])),
     };
+  } catch (err) {
+    if (isMissingTableError(err)) {
+      console.warn('[StationsRepo] fuel_stations table missing. Run `npm run db:init:local` to initialize D1.');
+      return { total: 0, items: [] };
+    }
+    throw err;
   }
-
-  const countRows = await runAll<{ total: number }>(
-    db.prepare(`SELECT COUNT(*) AS total FROM fuel_stations s ${whereSql}`).bind(...params)
-  );
-  const total = Number(countRows[0]?.total ?? 0);
-
-  const rows = await runAll<RawStationRow>(
-    db
-      .prepare(`SELECT s.* FROM fuel_stations s ${whereSql} ORDER BY s.brand ASC, s.name ASC LIMIT ? OFFSET ?`)
-      .bind(...params, limit, offset)
-  );
-
-  const fuelMap = await loadFuelsForStations(
-    db,
-    rows.map((r) => r.id)
-  );
-
-  return {
-    total,
-    items: rows.map((r) => mapStationRow(r, fuelMap.get(r.id) ?? [])),
-  };
 }
 
 export async function getStationById(db: DBAdapter, id: string): Promise<StationSummary | null> {
-  const rows = await runAll<RawStationRow>(
-    db.prepare(`SELECT * FROM fuel_stations WHERE id = ? LIMIT 1`).bind(id)
-  );
-  const row = rows[0];
-  if (!row) return null;
+  try {
+    const rows = await runAll<RawStationRow>(
+      db.prepare(`SELECT * FROM fuel_stations WHERE id = ? LIMIT 1`).bind(id)
+    );
+    const row = rows[0];
+    if (!row) return null;
 
-  const fuelMap = await loadFuelsForStations(db, [row.id]);
-  return mapStationRow(row, fuelMap.get(row.id) ?? []);
+    const fuelMap = await loadFuelsForStations(db, [row.id]);
+    return mapStationRow(row, fuelMap.get(row.id) ?? []);
+  } catch (err) {
+    if (isMissingTableError(err)) {
+      console.warn('[StationsRepo] fuel_stations table missing. Run `npm run db:init:local` to initialize D1.');
+      return null;
+    }
+    throw err;
+  }
 }

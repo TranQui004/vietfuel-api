@@ -38,6 +38,33 @@
     </section>
 
     <section class="section" style="padding-block-start:0">
+      <aside id="st-gps-banner" class="infra-notice gps-banner" role="region" aria-live="polite" style="margin-block-end:1rem">
+        <div class="infra-notice-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="infra-notice-body">
+          <strong data-lang-only="vi">Bật GPS &amp; cấp quyền định vị để tìm điểm bán gần bạn nhất</strong>
+          <strong data-lang-only="en" hidden>Enable GPS &amp; grant location permission to find nearest stations</strong>
+          <p data-lang-only="vi">
+            Nhấn <strong>Bật định vị GPS</strong> để trình duyệt xin quyền vị trí và sắp xếp trạm theo khoảng cách gần nhất. Tọa độ chỉ dùng tạm thời, không lưu trữ. Bạn vẫn có thể lọc theo tỉnh/thành mà không cần GPS.
+          </p>
+          <p data-lang-only="en" hidden>
+            Click <strong>Enable GPS</strong> to allow browser location access and sort stations by distance. Coordinates are transient and never stored. You can still filter by province without GPS.
+          </p>
+          <p id="st-gps-status" class="gps-banner-status" hidden></p>
+          <div class="gps-banner-actions">
+            <button type="button" id="st-gps-enable" class="btn btn-primary btn-sm">
+              <span data-lang-only="vi">Bật định vị GPS</span>
+              <span data-lang-only="en" hidden>Enable GPS</span>
+            </button>
+            <button type="button" id="st-gps-dismiss" class="btn btn-ghost btn-sm">
+              <span data-lang-only="vi">Để sau</span>
+              <span data-lang-only="en" hidden>Later</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
       <form id="stations-filter-form" class="panel stations-filters">
         <div class="stations-filters-grid">
           <div class="field">

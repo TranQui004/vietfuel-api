@@ -143,4 +143,11 @@ describe('stations domain, parsers & repository', () => {
     const detail = await getStationById(db, 'petrolimex:1');
     expect(detail?.name).toBe('PLX 01');
   });
+
+  it('gracefully returns empty results when station tables are not yet initialized', async () => {
+    const emptyDb = createSqliteAdapter(':memory:');
+    expect((await listFuelCatalogStats(emptyDb)).size).toBe(0);
+    expect(await queryStations(emptyDb, {})).toEqual({ total: 0, items: [] });
+    expect(await getStationById(emptyDb, 'petrolimex:1')).toBeNull();
+  });
 });

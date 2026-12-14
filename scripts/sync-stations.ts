@@ -13,8 +13,10 @@ const USER_AGENT =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
 interface PlxSearchResponse {
-  TotalRecords?: number;
-  TotalPages?: number;
+  Pagination?: {
+    TotalRecords?: number;
+    TotalPages?: number;
+  };
   Objects?: unknown[];
 }
 
@@ -55,8 +57,8 @@ async function fetchPetrolimexStations(): Promise<StationUpsertInput[]> {
       throw new Error(`Petrolimex stations API HTTP ${res.status} on page ${pageNumber}`);
     }
     const body = (await res.json()) as PlxSearchResponse;
-    if (typeof body.TotalPages === 'number' && body.TotalPages > 0) {
-      totalPages = body.TotalPages;
+    if (typeof body.Pagination?.TotalPages === 'number' && body.Pagination.TotalPages > 0) {
+      totalPages = body.Pagination.TotalPages;
     }
     if (Array.isArray(body.Objects)) {
       allObjects.push(...body.Objects);

@@ -1,7 +1,7 @@
 'use strict';
 
 import { createCombobox, enhanceSearchBox } from './components.js';
-import { escapeHtml, formatVnd, getLang, initShell, onLangChange } from './core.js';
+import { announce, escapeHtml, formatVnd, getLang, initShell, onLangChange } from './core.js';
 
 const PAGE_LIMIT = 20;
 
@@ -328,25 +328,80 @@ document.addEventListener('DOMContentLoaded', () => {
     fetchStations();
   });
 
-  document.getElementById('st-gps-btn')?.addEventListener('click', () => {
+  document.getElementById('st-gps-dismiss')?.addEventListener('click', () => {
+    const banner = document.getElementById('st-gps-banner');
+    if (banner) banner.hidden = true;
+  });
+
+  function setGpsStatus(msg, tone = '') {
+    const el = document.getElementById('st-gps-status');
+    if (!el) return;
+    el.hidden = !msg;
+    el.textContent = msg || '';
+    el.classList.remove('is-ok', 'is-error');
+    if (tone === 'ok') el.classList.add('is-ok');
+    if (tone === 'error') el.classList.add('is-error');
+  }
+
+  function requestGpsLocation() {
     const en = getLang() === 'en';
     if (!navigator.geolocation) {
-      alert(en ? 'Geolocation is not supported by your browser.' : 'Trình duyệt không hỗ trợ định vị GPS.');
+      const msg = en ? 'Geolocation is not supported by your browser.' : 'Trình duyệt của bạn không hỗ trợ định vị GPS.';
+      setGpsStatus(msg, 'error');
+      announce(msg);
       return;
     }
+    setGpsStatus(en ? 'Requesting browser location permission…' : 'Đang xin quyền định vị từ trình duyệt…');
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         state.lat = Math.round(pos.coords.latitude * 100000) / 100000;
         state.lng = Math.round(pos.coords.longitude * 100000) / 100000;
         state.offset = 0;
+        const okMsg = en
+          ? `GPS enabled — showing stations within ${state.radiusKm} km.`
+          : `Đã bật GPS — đang hiển thị điểm bán trong bán kính ${state.radiusKm} km.`;
+        setGpsStatus(okMsg, 'ok');
+        announce(okMsg);
         fetchStations();
       },
-      () => {
-        alert(en ? 'Unable to access your GPS location.' : 'Không thể lấy vị trí GPS hiện tại.');
+      (err) => {
+        const denied = err && err.code === 1;
+        const msg = denied
+          ? en
+            ? 'Browser blocked location access — click the lock icon in the address bar to allow GPS, then try again.'
+            : 'Trình duyệt đang chặn quyền định vị — hãy bấm biểu tượng ổ khóa trên thanh địa chỉ để cho phép GPS rồi thử lại.'
+          : en
+            ? 'Unable to access your GPS location. Please try again.'
+            : 'Không thể lấy vị trí GPS hiện tại. Vui lòng thử lại.';
+        setGpsStatus(msg, 'error');
+        announce(msg);
       },
       { enableHighAccuracy: false, timeout: 8000 }
     );
-  });
+  }
+
+  document.getElementById('st-gps-btn')?.addEventListener('click', requestGpsLocation);
+  document.getElementById('st-gps-enable')?.addEventListener('click', requestGpsLocation);
+
+  try {
+    navigator.permissions?.query({ name: 'geolocation' }).then((perm) => {
+      const syncPerm = () => {
+        const en = getLang() === 'en';
+        if (perm.state === 'denied') {
+          setGpsStatus(
+            en
+              ? 'Browser blocked location access — click the lock icon in the address bar to allow GPS.'
+              : 'Trình duyệt đang chặn quyền định vị — hãy bấm biểu tượng ổ khóa trên thanh địa chỉ để cho phép GPS.',
+            'error'
+          );
+        }
+      };
+      syncPerm();
+      perm.onchange = syncPerm;
+    }).catch(() => {});
+  } catch {
+    // ignore on browsers without Permissions API
+  }
 
   document.getElementById('st-reset')?.addEventListener('click', () => {
     state.fuel = '';

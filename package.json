@@ -16,7 +16,8 @@
     "test:live": "vitest run tests/scrapers/live.smoke.ts",
     "cli": "tsx cli/index.ts",
     "build:cli": "node scripts/build-cli.mjs",
-    "sync:stations": "tsx scripts/sync-stations.ts"
+    "sync:stations": "tsx scripts/sync-stations.ts",
+    "db:init:local": "wrangler d1 execute vietfuel-history --config wrangler.local.toml --local --file=./src/db/schema.sql"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.11",

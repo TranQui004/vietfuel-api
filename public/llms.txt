@@ -30,6 +30,8 @@ Key facts for agents:
 - [Provinces](/api/v1/provinces): 63 legacy provinces (34 post-merger) with `slug` and `region`; filter with `?region=1|2&q=`
 - [Sources](/api/v1/sources): 12 sources with official URLs and cache status
 - [History](/api/v1/history): 90-day stored snapshots; filter with `?fuel=&source=&from=&to=&limit=`
+- [Fuel Catalog](/api/v1/fuels): normalized fuel products with `officialStations` vs `brandDefaultStations` counts
+- [Stations](/api/v1/stations): ~3,150 official stations; filter with `?fuel=&province=&brand=&verifiedOnly=true&q=`
 - [Health](/api/v1/health): system status and storage backends
 
 ## Optional

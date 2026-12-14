@@ -100,6 +100,7 @@ const DICT = {
   vi: {
     'nav.home': 'Trang chủ',
     'nav.live': 'Giá trực tiếp',
+    'nav.stations': 'Điểm bán',
     'nav.history': 'Lịch sử giá',
     'nav.docs': 'Tài liệu',
     'nav.userDocs': 'Hướng dẫn người dùng',
@@ -110,6 +111,7 @@ const DICT = {
     'nav.skip': 'Chuyển đến nội dung chính',
     'title.home': "VietFuel API — Giá Xăng Dầu Việt Nam & REST API",
     'title.live': "Giá trực tiếp — VietFuel API",
+    'title.stations': "Điểm bán theo nhiên liệu — VietFuel API",
     'title.history': "Lịch sử giá — VietFuel API",
     'title.docs': "Hướng dẫn sử dụng — VietFuel API",
     'title.devDocs': "Tài liệu Lập trình viên & API — VietFuel API",
@@ -211,6 +213,25 @@ const DICT = {
     'live.verifyTitle': 'Bảng kiểm chứng trạng thái 12 nguồn phân phối',
     'live.verifySub': 'Kiểm tra thời điểm thu thập, TTL cache và mở thẳng trang web gốc của từng doanh nghiệp.',
 
+    // Stations
+    'stations.title': 'Tra cứu điểm bán theo từng loại nhiên liệu',
+    'stations.lead': 'Tìm cửa hàng xăng dầu (CHXD) chính hãng theo từng mặt hàng (DO 0,001S-V, RON 95-V, E10, E5 RON 92…), tỉnh thành hoặc vị trí gần bạn kèm chỉ đường Google Maps.',
+    'stations.metricTotal': 'Điểm bán khớp bộ lọc',
+    'stations.metricBrands': 'Thương hiệu chính thức',
+    'stations.metricOfficial': 'Xác minh tại trạm',
+    'stations.metricDefault': 'Theo hệ thống',
+    'stations.filterFuel': 'Loại nhiên liệu',
+    'stations.filterProvince': 'Tỉnh / Thành phố',
+    'stations.filterBrand': 'Thương hiệu',
+    'stations.filterQuery': 'Tìm tên trạm / đường',
+    'stations.searchPh': 'Nguyễn Trãi, Quốc lộ 1A…',
+    'stations.verifiedOnly': 'Chỉ hiện điểm bán có nhiên liệu xác minh chính thức tại trạm (loại trừ dữ liệu suy theo thương hiệu)',
+    'stations.findNearMe': 'Tìm gần tôi (GPS)',
+    'stations.apply': 'Tìm điểm bán',
+    'stations.reset': 'Xóa bộ lọc',
+    'stations.prev': '← Trang trước',
+    'stations.next': 'Trang sau →',
+
     // History
     'history.title': 'Lịch sử & Thống kê giá xăng dầu',
     'history.lead': 'Tra cứu diễn biến giá xăng dầu được hệ thống tự động lưu giữ trong 90 ngày gần nhất. Lọc nhanh theo loại nhiên liệu, đầu mối phân phối và khoảng ngày.',
@@ -261,6 +282,7 @@ const DICT = {
   en: {
     'nav.home': 'Home',
     'nav.live': 'Live Prices',
+    'nav.stations': 'Stations',
     'nav.history': 'Price History',
     'nav.docs': 'Docs',
     'nav.userDocs': 'User Guide',
@@ -271,6 +293,7 @@ const DICT = {
     'nav.skip': 'Skip to main content',
     'title.home': "VietFuel API — Vietnam Retail Fuel Prices & REST API",
     'title.live': "Live Prices — VietFuel API",
+    'title.stations': "Fuel Stations by Product — VietFuel API",
     'title.history': "Price History — VietFuel API",
     'title.docs': "User Guide — VietFuel API",
     'title.devDocs': "Developer & API Docs — VietFuel API",
@@ -371,6 +394,25 @@ const DICT = {
     'live.provPromptDesc': 'Choose any province from the list to inspect its local retail prices and official reference link.',
     'live.verifyTitle': '12-Source Health & Verification Matrix',
     'live.verifySub': 'Inspect scrape timestamps, remaining cache TTL, and open each distributor website directly.',
+
+    // Stations
+    'stations.title': 'Find Fuel Stations by Fuel Product',
+    'stations.lead': 'Search official gas stations by specific fuel grade (DO 0,001S-V, RON 95-V, E10, E5 RON 92…), province, or nearby GPS with Google Maps directions.',
+    'stations.metricTotal': 'Matching stations',
+    'stations.metricBrands': 'Official brands',
+    'stations.metricOfficial': 'Station-verified',
+    'stations.metricDefault': 'Brand-default',
+    'stations.filterFuel': 'Fuel product',
+    'stations.filterProvince': 'Province / City',
+    'stations.filterBrand': 'Brand',
+    'stations.filterQuery': 'Search station / street',
+    'stations.searchPh': 'Nguyen Trai, Highway 1A…',
+    'stations.verifiedOnly': 'Only show stations with officially verified fuel listings (exclude brand-default)',
+    'stations.findNearMe': 'Near me (GPS)',
+    'stations.apply': 'Search stations',
+    'stations.reset': 'Reset',
+    'stations.prev': '← Previous',
+    'stations.next': 'Next →',
 
     // History
     'history.title': 'Fuel Price History & Analytics',
@@ -573,6 +615,7 @@ export function initShell(activePage) {
   const navItems = [
     { id: 'home', href: '/', key: 'nav.home' },
     { id: 'live', href: '/live', key: 'nav.live' },
+    { id: 'stations', href: '/stations', key: 'nav.stations' },
     { id: 'history', href: '/history', key: 'nav.history' },
     { id: 'docs', href: '/docs', key: 'nav.docs' },
     { id: 'cli', href: '/cli', key: 'nav.cli' },
@@ -689,6 +732,7 @@ export function initShell(activePage) {
             <h4 data-i18n="footer.explore"></h4>
             <ul class="footer-list">
               <li><a href="/live" data-i18n="nav.live"></a></li>
+              <li><a href="/stations" data-i18n="nav.stations"></a></li>
               <li><a href="/history" data-i18n="nav.history"></a></li>
               <li><a href="/docs" data-i18n="nav.userDocs"></a></li>
               <li><a href="/dev-docs" data-i18n="nav.devDocs"></a></li>

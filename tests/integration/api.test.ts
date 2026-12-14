@@ -2,7 +2,7 @@ import path from 'node:path';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { createApp } from '../../src/app.js';
 import { insertFuelPricesHistory } from '../../src/db/repository.js';
-import { buildCanonicalCacheUrl } from '../../src/middleware/edge-cache.js';
+import { buildCanonicalCacheUrl, shouldBypassEdgeCache } from '../../src/middleware/edge-cache.js';
 import { resetRateLimiterForTests } from '../../src/middleware/rate-limit.js';
 import { createSqliteAdapter } from '../../src/node.js';
 import { updateFuelPrices, updateProvincePrice } from '../../src/services/cache.js';
@@ -280,5 +280,87 @@ describe('VietFuel API v2 Integration', () => {
     );
     expect(otherIp.status).toBe(200);
     expect(otherIp.headers.get('X-RateLimit-Remaining')).toBe('24');
+  });
+
+  it('bypasses shared edge cache for personal GPS queries and exposes station & fuel endpoints', async () => {
+    expect(
+      shouldBypassEdgeCache(new URL('https://vietfuel-api.tranqui.workers.dev/api/v1/stations?lat=21.02&lng=105.85'))
+    ).toBe(true);
+    expect(
+      shouldBypassEdgeCache(new URL('https://vietfuel-api.tranqui.workers.dev/api/v1/stations?fuel=do-0001s-v&province=ha-noi'))
+    ).toBe(false);
+
+    const syncRes = await app.request(
+      '/api/v1/admin/stations/sync',
+      {
+        method: 'POST',
+        headers: {
+          Authorization: 'Bearer secret-test-token',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          stations: [
+            {
+              id: 'petrolimex:test-1',
+              name: 'PLX Test 1',
+              brand: 'petrolimex',
+              provinceSlug: 'ha-noi',
+              provinceName: 'Hà Nội',
+              address: 'Số 1 Hà Nội',
+              lat: 21.0285,
+              lng: 105.8542,
+              verificationLevel: 'official',
+              sourceUrl: 'https://www.petrolimex.com.vn/stations.html',
+              updatedAt: new Date().toISOString(),
+              fuels: [{ fuelCode: 'do-0001s-v', rawLabel: 'DO 0,001S Mức 5', verificationLevel: 'official' }],
+            },
+            {
+              id: 'saigonpetro:test-1',
+              name: 'SGP Test 1',
+              brand: 'saigonpetro',
+              provinceSlug: 'ho-chi-minh',
+              provinceName: 'TP. Hồ Chí Minh',
+              address: '259 An Dương Vương',
+              lat: null,
+              lng: null,
+              verificationLevel: 'official',
+              sourceUrl: 'https://saigonpetro.com.vn/dai-ly-xang-dau',
+              updatedAt: new Date().toISOString(),
+              fuels: [{ fuelCode: 'e5-ron-92-ii', rawLabel: null, verificationLevel: 'brand_default' }],
+            },
+          ],
+        }),
+      },
+      env
+    );
+    expect(syncRes.status).toBe(200);
+
+    const fuelsRes = await app.request('/api/v1/fuels', {}, env);
+    expect(fuelsRes.status).toBe(200);
+
+    const gpsRes = await app.request('/api/v1/stations?lat=21.0285&lng=105.8542&radiusKm=5', {}, env);
+    expect(gpsRes.status).toBe(200);
+    expect(gpsRes.headers.get('Cache-Control')).toBe('private, no-store');
+
+    const badGps = await app.request('/api/v1/stations?lat=21.0285', {}, env);
+    expect(badGps.status).toBe(400);
+
+    const verifiedOnlySgp = await app.request(
+      '/api/v1/stations?fuel=e5-ron-92-ii&brand=saigonpetro&verifiedOnly=true',
+      {},
+      env
+    );
+    expect(verifiedOnlySgp.status).toBe(200);
+    const verifiedJson = (await verifiedOnlySgp.json()) as { meta: { total: number } };
+    expect(verifiedJson.meta.total).toBe(0);
+
+    const detailRes = await app.request('/api/v1/stations/petrolimex%3Atest-1', {}, env);
+    expect(detailRes.status).toBe(200);
+    const detailJson = (await detailRes.json()) as {
+      isReferenceOnly: boolean;
+      referencePriceDisclaimer: { vi: string; en: string };
+    };
+    expect(detailJson.isReferenceOnly).toBe(true);
+    expect(detailJson.referencePriceDisclaimer.vi).toContain('tham khảo');
   });
 });

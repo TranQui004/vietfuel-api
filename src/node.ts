@@ -225,6 +225,8 @@ function startNodeServer(): void {
   const pages: Array<[string, string]> = [
     ['/live', 'live.html'],
     ['/live.html', 'live.html'],
+    ['/stations', 'stations.html'],
+    ['/stations.html', 'stations.html'],
     ['/history', 'history.html'],
     ['/history.html', 'history.html'],
     ['/docs', 'docs.html'],

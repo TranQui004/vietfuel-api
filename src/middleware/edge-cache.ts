@@ -6,11 +6,34 @@ const ALLOWED_CACHE_PARAMS = new Set([
   'q',
   'fuel',
   'source',
+  'province',
+  'brand',
+  'verifiedOnly',
   'from',
   'to',
   'limit',
   'offset',
 ]);
+
+/**
+ * Personal GPS queries (lat/lng/radiusKm) must NEVER be stored in or served from
+ * the shared Cloudflare Edge Cache.
+ */
+export function shouldBypassEdgeCache(url: URL): boolean {
+  const path = url.pathname;
+  if (
+    path.includes('/admin/') ||
+    path.endsWith('/health') ||
+    url.searchParams.get('refresh') === '1'
+  ) {
+    return true;
+  }
+  return (
+    url.searchParams.has('lat') ||
+    url.searchParams.has('lng') ||
+    url.searchParams.has('radiusKm')
+  );
+}
 
 /**
  * Builds a canonical cache key URL that strips arbitrary cache-busting query params
@@ -45,12 +68,8 @@ function getEdgeCache(): Cache | null {
 export async function edgeCacheMiddleware(c: Context<AppEnv>, next: Next) {
   if (c.req.method !== 'GET') return next();
 
-  const path = c.req.path;
-  if (
-    path.includes('/admin/') ||
-    path.endsWith('/health') ||
-    c.req.query('refresh') === '1'
-  ) {
+  const reqUrl = new URL(c.req.url);
+  if (shouldBypassEdgeCache(reqUrl)) {
     return next();
   }
 

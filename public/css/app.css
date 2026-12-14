@@ -2889,6 +2889,157 @@ select {
   }
 }
 
+/* ── Stations lookup page ────────────────────────────────────────────────── */
+.stations-filters {
+  display: grid;
+  gap: 0.875rem;
+}
+
+.stations-filters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
+  gap: 0.75rem;
+}
+
+.stations-filters-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.stations-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.stations-gps-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.station-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block-end: 1rem;
+}
+
+.station-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+@media (min-width: 52rem) {
+  .station-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.station-card {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+}
+
+.station-card-head h3 {
+  margin: 0.375rem 0 0;
+  font-size: 1.0625rem;
+}
+
+.station-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.station-meta {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+
+.station-meta p {
+  margin: 0;
+}
+
+.station-fuels-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.fuel-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.fuel-pill.is-official {
+  background: color-mix(in srgb, var(--color-accent-solid) 14%, transparent);
+  color: var(--color-accent-text);
+  border: 1px solid color-mix(in srgb, var(--color-accent-solid) 32%, transparent);
+}
+
+.fuel-pill.is-brand-default {
+  background: var(--color-bg-subtle);
+  color: var(--color-text-secondary);
+  border: 1px dashed var(--color-border-strong, var(--color-border-subtle));
+}
+
+.station-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.station-ref-prices {
+  padding: 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border-subtle);
+  font-size: 0.8125rem;
+}
+
+.station-ref-note {
+  margin: 0 0 0.5rem;
+  color: var(--color-text-secondary);
+}
+
+.station-ref-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.station-ref-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.station-pagination {
+  margin-block-start: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.875rem;
+}
+
 
 /* ── Stable filter bar & unified combobox slots ─────────────────────────── */
 #live-table-sub {

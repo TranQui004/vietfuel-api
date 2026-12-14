@@ -5,6 +5,8 @@ import { setNoStoreHeaders } from '../middleware/cache-headers.js';
 import { ErrorResponseSchema } from '../schemas/api.js';
 import { clearAllCache } from '../services/cache.js';
 import { runScheduledSync, scrapeAndStoreSource } from '../services/orchestrator.js';
+import { upsertStationsBatch } from '../stations/repository.js';
+import { StationUpsertInputSchema } from '../stations/types.js';
 import type { AppEnv } from '../types/index.js';
 
 export const adminRoutes = new OpenAPIHono<AppEnv>();
@@ -145,6 +147,66 @@ adminRoutes.openapi(triggerScrapeRoute, async (c) => {
       succeeded: report.succeeded,
       failed: report.failed,
       durationMs: report.durationMs,
+    },
+    200
+  );
+});
+
+// ── POST /admin/stations/sync ─────────────────────────────────────────────────
+const syncStationsRoute = createRoute({
+  method: 'post',
+  path: '/admin/stations/sync',
+  tags: ['Admin'],
+  summary: 'Batch upsert validated fuel stations into D1 (requires Bearer ADMIN_TOKEN)',
+  request: {
+    body: {
+      content: {
+        'application/json': {
+          schema: z.object({
+            stations: z.array(StationUpsertInputSchema).min(1).max(200),
+          }),
+        },
+      },
+    },
+  },
+  responses: {
+    200: {
+      description: 'Stations batch upserted',
+      content: {
+        'application/json': {
+          schema: z.object({
+            success: z.literal(true),
+            upsertedStations: z.number().int(),
+            upsertedFuels: z.number().int(),
+            timestamp: z.string(),
+          }),
+        },
+      },
+    },
+    401: { description: 'Unauthorized', content: { 'application/json': { schema: ErrorResponseSchema } } },
+    501: { description: 'Database not configured', content: { 'application/json': { schema: ErrorResponseSchema } } },
+  },
+});
+
+adminRoutes.openapi(syncStationsRoute, async (c) => {
+  setNoStoreHeaders(c, 'BYPASS');
+  if (!c.env.DB) {
+    return c.json(
+      {
+        success: false as const,
+        error: { code: 'DATABASE_NOT_CONFIGURED', message: 'D1/SQLite database is not configured.' },
+      },
+      501
+    );
+  }
+  const { stations } = c.req.valid('json');
+  const result = await upsertStationsBatch(c.env.DB, stations);
+  return c.json(
+    {
+      success: true as const,
+      upsertedStations: result.upsertedStations,
+      upsertedFuels: result.upsertedFuels,
+      timestamp: new Date().toISOString(),
     },
     200
   );

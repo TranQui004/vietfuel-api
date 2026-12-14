@@ -2,9 +2,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createSqliteAdapter } from '../src/node.js';
 import {
+  applyStationOverrides,
   parseComecoStationsHtml,
   parsePetrolimexStationsPayload,
   parseSaigonPetroStationsHtml,
+  type StationOverrideEntry,
 } from '../src/stations/parsers.js';
 import { upsertStationsBatch } from '../src/stations/repository.js';
 import { StationUpsertInputSchema, type StationUpsertInput } from '../src/stations/types.js';
@@ -110,7 +112,7 @@ function writeD1SqlChunks(stations: StationUpsertInput[], outDir: string): strin
     const lines: string[] = [];
     for (const s of chunk) {
       lines.push(
-        `INSERT INTO fuel_stations (id, external_id, name, brand, owned_by, province_slug, province_name, district, address, lat, lng, phone, open_hours, google_maps_url, has_auto_pumps, has_self_service, services_json, verification_level, source_url, updated_at) VALUES (${sqlStr(s.id)}, ${sqlStr(s.externalId)}, ${sqlStr(s.name)}, ${sqlStr(s.brand)}, ${sqlStr(s.ownedBy)}, ${sqlStr(s.provinceSlug)}, ${sqlStr(s.provinceName)}, ${sqlStr(s.district)}, ${sqlStr(s.address)}, ${sqlNum(s.lat)}, ${sqlNum(s.lng)}, ${sqlStr(s.phone)}, ${sqlStr(s.openHours)}, ${sqlStr(s.googleMapsUrl)}, ${s.hasAutoPumps ? 1 : 0}, ${s.hasSelfService ? 1 : 0}, ${sqlStr(JSON.stringify(s.services))}, ${sqlStr(s.verificationLevel)}, ${sqlStr(s.sourceUrl)}, ${sqlStr(s.updatedAt)}) ON CONFLICT(id) DO UPDATE SET external_id=excluded.external_id, name=excluded.name, brand=excluded.brand, owned_by=excluded.owned_by, province_slug=excluded.province_slug, province_name=excluded.province_name, district=excluded.district, address=excluded.address, lat=excluded.lat, lng=excluded.lng, phone=excluded.phone, open_hours=excluded.open_hours, google_maps_url=excluded.google_maps_url, has_auto_pumps=excluded.has_auto_pumps, has_self_service=excluded.has_self_service, services_json=excluded.services_json, verification_level=excluded.verification_level, source_url=excluded.source_url, updated_at=excluded.updated_at;`
+        `INSERT INTO fuel_stations (id, external_id, name, brand, owned_by, province_slug, province_name, district, address, lat, lng, phone, open_hours, google_maps_url, has_auto_pumps, has_self_service, services_json, verification_level, source_url, updated_at) VALUES (${sqlStr(s.id)}, ${sqlStr(s.externalId)}, ${sqlStr(s.name)}, ${sqlStr(s.brand)}, ${sqlStr(s.ownedBy)}, ${sqlStr(s.provinceSlug)}, ${sqlStr(s.provinceName)}, ${sqlStr(s.district)}, ${sqlStr(s.address)}, ${sqlNum(s.lat)}, ${sqlNum(s.lng)}, ${sqlStr(s.phone)}, ${sqlStr(s.openHours)}, ${sqlStr(s.googleMapsUrl)}, ${s.hasAutoPumps ? 1 : 0}, ${s.hasSelfService ? 1 : 0}, ${sqlStr(JSON.stringify(s.services))}, ${sqlStr(s.verificationLevel)}, ${sqlStr(s.sourceUrl)}, ${sqlStr(s.updatedAt)}) ON CONFLICT(id) DO UPDATE SET external_id=excluded.external_id, name=excluded.name, brand=excluded.brand, owned_by=excluded.owned_by, province_slug=excluded.province_slug, province_name=excluded.province_name, district=excluded.district, address=excluded.address, lat=excluded.lat, lng=excluded.lng, phone=excluded.phone, open_hours=excluded.open_hours, google_maps_url=excluded.google_maps_url, has_auto_pumps=excluded.has_auto_pumps, has_self_service=excluded.has_self_service, services_json=excluded.services_json, verification_level=excluded.verification_level, source_url=excluded.source_url, updated_at=excluded.updated_at WHERE excluded.name IS NOT fuel_stations.name OR excluded.address IS NOT fuel_stations.address OR excluded.source_url IS NOT fuel_stations.source_url OR excluded.lat IS NOT fuel_stations.lat OR excluded.lng IS NOT fuel_stations.lng OR excluded.phone IS NOT fuel_stations.phone OR excluded.open_hours IS NOT fuel_stations.open_hours OR excluded.google_maps_url IS NOT fuel_stations.google_maps_url OR excluded.verification_level IS NOT fuel_stations.verification_level;`
       );
       lines.push(`DELETE FROM station_fuels WHERE station_id = ${sqlStr(s.id)};`);
       for (const f of s.fuels) {
@@ -162,7 +164,12 @@ async function main() {
     );
   }
 
-  const validated = allRaw.map((item) => StationUpsertInputSchema.parse(item));
+  const overridesPath = path.resolve(process.cwd(), 'src', 'stations', 'overrides.json');
+  const overrides: StationOverrideEntry[] = fs.existsSync(overridesPath)
+    ? (JSON.parse(fs.readFileSync(overridesPath, 'utf8')) as StationOverrideEntry[])
+    : [];
+  const withOverrides = applyStationOverrides(allRaw, overrides);
+  const validated = withOverrides.map((item) => StationUpsertInputSchema.parse(item));
 
   const withGps = validated.filter((s) => s.lat !== null && s.lng !== null).length;
   const officialFuelRows = validated.reduce(

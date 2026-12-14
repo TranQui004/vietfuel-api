@@ -178,6 +178,7 @@ const syncStationsRoute = createRoute({
             success: z.literal(true),
             upsertedStations: z.number().int(),
             upsertedFuels: z.number().int(),
+            skippedUnchanged: z.number().int(),
             timestamp: z.string(),
           }),
         },
@@ -185,6 +186,7 @@ const syncStationsRoute = createRoute({
     },
     401: { description: 'Unauthorized', content: { 'application/json': { schema: ErrorResponseSchema } } },
     501: { description: 'Database not configured', content: { 'application/json': { schema: ErrorResponseSchema } } },
+    503: { description: 'D1 write limit exceeded', content: { 'application/json': { schema: ErrorResponseSchema } } },
   },
 });
 
@@ -200,14 +202,29 @@ adminRoutes.openapi(syncStationsRoute, async (c) => {
     );
   }
   const { stations } = c.req.valid('json');
-  const result = await upsertStationsBatch(c.env.DB, stations);
-  return c.json(
-    {
-      success: true as const,
-      upsertedStations: result.upsertedStations,
-      upsertedFuels: result.upsertedFuels,
-      timestamp: new Date().toISOString(),
-    },
-    200
-  );
+  try {
+    const result = await upsertStationsBatch(c.env.DB, stations);
+    return c.json(
+      {
+        success: true as const,
+        upsertedStations: result.upsertedStations,
+        upsertedFuels: result.upsertedFuels,
+        skippedUnchanged: result.skippedUnchanged,
+        timestamp: new Date().toISOString(),
+      },
+      200
+    );
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    if (/limit|exceeded|quota|blocked/i.test(msg)) {
+      return c.json(
+        {
+          success: false as const,
+          error: { code: 'D1_WRITE_LIMIT_EXCEEDED', message: msg },
+        },
+        503
+      );
+    }
+    throw err;
+  }
 });

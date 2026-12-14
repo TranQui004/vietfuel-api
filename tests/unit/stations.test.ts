@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { createSqliteAdapter } from '../../src/node.js';
 import { normalizeStationFuelLabel, resolveProvinceSlug } from '../../src/stations/fuels.js';
 import {
+  applyStationOverrides,
   parseComecoStationsHtml,
   parsePetrolimexStationsPayload,
   parseSaigonPetroStationsHtml,
@@ -152,5 +153,32 @@ describe('stations domain, parsers & repository', () => {
     expect((await listFuelCatalogStats(emptyDb)).size).toBe(0);
     expect(await queryStations(emptyDb, {})).toEqual({ total: 0, items: [] });
     expect(await getStationById(emptyDb, 'petrolimex:1')).toBeNull();
+  });
+
+  it('skips unchanged stations on diff-based upsert and applies community overrides', async () => {
+    const db = createSqliteAdapter(':memory:', SCHEMA_PATH);
+    const plx = parsePetrolimexStationsPayload([
+      {
+        ID: 'plx-diff',
+        Title: 'PLX Diff Test',
+        Address: 'Số 10 Đường A',
+        Province: 'Hà Nội',
+        GPSLocation: '21.0285, 105.8542',
+        Goods: 'DO 0,001S Mức 5, Xăng E5 RON 92 Mức 2',
+      },
+    ]);
+    const first = await upsertStationsBatch(db, plx);
+    expect(first.upsertedStations).toBe(1);
+    expect(first.skippedUnchanged).toBe(0);
+
+    const second = await upsertStationsBatch(db, plx);
+    expect(second.upsertedStations).toBe(0);
+    expect(second.upsertedFuels).toBe(0);
+    expect(second.skippedUnchanged).toBe(1);
+
+    const overridden = applyStationOverrides(plx, [
+      { stationId: 'petrolimex:plx-diff', removeFuels: ['do-0001s-v'] },
+    ]);
+    expect(overridden[0]!.fuels.map((f) => f.fuelCode)).toEqual(['e5-ron-92-ii']);
   });
 });

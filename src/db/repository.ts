@@ -41,6 +41,7 @@ export async function insertFuelPricesHistory(
     UPDATE fuel_prices_history
     SET region_1 = ?, region_2 = ?, scraped_at = ?
     WHERE fuel_name = ? AND source = ? AND COALESCE(price_date, '') = COALESCE(?, '')
+      AND (region_1 IS NOT ? OR region_2 IS NOT ?)
   `;
   const insertSql = `
     INSERT INTO fuel_prices_history (fuel_name, region_1, region_2, source, price_date, scraped_at)
@@ -58,7 +59,7 @@ export async function insertFuelPricesHistory(
     const r2 = isPlausiblePrice(item.region2) ? item.region2 : null;
     if (r1 === null && r2 === null) return [];
     return [
-      db.prepare(updateSql).bind(r1, r2, scrapedAt, name, sourceKey, priceDate),
+      db.prepare(updateSql).bind(r1, r2, scrapedAt, name, sourceKey, priceDate, r1, r2),
       db
         .prepare(insertSql)
         .bind(name, r1, r2, sourceKey, priceDate, scrapedAt, name, sourceKey, priceDate),

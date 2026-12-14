@@ -165,7 +165,8 @@ function renderStations() {
           <p><strong>${en ? 'Address' : 'Địa chỉ'}:</strong> ${escapeHtml(st.address)}</p>
           ${st.provinceName ? `<p><strong>${en ? 'Province' : 'Tỉnh/TP'}:</strong> ${escapeHtml(st.provinceName)}</p>` : ''}
           ${st.openHours ? `<p><strong>${en ? 'Hours' : 'Giờ mở cửa'}:</strong> ${escapeHtml(st.openHours)}</p>` : ''}
-          ${st.phone ? `<p><strong>${en ? 'Phone' : 'Điện thoại'}:</strong> ${escapeHtml(st.phone)}</p>` : ''}
+          ${st.phone ? `<p><strong>${en ? 'Phone' : 'Điện thoại'}:</strong> <a href="tel:${escapeHtml(st.phone.replace(/[^\d+]/g, ''))}">${escapeHtml(st.phone)}</a></p>` : ''}
+          ${st.updatedAt ? `<p class="muted"><strong>${en ? 'Brand sync' : 'Cập nhật từ hãng'}:</strong> ${escapeHtml(String(st.updatedAt).slice(0, 10))}</p>` : ''}
         </div>
 
         <div class="station-fuels-wrap">${fuelPills || `<span class="muted">${en ? 'No fuel list' : 'Chưa có danh mục nhiên liệu'}</span>`}</div>
@@ -183,6 +184,9 @@ function renderStations() {
           ${st.brand === 'petrolimex' && String(st.id || '').startsWith('petrolimex:')
             ? `<a class="btn btn-ghost btn-sm" href="https://portals.petrolimex.com.vn/~apis/portals/cms.item/${encodeURIComponent(String(st.id).slice('petrolimex:'.length))}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(en ? 'Open Petrolimex official CMS JSON record' : 'Mở bản ghi JSON gốc từ cổng Petrolimex')}">${en ? 'Raw record (JSON)' : 'Bản ghi gốc (JSON)'}</a>`
             : ''}
+          <a class="btn btn-ghost btn-sm" href="https://github.com/TranQui004/vietfuel-api/issues/new?template=station_report.yml&station_id=${encodeURIComponent(st.id)}&station_name=${encodeURIComponent(st.name)}&brand=${encodeURIComponent(st.brand)}&address=${encodeURIComponent(st.address || '')}&current_fuels=${encodeURIComponent((st.fuels || []).map((f) => f.fuelCode).join(', '))}" target="_blank" rel="noopener noreferrer">
+            ${en ? 'Report outdated' : 'Báo cáo sai lệch'}
+          </a>
         </div>
         <div class="station-ref-prices" hidden></div>
       </article>`;

@@ -290,3 +290,46 @@ export function parseSaigonPetroStationsHtml(
 
   return results;
 }
+
+export interface StationOverrideEntry {
+  stationId: string;
+  removeFuels?: string[];
+  addFuels?: StationFuelInput[];
+  openHours?: string;
+  note?: string;
+  verifiedAt?: string;
+}
+
+/**
+ * Applies verified community overrides (e.g., discontinued fuels) without mutating inputs.
+ */
+export function applyStationOverrides(
+  stations: StationUpsertInput[],
+  overrides: StationOverrideEntry[]
+): StationUpsertInput[] {
+  if (!overrides.length) return stations;
+  const byId = new Map<string, StationOverrideEntry>(overrides.map((o) => [o.stationId, o]));
+
+  return stations.map((s) => {
+    const ov = byId.get(s.id);
+    if (!ov) return s;
+
+    const removeSet = new Set(ov.removeFuels ?? []);
+    let fuels = s.fuels.filter((f) => !removeSet.has(f.fuelCode));
+    if (ov.addFuels?.length) {
+      const existingCodes = new Set(fuels.map((f) => f.fuelCode));
+      for (const af of ov.addFuels) {
+        if (!existingCodes.has(af.fuelCode)) {
+          fuels = [...fuels, af];
+          existingCodes.add(af.fuelCode);
+        }
+      }
+    }
+
+    return {
+      ...s,
+      openHours: ov.openHours ?? s.openHours,
+      fuels,
+    };
+  });
+}

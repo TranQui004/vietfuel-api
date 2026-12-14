@@ -119,8 +119,47 @@ function mapStationRow(
 export async function upsertStationsBatch(
   db: DBAdapter,
   stations: StationUpsertInput[]
-): Promise<{ upsertedStations: number; upsertedFuels: number }> {
-  if (!stations.length) return { upsertedStations: 0, upsertedFuels: 0 };
+): Promise<{ upsertedStations: number; upsertedFuels: number; skippedUnchanged: number }> {
+  if (!stations.length) return { upsertedStations: 0, upsertedFuels: 0, skippedUnchanged: 0 };
+
+  const validated = stations.map((raw) => StationUpsertInputSchema.parse(raw));
+  const ids = validated.map((s) => s.id);
+
+  // Fetch existing stations & fuels in batches of 90 to stay well under SQLite's 999 bind-param limit
+  const existingStations = new Map<string, Record<string, unknown>>();
+  const existingFuels = new Map<string, string>();
+  const ID_CHUNK = 90;
+  for (let i = 0; i < ids.length; i += ID_CHUNK) {
+    const slice = ids.slice(i, i + ID_CHUNK);
+    const placeholders = slice.map(() => '?').join(',');
+    const stRows = await runAll<Record<string, unknown>>(
+      db
+        .prepare(
+          `SELECT id, external_id, name, brand, owned_by, province_slug, province_name, district, address, lat, lng, phone, open_hours, google_maps_url, has_auto_pumps, has_self_service, services_json, verification_level, source_url FROM fuel_stations WHERE id IN (${placeholders})`
+        )
+        .bind(...slice)
+    );
+    for (const r of stRows) {
+      existingStations.set(String(r.id), r);
+    }
+
+    const fRows = await runAll<RawStationFuelRow>(
+      db
+        .prepare(
+          `SELECT station_id, fuel_code, raw_label, verification_level FROM station_fuels WHERE station_id IN (${placeholders})`
+        )
+        .bind(...slice)
+    );
+    const byStation = new Map<string, string[]>();
+    for (const f of fRows) {
+      const list = byStation.get(f.station_id) ?? [];
+      list.push(`${f.fuel_code}|${f.raw_label ?? ''}|${f.verification_level}`);
+      byStation.set(f.station_id, list);
+    }
+    for (const [sid, list] of byStation.entries()) {
+      existingFuels.set(sid, list.sort().join('\n'));
+    }
+  }
 
   const upsertStationSql = `
     INSERT INTO fuel_stations (
@@ -158,56 +197,97 @@ export async function upsertStationsBatch(
 
   let upsertedStations = 0;
   let upsertedFuels = 0;
+  let skippedUnchanged = 0;
   const statements = [];
 
-  for (const raw of stations) {
-    const s = StationUpsertInputSchema.parse(raw);
-    statements.push(
-      db.prepare(upsertStationSql).bind(
-        s.id,
-        s.externalId ?? null,
-        s.name,
-        s.brand,
-        s.ownedBy ?? null,
-        s.provinceSlug ?? null,
-        s.provinceName ?? null,
-        s.district ?? null,
-        s.address,
-        s.lat,
-        s.lng,
-        s.phone ?? null,
-        s.openHours ?? null,
-        s.googleMapsUrl ?? null,
-        s.hasAutoPumps ? 1 : 0,
-        s.hasSelfService ? 1 : 0,
-        JSON.stringify(s.services),
-        s.verificationLevel,
-        s.sourceUrl,
-        s.updatedAt
-      )
-    );
-    statements.push(db.prepare(deleteFuelsSql).bind(s.id));
-    for (const f of s.fuels) {
+  for (const s of validated) {
+    const prev = existingStations.get(s.id);
+    const servicesJson = JSON.stringify(s.services);
+    const stationChanged =
+      !prev ||
+      (prev.external_id ?? null) !== (s.externalId ?? null) ||
+      prev.name !== s.name ||
+      prev.brand !== s.brand ||
+      (prev.owned_by ?? null) !== (s.ownedBy ?? null) ||
+      (prev.province_slug ?? null) !== (s.provinceSlug ?? null) ||
+      (prev.province_name ?? null) !== (s.provinceName ?? null) ||
+      (prev.district ?? null) !== (s.district ?? null) ||
+      prev.address !== s.address ||
+      (prev.lat ?? null) !== s.lat ||
+      (prev.lng ?? null) !== s.lng ||
+      (prev.phone ?? null) !== (s.phone ?? null) ||
+      (prev.open_hours ?? null) !== (s.openHours ?? null) ||
+      (prev.google_maps_url ?? null) !== (s.googleMapsUrl ?? null) ||
+      Boolean(prev.has_auto_pumps) !== Boolean(s.hasAutoPumps) ||
+      Boolean(prev.has_self_service) !== Boolean(s.hasSelfService) ||
+      (prev.services_json ?? '[]') !== servicesJson ||
+      prev.verification_level !== s.verificationLevel ||
+      prev.source_url !== s.sourceUrl;
+
+    const newFuelSig = s.fuels
+      .map((f) => `${f.fuelCode}|${f.rawLabel ?? ''}|${f.verificationLevel}`)
+      .sort()
+      .join('\n');
+    const fuelsChanged = !prev || (existingFuels.get(s.id) ?? '') !== newFuelSig;
+
+    if (!stationChanged && !fuelsChanged) {
+      skippedUnchanged += 1;
+      continue;
+    }
+
+    if (stationChanged) {
       statements.push(
-        db.prepare(insertFuelSql).bind(s.id, f.fuelCode, f.rawLabel ?? null, f.verificationLevel)
+        db.prepare(upsertStationSql).bind(
+          s.id,
+          s.externalId ?? null,
+          s.name,
+          s.brand,
+          s.ownedBy ?? null,
+          s.provinceSlug ?? null,
+          s.provinceName ?? null,
+          s.district ?? null,
+          s.address,
+          s.lat,
+          s.lng,
+          s.phone ?? null,
+          s.openHours ?? null,
+          s.googleMapsUrl ?? null,
+          s.hasAutoPumps ? 1 : 0,
+          s.hasSelfService ? 1 : 0,
+          servicesJson,
+          s.verificationLevel,
+          s.sourceUrl,
+          s.updatedAt
+        )
       );
-      upsertedFuels += 1;
+      upsertedStations += 1;
     }
-    upsertedStations += 1;
+
+    if (fuelsChanged) {
+      statements.push(db.prepare(deleteFuelsSql).bind(s.id));
+      for (const f of s.fuels) {
+        statements.push(
+          db.prepare(insertFuelSql).bind(s.id, f.fuelCode, f.rawLabel ?? null, f.verificationLevel)
+        );
+        upsertedFuels += 1;
+      }
+    }
   }
 
-  if (db.batch) {
-    const CHUNK = 100;
-    for (let i = 0; i < statements.length; i += CHUNK) {
-      await db.batch(statements.slice(i, i + CHUNK));
-    }
-  } else {
-    for (const stmt of statements) {
-      await stmt.run();
+  if (statements.length > 0) {
+    if (db.batch) {
+      const CHUNK = 100;
+      for (let i = 0; i < statements.length; i += CHUNK) {
+        await db.batch(statements.slice(i, i + CHUNK));
+      }
+    } else {
+      for (const stmt of statements) {
+        await stmt.run();
+      }
     }
   }
 
-  return { upsertedStations, upsertedFuels };
+  return { upsertedStations, upsertedFuels, skippedUnchanged };
 }
 
 export async function listFuelCatalogStats(

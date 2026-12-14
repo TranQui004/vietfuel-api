@@ -1,0 +1,60 @@
+name: "⛽ Báo cáo sai lệch điểm bán / Report Outdated Station Data"
+description: Báo cáo điểm bán ngừng bán 1 loại nhiên liệu, bán thêm mặt hàng mới, hoặc sai địa chỉ / giờ mở cửa.
+title: "[Station Report] "
+labels: ["station-data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Cảm ơn bạn đã giúp dữ liệu **VietFuel API** chính xác hơn!
+        Sau khi xác minh, bản đính chính sẽ được cập nhật vào `src/stations/overrides.json` để áp dụng tự động trong mọi lần đồng bộ.
+  - type: input
+    id: station_id
+    attributes:
+      label: Mã điểm bán (Station ID)
+      placeholder: "VD: petrolimex:b22a60164d14505f3309226975fb288c"
+    validations:
+      required: true
+  - type: input
+    id: station_name
+    attributes:
+      label: Tên cửa hàng xăng dầu
+      placeholder: "VD: PETROLIMEX - CỬA HÀNG 11"
+    validations:
+      required: true
+  - type: input
+    id: brand
+    attributes:
+      label: Thương hiệu
+      placeholder: "petrolimex / comeco / saigonpetro"
+  - type: input
+    id: address
+    attributes:
+      label: Địa chỉ hiện tại
+  - type: input
+    id: current_fuels
+    attributes:
+      label: Nhiên liệu đang hiển thị trên web
+  - type: dropdown
+    id: issue_type
+    attributes:
+      label: Loại sai lệch
+      options:
+        - "Ngừng bán 1 loại nhiên liệu"
+        - "Bán thêm loại nhiên liệu mới"
+        - "Sai địa chỉ / Tọa độ / Giờ mở cửa"
+        - "Cửa hàng đã đóng cửa"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Chi tiết thực tế tại trạm
+      placeholder: "VD: Trạm đã ngừng bán DO 0,001S-V từ tháng 12/2026, chỉ còn DO 0,05S-II và RON 95-III."
+    validations:
+      required: true
+  - type: input
+    id: proof
+    attributes:
+      label: Ghi chú xác nhận (tùy chọn)
+      placeholder: "VD: Đã gọi SĐT trạm hoặc kiểm tra trực tiếp ngày..."

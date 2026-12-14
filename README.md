@@ -7,6 +7,14 @@
     <a href="README.en.md">English</a> ·
     <a href="docs/i18n.md">Đóng góp ngôn ngữ mới</a>
   </p>
+  <p>
+    <a href="https://unikorn.vn/p/vietfuel-api?ref=embed-vietfuel-api" target="_blank" rel="noopener noreferrer">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://unikorn.vn/api/widgets/badge/vietfuel-api?theme=dark" />
+        <img src="https://unikorn.vn/api/widgets/badge/vietfuel-api?theme=light" alt="VietFuel API trên Unikorn.vn" width="256" height="64" />
+      </picture>
+    </a>
+  </p>
 </div>
 
 ---
@@ -18,7 +26,7 @@
 * **API-first & OpenAPI 3.1:** Tự động sinh đặc tả chuẩn tại `/openapi.json` để import vào Postman, Bruno, Insomnia hoặc sinh SDK.
 * **Sẵn sàng cho AI Agent / LLM:** Cung cấp trực tiếp tài liệu Markdown tách riêng Người dùng (`/docs.md`) & Lập trình viên (`/dev-docs.md`, `/dev-docs.en.md`, `/cli.md`), chỉ mục `/llms.txt` và toàn văn `/llms-full.txt`.
 * **Nhanh & siêu nhẹ:** Cào dữ liệu thuần HTTP (`fetch` + `cheerio`), không dùng trình duyệt headless, bundle Cloudflare Workers ~343 KiB gzip, phản hồi trực tiếp từ Edge Cache (`EDGE-HIT`) / KV (`fuel:v2:`) kèm rate limit bảo vệ gói Free (`60 req/phút/IP`, `25 req/phút/IP` cho lịch sử & tỉnh).
-* **Web Dashboard 9 trang song ngữ (VI / EN):** Giao diện trực quan không phụ thuộc framework nặng — Trang chủ với sơ đồ tương tác **VietFuel Edge Hub**, Bảng giá trực tiếp 12 nguồn & 63 tỉnh thành, Lịch sử 90 ngày, Hướng dẫn người dùng (`/docs`), Tài liệu Lập trình viên (`/dev-docs`), Tài liệu CLI (`/cli`), API Playground (`/playground`), Pháp lý (`/legal`) và Ủng hộ (`/support` với VietQR & PayPal).
+* **Web Dashboard 10 trang song ngữ (VI / EN):** Giao diện trực quan không phụ thuộc framework nặng — Trang chủ với sơ đồ tương tác **VietFuel Edge Hub**, Bảng giá trực tiếp 12 nguồn & 63 tỉnh thành, **Điểm bán theo nhiên liệu (`/stations`)**, Lịch sử 90 ngày, Hướng dẫn người dùng (`/docs`), Tài liệu Lập trình viên (`/dev-docs`), Tài liệu CLI (`/cli`), API Playground (`/playground`), Pháp lý (`/legal`) và Ủng hộ (`/support` với VietQR & PayPal).
 * **Terminal CLI độc lập trên npm (`vietfuel`):** Cài 1 dòng bằng `npm install -g vietfuel` (~12 kB, 0 dependency, mặc định tiếng Việt, `--lang en` cho tiếng Anh), hỗ trợ menu tương tác và xuất `--json`.
 * **12 nguồn & 63 tỉnh thành:** Petrolimex (+ 3 bản sao KV2, Sài Gòn, Vũng Tàu), PVOil, Mipec, COMECO, Saigon Petro, Petro Times, WebGia, GiaXangHomNay và LuatVietnam.
 * **Lịch sử giá chuẩn hóa:** Lưu trữ trên Cloudflare D1 hoặc SQLite cục bộ, chuẩn hóa tên mặt hàng, chống trùng lặp bản ghi, tự động dọn dữ liệu cũ hơn 90 ngày và dữ liệu lỗi theo lịch Cron thích ứng (15 phút/lần vào khung giờ điều chỉnh 14:00–16:59 thứ Năm theo Nghị định 80/2023/NĐ-CP).
@@ -86,6 +94,9 @@ vietfuel prices
 vietfuel source petrolimex
 vietfuel province ho-chi-minh
 vietfuel provinces --region 2
+vietfuel fuels
+vietfuel stations --fuel do-0001s-v --province ho-chi-minh
+vietfuel station comeco:chi-nhanh-xang-dau-so-01
 vietfuel history --fuel "RON 95" --limit 20
 vietfuel health
 vietfuel prices --json
@@ -109,6 +120,9 @@ vietfuel prices --json
 | `GET` | `/api/v1/fuel-prices/province/:slug` | Công khai | Giá theo tỉnh/thành (Vùng 1 & Vùng 2) |
 | `GET` | `/api/v1/sources` | Công khai | Danh sách 12 nguồn, URL đối chiếu và trạng thái cache |
 | `GET` | `/api/v1/provinces` | Công khai | Danh sách 63 tỉnh thành (`?region=1\|2&q=...`) |
+| `GET` | `/api/v1/fuels` | Công khai | Danh mục nhiên liệu & số điểm bán |
+| `GET` | `/api/v1/stations` | Công khai | Tìm ~3.150 điểm bán (`?fuel=&province=&brand=&q=&lat=&lng=`) |
+| `GET` | `/api/v1/stations/:id` | Công khai | Chi tiết 1 điểm bán & giá tham khảo |
 | `GET` | `/api/v1/history` | Công khai | Lịch sử giá (`?fuel=&source=&from=&to=&limit=&offset=`) |
 | `GET` | `/api/v1/health` | Công khai | Trạng thái hệ thống, cache TTL và storage |
 | `POST` | `/api/v1/admin/cache/clear` | Bearer | Xóa toàn bộ cache KV |

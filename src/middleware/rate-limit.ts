@@ -14,7 +14,11 @@ const MAX_TRACKED_KEYS = 5_000;
 const buckets = new Map<string, Bucket>();
 
 function isHeavyEndpoint(path: string): boolean {
-  return path.includes('/history') || path.includes('/fuel-prices/province/');
+  return (
+    path.includes('/history') ||
+    path.includes('/fuel-prices/province/') ||
+    path.includes('/stations')
+  );
 }
 
 function getClientIp(c: Context<AppEnv>): string | null {

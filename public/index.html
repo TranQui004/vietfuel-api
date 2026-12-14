@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="VietFuel API v2 — Tra cứu giá xăng dầu Việt Nam từ 12 đầu mối phân phối và 63 tỉnh thành cũ (34 sau sáp nhập) qua Web, Terminal CLI (npm: vietfuel) và REST API miễn phí.">
+  <meta name="description" content="VietFuel API v2 — Tra cứu giá xăng dầu Việt Nam từ 12 đầu mối, 63 tỉnh thành cũ (34 sau sáp nhập) và ~3.150 điểm bán theo loại nhiên liệu qua Web, Terminal CLI (npm: vietfuel) và REST API miễn phí.">
   <meta name="color-scheme" content="light dark">
   <title>VietFuel API — Giá Xăng Dầu Việt Nam &amp; REST API</title>
   <link rel="icon" type="image/webp" href="/vietnam_fuel_api_logo.webp">
@@ -25,6 +25,7 @@
           <p class="lead" data-i18n="home.lead"></p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="/live" data-i18n="home.ctaLive">Xem bảng giá trực tiếp</a>
+            <a class="btn btn-subtle" href="/stations" data-i18n="nav.stations">Điểm bán</a>
             <a class="btn btn-subtle" href="/docs" data-i18n="home.ctaDocs">Hướng dẫn người dùng</a>
             <a class="btn btn-ghost" href="/dev-docs" data-i18n="home.ctaDevDocs">Tài liệu Lập trình viên</a>
           </div>
@@ -171,10 +172,25 @@
               </td>
             </tr>
             <tr>
+              <td><strong><span data-lang-only="vi">Tra cứu điểm bán theo nhiên liệu</span><span data-lang-only="en" hidden>Fuel Station Lookup</span></strong></td>
+              <td class="is-vietfuel" style="white-space:normal">
+                <span data-lang-only="vi"><strong>~3.150 CHXD chính hãng</strong> (Petrolimex, COMECO, Saigon Petro), lọc theo từng mặt hàng (<code>DO 0,001S-V</code>, <code>RON 95-V</code>, <code>E10</code>…), tìm gần bạn bằng GPS &amp; chỉ đường Google Maps.</span>
+                <span data-lang-only="en" hidden><strong>~3,150 official stations</strong> (Petrolimex, COMECO, Saigon Petro), filterable by fuel grade, province, brand, or GPS with Google Maps directions.</span>
+              </td>
+              <td style="white-space:normal">
+                <span data-lang-only="vi">Không có hoặc không tách từng loại nhiên liệu tại trạm.</span>
+                <span data-lang-only="en" hidden>Missing or not broken down by per-station fuel grades.</span>
+              </td>
+              <td style="white-space:normal">
+                <span data-lang-only="vi">Hiếm khi gộp cả bảng giá lẫn danh mục điểm bán.</span>
+                <span data-lang-only="en" hidden>Rarely combines both fuel prices and station directories.</span>
+              </td>
+            </tr>
+            <tr>
               <td><strong><span data-lang-only="vi">Đa kênh truy cập (4 kênh)</span><span data-lang-only="en" hidden>4 Access Channels</span></strong></td>
               <td class="is-vietfuel" style="white-space:normal">
-                <span data-lang-only="vi">Đủ <strong>Web + npm CLI</strong> (<code>vietfuel</code> ~12 kB, 0 dependency) + <strong>REST API</strong> (OpenAPI 3.1, UTF-8 chuẩn PowerShell/CMD/Bash) + <strong>AI/LLM</strong>.</span>
-                <span data-lang-only="en" hidden><strong>Web + npm CLI</strong> (<code>vietfuel</code> ~12 kB, 0 deps) + <strong>REST API</strong> (OpenAPI 3.1, UTF-8 for PowerShell/CMD/Bash) + <strong>AI/LLM</strong>.</span>
+                <span data-lang-only="vi">Đủ <strong>Web + npm CLI</strong> (<code>vietfuel</code> 0 dependency, menu 0–9 &amp; tra cứu trạm) + <strong>REST API</strong> (OpenAPI 3.1, UTF-8 chuẩn PowerShell/CMD/Bash) + <strong>AI/LLM</strong>.</span>
+                <span data-lang-only="en" hidden><strong>Web + npm CLI</strong> (<code>vietfuel</code> 0 deps, menu 0–9 &amp; station lookup) + <strong>REST API</strong> (OpenAPI 3.1, UTF-8 for PowerShell/CMD/Bash) + <strong>AI/LLM</strong>.</span>
               </td>
               <td style="white-space:normal">
                 <span data-lang-only="vi">Chỉ xem thủ công trên trình duyệt.</span>
@@ -279,13 +295,58 @@
           <strong data-lang-only="vi">Lưu ý về hạ tầng miễn phí (Cloudflare Workers Free Tier)</strong>
           <strong data-lang-only="en" hidden>Free Infrastructure Notice (Cloudflare Workers Free Tier)</strong>
           <p data-lang-only="vi">
-            Dự án cộng đồng này vận hành hoàn toàn trên <strong>Cloudflare Free Tier</strong> (giới hạn chung <code>100.000</code> request API/ngày). Để giữ dịch vụ ổn định cho mọi người, hệ thống bật Edge Cache và giới hạn tốc độ <strong>60 req/phút/IP</strong> (<strong>25 req/phút/IP</strong> cho lịch sử &amp; tra cứu tỉnh). Nếu bạn tích hợp vào ứng dụng có lưu lượng lớn, vui lòng cache phía client 15–60 phút hoặc <a href="/dev-docs#tu-trien-khai">tự triển khai miễn phí trên tài khoản Cloudflare của riêng bạn</a>.
+            Dự án cộng đồng này vận hành hoàn toàn trên <strong>Cloudflare Free Tier</strong> (giới hạn chung <code>100.000</code> request API/ngày). Để giữ dịch vụ ổn định cho mọi người, hệ thống bật Edge Cache và giới hạn tốc độ <strong>60 req/phút/IP</strong> (<strong>25 req/phút/IP</strong> cho lịch sử, điểm bán &amp; tra cứu tỉnh). Nếu bạn tích hợp vào ứng dụng có lưu lượng lớn, vui lòng cache phía client 15–60 phút hoặc <a href="/dev-docs#tu-trien-khai">tự triển khai miễn phí trên tài khoản Cloudflare của riêng bạn</a>.
           </p>
           <p data-lang-only="en" hidden>
-            This community service runs entirely on <strong>Cloudflare Workers Free Tier</strong> (shared <code>100,000</code> API requests/day quota). To keep it reliable for everyone, Edge Caching and per-IP rate limits apply (<strong>60 req/min/IP</strong> general, <strong>25 req/min/IP</strong> for history &amp; province lookups). For high-traffic apps, please cache responses for 15–60 minutes or <a href="/dev-docs#self-hosting">self-host for free on your own Cloudflare account</a>.
+            This community service runs entirely on <strong>Cloudflare Workers Free Tier</strong> (shared <code>100,000</code> API requests/day quota). To keep it reliable for everyone, Edge Caching and per-IP rate limits apply (<strong>60 req/min/IP</strong> general, <strong>25 req/min/IP</strong> for history, stations &amp; province lookups). For high-traffic apps, please cache responses for 15–60 minutes or <a href="/dev-docs#self-hosting">self-host for free on your own Cloudflare account</a>.
           </p>
         </div>
       </aside>
+    </section>
+
+    <!-- Sponsors & Partners -->
+    <section id="sponsors" class="section">
+      <div class="section-header">
+        <div>
+          <h2>
+            <span data-lang-only="vi">Tài trợ &amp; Đồng hành</span>
+            <span data-lang-only="en" hidden>Sponsors &amp; Partners</span>
+          </h2>
+          <p class="section-desc" data-lang-only="vi">Các hãng xăng dầu, doanh nghiệp và tổ chức tài trợ hạ tầng cho VietFuel API sẽ được hiển thị tại đây.</p>
+          <p class="section-desc" data-lang-only="en" hidden>Fuel distributors, energy brands, and partner organizations sponsoring VietFuel API infrastructure will be showcased here.</p>
+        </div>
+      </div>
+
+      <div class="panel sponsors-card">
+        <div class="sponsors-slot">
+          <div>
+            <h3 style="margin:0 0 0.35rem" data-lang-only="vi">Trở thành Nhà tài trợ đầu tiên</h3>
+            <h3 style="margin:0 0 0.35rem" data-lang-only="en" hidden>Become Our First Sponsor</h3>
+            <p class="section-desc" style="margin:0" data-lang-only="vi">
+              Nếu hãng xăng dầu hoặc đơn vị của bạn muốn đồng hành, chia sẻ dữ liệu chính thức hoặc tài trợ hạ tầng, hãy gửi yêu cầu qua GitHub Issue Template để được hiển thị logo và liên kết tại đây.
+            </p>
+            <p class="section-desc" style="margin:0" data-lang-only="en" hidden>
+              If your fuel brand or organization would like to sponsor infrastructure or share official station/price feeds, submit a request via our GitHub Issue Template to be featured here.
+            </p>
+          </div>
+          <div class="sponsors-actions">
+            <a class="btn btn-primary" href="https://github.com/TranQui004/vietfuel-api/issues/new?template=sponsor_request.yml" target="_blank" rel="noopener noreferrer">
+              <span data-lang-only="vi">Đăng ký tài trợ qua GitHub Issue</span>
+              <span data-lang-only="en" hidden>Apply to Sponsor via GitHub Issue</span>
+            </a>
+            <a class="btn btn-subtle" href="/support">
+              <span data-lang-only="vi">Ủng hộ cá nhân (VietQR / PayPal)</span>
+              <span data-lang-only="en" hidden>Individual Support (VietQR / PayPal)</span>
+            </a>
+          </div>
+        </div>
+        <p class="sponsors-note muted" data-lang-only="vi">
+          Tài trợ hỗ trợ hạ tầng &amp; vận hành miễn phí, không ảnh hưởng đến thứ tự hay tính trung lập của dữ liệu chính thức.
+        </p>
+        <p class="sponsors-note muted" data-lang-only="en" hidden>
+          Sponsorships support free infrastructure &amp; maintenance and never influence the ordering or neutrality of official data.
+        </p>
+      </div>
     </section>
   </main>
 

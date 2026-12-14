@@ -13,10 +13,10 @@ function getCliSections() {
   return [
     {
       id: 'cli-menu',
-      title: en ? 'Interactive Menu' : 'Menu tương tác (0–7)',
+      title: en ? 'Interactive Menu (0–9)' : 'Menu tương tác (0–9)',
       desc: en
-        ? 'Run with no arguments to open the interactive menu. Press 1–7 to explore live prices, searchable pickers, history, health, or admin actions.'
-        : 'Chạy không kèm tham số để mở menu tương tác. Nhập số 1–7 để xem giá, tìm nhanh đầu mối/tỉnh thành, xem lịch sử hoặc quản trị.',
+        ? 'Run with no arguments to open the interactive menu. Press 1–9 to explore live prices, fuel catalog, station finder, history, health, or admin actions.'
+        : 'Chạy không kèm tham số để mở menu tương tác. Nhập số 1–9 để xem giá, danh mục nhiên liệu, tìm điểm bán, xem lịch sử hoặc quản trị.',
       cmd: en ? 'vietfuel --lang en' : 'vietfuel',
       windowTitle: en ? 'vietfuel --lang en' : 'vietfuel',
       ansi: CLI_REAL_SAMPLES.menu[langKey],
@@ -60,6 +60,38 @@ function getCliSections() {
       cmd: en ? 'vietfuel province ha-noi --lang en' : 'vietfuel province ha-noi',
       windowTitle: 'vietfuel province ha-noi',
       ansi: CLI_REAL_SAMPLES.province[langKey],
+    },
+    {
+      id: 'cli-fuels',
+      title: en ? '4. Station Fuel Catalog' : '4. Danh mục nhiên liệu tại trạm',
+      desc: en
+        ? 'List normalized fuel products with per-station official counts vs brand-catalog counts.'
+        : 'Liệt kê danh mục nhiên liệu chuẩn hóa kèm số điểm bán công bố tại trạm và theo hãng.',
+      cmd: en ? 'vietfuel fuels --lang en' : 'vietfuel fuels',
+      windowTitle: 'vietfuel fuels',
+      ansi: CLI_REAL_SAMPLES.fuels[langKey],
+    },
+    {
+      id: 'cli-stations',
+      title: en ? '5. Search Fuel Stations' : '5. Tìm điểm bán theo nhiên liệu / tỉnh / hãng',
+      desc: en
+        ? 'Filter ~3,150 official stations by fuel code, province slug, brand, text query, verifiedOnly, or GPS coordinates.'
+        : 'Lọc ~3.150 điểm bán chính thức theo mã nhiên liệu, tỉnh thành, thương hiệu, từ khóa, chỉ trạm xác minh hoặc tọa độ GPS.',
+      cmd: en
+        ? 'vietfuel stations --fuel do-0001s-v --province ho-chi-minh --limit 5 --lang en'
+        : 'vietfuel stations --fuel do-0001s-v --province ho-chi-minh --limit 5',
+      windowTitle: 'vietfuel stations --fuel do-0001s-v --province ho-chi-minh --limit 5',
+      ansi: CLI_REAL_SAMPLES.stations[langKey],
+    },
+    {
+      id: 'cli-station',
+      title: en ? '6. Station Detail & Reference Prices' : '6. Chi tiết điểm bán & giá tham khảo',
+      desc: en
+        ? 'Inspect a single station, its verified fuel list, Google Maps link, official source URL, and brand/zone reference prices.'
+        : 'Xem chi tiết 1 điểm bán, danh sách nhiên liệu, link Google Maps, nguồn gốc và giá bán lẻ tham khảo theo hãng/vùng.',
+      cmd: en ? 'vietfuel station comeco:cn-01 --lang en' : 'vietfuel station comeco:cn-01',
+      windowTitle: 'vietfuel station comeco:cn-01',
+      ansi: CLI_REAL_SAMPLES.station[langKey],
     },
     {
       id: 'cli-provinces',
@@ -134,7 +166,9 @@ npx vietfuel prices
 vietfuel${en ? ' --lang en' : ''}
 
 # ${en ? 'One-shot command with raw JSON output' : 'Chạy lệnh nhanh xuất JSON thô'}
-vietfuel prices --json`,
+vietfuel prices --json
+vietfuel fuels
+vietfuel stations --fuel do-0001s-v --province ho-chi-minh --limit 5`,
       { lang: 'cli', title: en ? 'Install & Quick Start' : 'Cài đặt & Bắt đầu nhanh' }
     );
   }

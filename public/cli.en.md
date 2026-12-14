@@ -34,12 +34,15 @@ vietfuel prices --json
 
 | Command | Flags | Description |
 | --- | --- | --- |
-| `vietfuel` | `--lang vi\|en`, `--url`, `--version` | Interactive numbered menu (1–7) |
+| `vietfuel` | `--lang vi\|en`, `--url`, `--version` | Interactive numbered menu (1–9) |
 | `prices` | `--zone both\|1\|2`, `--json` | Aggregated retail prices across all 12 sources |
 | `source <id>` | `--json` | Single distributor prices (`petrolimex`, `pvoil`, `luatvietnam`, etc.) |
 | `province <slug>` | `--json` | Retail prices for any of the 63 legacy provinces (`ha-noi`, `ho-chi-minh`, etc.) |
 | `provinces` | `--region 1\|2`, `--q <text>` | List & filter 63 legacy provinces (34 post-merger) |
 | `history` | `--fuel`, `--source`, `--from`, `--to`, `--limit` | Query 90-day price history from D1 / SQLite |
+| `fuels` | `--json` | Normalized fuel catalog & station counts |
+| `stations` | `--fuel`, `--province`, `--brand`, `--q`, `--verified-only`, `--lat`, `--lng`, `--radius`, `--limit`, `--offset`, `--json` | Search ~3,150 official stations |
+| `station <id>` | `--json` | Station detail, reference prices & Google Maps |
 | `health` | `--json` | System health & cache TTL across all 12 sources |
 | `scrape [source]` | `--token` | Force immediate scrape for all sources or one source |
 | `clear-cache` | `--token` | Clear all KV cache entries |
@@ -49,11 +52,12 @@ vietfuel prices --json
 ### Interactive Menu (`vietfuel --lang en`)
 
 ```text
+
 ╭──────────────────────────────────────────────────────╮
 │  VIETFUEL API v2 — INTERACTIVE CONSOLE               │
 ├──────────────────────────────────────────────────────┤
-│  Target API: http://127.0.0.1:8787                   │
-│  Docs: http://127.0.0.1:8787/docs                    │
+│  Target API: http://127.0.0.1:3099                   │
+│  Docs: http://127.0.0.1:3099/cli                     │
 ╰──────────────────────────────────────────────────────╯
 
   Prices
@@ -61,22 +65,28 @@ vietfuel prices --json
   2. One distributor — pick from list
   3. One province — search or pick from 63
 
+  Stations
+  4. Station fuel catalog
+  5. Search stations by fuel / province / brand
+
   Data
-  4. Price history — filter by fuel, source, rows
-  5. System health & source URLs
+  6. Price history — filter by fuel, source, rows
+  7. System health & source URLs
 
   Admin
-  6. Clear cache
-  7. Refresh prices now (all or one source)
+  8. Clear cache
+  9. Refresh prices now (all or one source)
 
   0. Exit
 
-Select option (0-7): 
+Tip: Quick input e.g. "1", "2 plx", "3 hn", "5 hang xanh" or 0-9
+Select option (0-9):
 ```
 
 ### Help (`vietfuel --help --lang en`)
 
 ```text
+
 ╭───────────────────────────────────────────────────────────────────────╮
 │  VIETFUEL API v2 — TERMINAL CLI                                       │
 ├───────────────────────────────────────────────────────────────────────┤
@@ -93,11 +103,15 @@ Select option (0-7):
 │ provinces [--region 1|2] [--q text] │ Search & filter all 63 provinces                       │
 │ history [--fuel X] [--source Y]     │ Query D1/SQLite historical snapshots                   │
 │ health                              │ Inspect API health, storage backends & cache TTLs      │
+│ fuels                               │ Normalized fuel catalog & station counts               │
+│ stations [--fuel X] [--province Y]  │ Search stations by fuel / province / brand / GPS       │
+│ station <id>                        │ Station details, fuels & reference retail prices       │
 │ clear-cache [--token T]             │ Admin: clear KV cache (POST /admin/cache/clear)        │
 │ scrape [--source id] [--token T]    │ Admin: trigger manual scrape (POST /admin/scrape)      │
 ╰─────────────────────────────────────┴────────────────────────────────────────────────────────╯
 
-Global flags: --url <baseUrl>  --token <ADMIN_TOKEN>  --json  --lang vi|en  --help
+Aliases: p=prices · s=source · pr=province · f=fuels · st=stations · std=station · h=history · ok=health
+Short flags: -z --zone · -f --fuel · -p --province · -b --brand · -q · -l --limit · -V --verified-only · -j --json · -u --url
 ```
 
 ### 1. Aggregated Prices (`vietfuel prices --lang en`)
@@ -538,4 +552,14 @@ Source verification URLs:
     }
   ]
 }
+```
+
+### `vietfuel fuels` & `vietfuel stations` (v2.0.1+)
+
+List the normalized station fuel catalog and search retail fuel stations by fuel, province, or brand directly from your terminal:
+
+```bash
+vietfuel fuels
+vietfuel stations --fuel do-0001s-v --province ho-chi-minh --limit 10
+vietfuel stations --brand petrolimex --q "Hàng Xanh" --json
 ```

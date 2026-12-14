@@ -7,6 +7,14 @@
     <a href="README.en.md"><strong>English</strong></a> ·
     <a href="docs/i18n.md">Add a language</a>
   </p>
+  <p>
+    <a href="https://unikorn.vn/p/vietfuel-api?ref=embed-vietfuel-api" target="_blank" rel="noopener noreferrer">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://unikorn.vn/api/widgets/badge/vietfuel-api?theme=dark" />
+        <img src="https://unikorn.vn/api/widgets/badge/vietfuel-api?theme=light" alt="VietFuel API on Unikorn.vn" width="256" height="64" />
+      </picture>
+    </a>
+  </p>
 </div>
 
 ---
@@ -18,7 +26,7 @@
 * **API-first with OpenAPI 3.1:** Auto-generated specification at `/openapi.json` ready for Postman, Bruno, Insomnia, and SDK generators.
 * **AI Agent & LLM-ready:** Serves split Markdown docs for Users (`/docs.en.md`, `/docs.md`) and Developers (`/dev-docs.en.md`, `/dev-docs.md`, `/cli.en.md`), `/llms.txt` index, and `/llms-full.txt` for single-fetch ingestion.
 * **Fast & lightweight:** Pure HTTP scraping (`fetch` + `cheerio`), zero headless browsers, ~343 KiB gzipped Cloudflare Worker bundle, served from Edge Cache (`EDGE-HIT`) / KV (`fuel:v2:`) with free-tier rate limits (`60 req/min/IP` general, `25 req/min/IP` for history & province lookups).
-* **9-page Bilingual Web UI (VI / EN):** Zero-framework web application featuring the interactive **VietFuel Edge Hub**, live 12-source comparison with direct verification links, 63-province lookup, 90-day history, User Guide (`/docs`), Developer Docs (`/dev-docs`), CLI Docs (`/cli`), API Playground (`/playground`), Legal (`/legal`), and Support (`/support` with VietQR & PayPal).
+* **10-page Bilingual Web UI (VI / EN):** Zero-framework web application featuring the interactive **VietFuel Edge Hub**, live 12-source comparison with direct verification links, 63-province lookup, **Fuel Stations (`/stations`)**, 90-day history, User Guide (`/docs`), Developer Docs (`/dev-docs`), CLI Docs (`/cli`), API Playground (`/playground`), Legal (`/legal`), and Support (`/support` with VietQR & PayPal).
 * **Standalone npm CLI (`vietfuel`):** Install globally via `npm install -g vietfuel` (~12 kB, zero dependencies, VI default, `--lang en` for English), offering both an interactive console menu and scriptable `--json` subcommands.
 * **12 sources & 63 provinces:** Petrolimex (+ 3 regional mirrors: KV2, Saigon, Vung Tau), PVOil, Mipec, COMECO, Saigon Petro, Petro Times, WebGia, GiaXangHomNay, and LuatVietnam.
 * **Normalized price history:** Stored on Cloudflare D1 or local SQLite with canonical product normalization, NULL-safe deduplication, and automated 90-day retention & corrupt-row pruning via an adaptive Cron schedule (every 15 minutes during Thursday 14:00–16:59 ICT price adjustments under Decree 80/2023/NĐ-CP).
@@ -86,6 +94,9 @@ vietfuel prices --lang en
 vietfuel source petrolimex --lang en
 vietfuel province ho-chi-minh --lang en
 vietfuel provinces --region 2 --lang en
+vietfuel fuels --lang en
+vietfuel stations --fuel do-0001s-v --province ho-chi-minh --lang en
+vietfuel station comeco:chi-nhanh-xang-dau-so-01 --lang en
 vietfuel history --fuel "RON 95" --limit 20 --lang en
 vietfuel health --lang en
 vietfuel prices --json
@@ -107,6 +118,9 @@ vietfuel prices --json
 | `GET` | `/api/v1/fuel-prices/province/:slug` | Public | Province retail prices (Region 1 & 2) |
 | `GET` | `/api/v1/sources` | Public | Distributor metadata, official URLs, and cache status |
 | `GET` | `/api/v1/provinces` | Public | All 63 provinces (`?region=1\|2&q=...`) |
+| `GET` | `/api/v1/fuels` | Public | Normalized fuel catalog & station counts |
+| `GET` | `/api/v1/stations` | Public | Search ~3,150 stations (`?fuel=&province=&brand=&q=&lat=&lng=`) |
+| `GET` | `/api/v1/stations/:id` | Public | Single station detail & reference prices |
 | `GET` | `/api/v1/history` | Public | Historical snapshots (`?fuel=&source=&from=&to=&limit=&offset=`) |
 | `GET` | `/api/v1/health` | Public | System health, cache TTLs, and storage backends |
 | `POST` | `/api/v1/admin/cache/clear` | Bearer | Clear all KV cache entries |

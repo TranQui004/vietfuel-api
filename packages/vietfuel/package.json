@@ -1,7 +1,7 @@
 {
   "name": "vietfuel",
-  "version": "2.0.0",
-  "description": "Vietnam retail fuel price CLI & interactive terminal dashboard (12 distributors, 63 legacy / 34 post-merger provinces)",
+  "version": "2.0.1",
+  "description": "Vietnam retail fuel price & station lookup CLI (12 distributors, 63 legacy / 34 post-merger provinces, ~3,150 official stations)",
   "type": "module",
   "bin": {
     "vietfuel": "./bin/vietfuel.mjs"
@@ -23,6 +23,7 @@
     "petrolimex",
     "pvoil",
     "xang-dau",
+    "stations",
     "cli"
   ],
   "author": "TranQui004",

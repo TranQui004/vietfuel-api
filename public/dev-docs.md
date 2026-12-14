@@ -215,6 +215,25 @@ curl -s "https://vietfuel-api.tranqui.workers.dev/api/v1/history?fuel=RON%2095&l
 
 Trạng thái hệ thống (`healthy` hoặc `degraded`), phiên bản, loại lưu trữ và TTL từng nguồn. Không lưu Edge Cache.
 
+### GET /api/v1/fuels
+
+Danh mục chuẩn hóa các mặt hàng (`do-0001s-v`, `ron-95-v`, `e10-ron-95-iii`, `e5-ron-92-ii`…) kèm số điểm bán `officialStations` và `brandDefaultStations`.
+
+### GET /api/v1/stations
+
+Tra cứu ~3.150 CHXD chính thức từ D1 theo `?fuel=&province=&brand=&q=&verifiedOnly=true&lat=&lng=&radiusKm=&limit=&offset=`.
+
+- **Tọa độ GPS (`lat`, `lng`, `radiusKm`):** Tự động bỏ qua Edge Cache dùng chung và trả `Cache-Control: private, no-store` (không lưu trữ, không log tọa độ người dùng).
+- **`lat`/`lng` của trạm có thể `null`** (COMECO, Saigon Petro không có tọa độ GPS gốc sẽ để `null`, không tự bịa tọa độ).
+
+### GET /api/v1/stations/{id}
+
+Chi tiết 1 điểm bán + danh sách mặt hàng + `referencePrices` kèm cờ `isReferenceOnly: true` và `referencePriceDisclaimer` (chỉ là giá tham khảo theo thương hiệu/khu vực).
+
+### POST /api/v1/admin/stations/sync
+
+Đồng bộ batch điểm bán đã chuẩn hóa vào D1 (tối đa 200 trạm/request). Cần `Authorization: Bearer <ADMIN_TOKEN>`.
+
 ### POST /api/v1/admin/cache/clear
 
 Xóa toàn bộ cache giá KV. Cần `Authorization: Bearer <ADMIN_TOKEN>`.
@@ -324,10 +343,13 @@ npm install -g vietfuel
 npx vietfuel prices
 
 # Các lệnh phổ biến
-vietfuel                                  # menu tương tác 1-7
+vietfuel                                  # menu tương tác 1-9
 vietfuel prices --zone both               # bảng so sánh, --zone 1 | 2 | both
 vietfuel source pvoil
 vietfuel province ha-noi
+vietfuel fuels                            # danh mục nhiên liệu tại trạm
+vietfuel stations --fuel do-0001s-v --province ho-chi-minh
+vietfuel station comeco:chi-nhanh-xang-dau-so-01
 vietfuel provinces --region 2 --q lao
 vietfuel history --fuel "RON 95" --limit 20
 vietfuel health

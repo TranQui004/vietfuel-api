@@ -1,0 +1,64 @@
+name: "🤝 Đăng ký Tài trợ dự án / Project Sponsorship Request"
+description: Đăng ký tài trợ hạ tầng hoặc đồng hành cùng VietFuel API để được hiển thị tại mục Tài trợ trên trang chủ.
+title: "[Sponsor] "
+labels: ["sponsorship"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Cảm ơn Quý đơn vị / Hãng xăng dầu đã quan tâm tài trợ cho dự án cộng đồng mã nguồn mở **VietFuel API**!
+        Thông tin dưới đây sẽ được xem xét để hiển thị tại mục **Tài trợ & Đồng hành** trên trang chủ (`/`).
+  - type: input
+    id: organization
+    attributes:
+      label: Tên đơn vị / Hãng xăng dầu / Doanh nghiệp
+      placeholder: "VD: Tổng công ty Xăng dầu ABC"
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: Website chính thức
+      placeholder: "https://example.com"
+    validations:
+      required: true
+  - type: input
+    id: logo_url
+    attributes:
+      label: Link Logo (SVG / PNG / WebP)
+      description: Nên cung cấp URL logo rõ nét (nền sáng & tối nếu có).
+      placeholder: "https://example.com/logo.svg"
+    validations:
+      required: true
+  - type: textarea
+    id: tagline
+    attributes:
+      label: Mô tả ngắn hiển thị (1–2 câu, VI/EN)
+      placeholder: "Đối tác đồng hành hạ tầng dữ liệu năng lượng minh bạch tại Việt Nam."
+    validations:
+      required: true
+  - type: dropdown
+    id: tier
+    attributes:
+      label: Hạng mục đồng hành
+      options:
+        - "Nhà tài trợ Chính / Title Sponsor"
+        - "Đối tác Hãng Xăng Dầu / Fuel Brand Partner"
+        - "Tài trợ Hạ tầng / Infrastructure Sponsor"
+        - "Tài trợ Dữ liệu chính thức / Official Data Partner"
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: Email / Thông tin liên hệ chính thức
+      placeholder: "contact@example.com"
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Cam kết minh bạch dữ liệu
+      options:
+        - label: Chúng tôi hiểu rằng tài trợ hỗ trợ hạ tầng & vận hành miễn phí, không ảnh hưởng đến thứ tự hay tính trung lập của dữ liệu giá xăng dầu & điểm bán.
+          required: true

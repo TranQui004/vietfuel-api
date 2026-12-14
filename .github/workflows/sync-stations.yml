@@ -1,0 +1,26 @@
+name: Sync Fuel Stations (Weekly)
+
+on:
+  schedule:
+    - cron: '0 2 * * 1' # Monday 09:00 ICT (UTC+7)
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+      - run: npm test
+
+      - name: Validate & push stations to API (if ADMIN_TOKEN configured)
+        if: ${{ secrets.ADMIN_TOKEN != '' && vars.VIETFUEL_API_URL != '' }}
+        env:
+          ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
+        run: npm run sync:stations -- --api-url "${{ vars.VIETFUEL_API_URL }}"

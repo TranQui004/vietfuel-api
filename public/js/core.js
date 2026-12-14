@@ -100,6 +100,7 @@ const DICT = {
   vi: {
     'nav.home': 'Trang chủ',
     'nav.live': 'Giá trực tiếp',
+    'nav.stations': 'Điểm bán',
     'nav.history': 'Lịch sử giá',
     'nav.docs': 'Tài liệu',
     'nav.userDocs': 'Hướng dẫn người dùng',
@@ -110,6 +111,7 @@ const DICT = {
     'nav.skip': 'Chuyển đến nội dung chính',
     'title.home': "VietFuel API — Giá Xăng Dầu Việt Nam & REST API",
     'title.live': "Giá trực tiếp — VietFuel API",
+    'title.stations': "Điểm bán theo nhiên liệu — VietFuel API",
     'title.history': "Lịch sử giá — VietFuel API",
     'title.docs': "Hướng dẫn sử dụng — VietFuel API",
     'title.devDocs': "Tài liệu Lập trình viên & API — VietFuel API",
@@ -167,7 +169,7 @@ const DICT = {
 
     // Home
     'home.title': 'Tra cứu giá xăng dầu Việt Nam nhanh, chuẩn và minh bạch nguồn gốc.',
-    'home.lead': 'Cập nhật giá bán lẻ từ 12 đầu mối lớn và 63 tỉnh thành cũ (34 sau sáp nhập) theo phân vùng V1 & V2. Miễn phí hoàn toàn — xem ngay trên Web, cài CLI bằng npm hoặc tích hợp REST API không cần API key.',
+    'home.lead': 'Cập nhật giá bán lẻ từ 12 đầu mối lớn, 63 tỉnh thành cũ (34 sau sáp nhập) và ~3.150 điểm bán theo từng loại nhiên liệu. Miễn phí hoàn toàn — xem trên Web, cài CLI bằng npm hoặc tích hợp REST API không cần API key.',
     'home.ctaLive': 'Xem bảng giá trực tiếp',
     'home.ctaDocs': 'Hướng dẫn người dùng',
     'home.ctaDevDocs': 'Tài liệu Lập trình viên',
@@ -188,7 +190,7 @@ const DICT = {
     'home.feat1Title': 'Nhanh & Tiết kiệm trên Cloudflare Edge',
     'home.feat1Desc': 'Tối ưu Edge Cache giúp phản hồi tức thì, chạy gọn nhẹ trên Cloudflare Workers gói miễn phí kèm bảo vệ chống spam theo IP.',
     'home.feat2Title': 'CLI npm 0 dependency & OpenAPI 3.1',
-    'home.feat2Desc': 'Cài ngay bằng npm install -g vietfuel (chỉ ~12 kB, hỗ trợ tiếng Việt/Anh) hoặc tải /openapi.json và /llms.txt cho ứng dụng và AI Agent.',
+    'home.feat2Desc': 'Cài ngay bằng npm install -g vietfuel (0 dependency, menu 0–9 & tra cứu trạm) hoặc tải /openapi.json và /llms.txt cho ứng dụng và AI Agent.',
     'home.feat3Title': 'Tự động cập nhật theo Nghị định 80',
     'home.feat3Desc': 'Tăng tần suất kiểm tra mỗi 15 phút vào chiều Thứ 5 (14:00–17:00 giờ Việt Nam) và tự động lưu lịch sử giá trong 90 ngày gần nhất.',
 
@@ -210,6 +212,25 @@ const DICT = {
     'live.provPromptDesc': 'Bấm vào bất kỳ tỉnh nào trong danh sách để xem giá bán lẻ hiện tại và liên kết đối chiếu nguồn.',
     'live.verifyTitle': 'Bảng kiểm chứng trạng thái 12 nguồn phân phối',
     'live.verifySub': 'Kiểm tra thời điểm thu thập, TTL cache và mở thẳng trang web gốc của từng doanh nghiệp.',
+
+    // Stations
+    'stations.title': 'Tra cứu điểm bán theo từng loại nhiên liệu',
+    'stations.lead': 'Tìm cửa hàng xăng dầu (CHXD) chính hãng theo từng mặt hàng (DO 0,001S-V, RON 95-V, E10, E5 RON 92…), tỉnh thành hoặc vị trí gần bạn kèm chỉ đường Google Maps.',
+    'stations.metricTotal': 'Điểm bán khớp bộ lọc',
+    'stations.metricBrands': 'Thương hiệu chính thức',
+    'stations.metricOfficial': 'Xác minh tại trạm',
+    'stations.metricDefault': 'Theo hệ thống',
+    'stations.filterFuel': 'Loại nhiên liệu',
+    'stations.filterProvince': 'Tỉnh / Thành phố',
+    'stations.filterBrand': 'Thương hiệu',
+    'stations.filterQuery': 'Tìm tên trạm / đường',
+    'stations.searchPh': 'Nguyễn Trãi, Quốc lộ 1A…',
+    'stations.verifiedOnly': 'Chỉ hiện điểm bán có nhiên liệu xác minh chính thức tại trạm (loại trừ dữ liệu suy theo thương hiệu)',
+    'stations.findNearMe': 'Tìm gần tôi (GPS)',
+    'stations.apply': 'Tìm điểm bán',
+    'stations.reset': 'Xóa bộ lọc',
+    'stations.prev': '← Trang trước',
+    'stations.next': 'Trang sau →',
 
     // History
     'history.title': 'Lịch sử & Thống kê giá xăng dầu',
@@ -233,7 +254,7 @@ const DICT = {
 
     // CLI Docs
     'cli.title': 'Tài liệu Terminal CLI (vietfuel)',
-    'cli.lead': 'Tra cứu giá xăng dầu Việt Nam từ 12 đầu mối & 63 tỉnh thành cũ (34 sau sáp nhập) ngay trên dòng lệnh. Cài nhanh bằng npm install -g vietfuel (0 dependency), hỗ trợ menu tiếng Việt/Anh và --json.',
+    'cli.lead': 'Tra cứu giá xăng dầu từ 12 đầu mối, 63 tỉnh thành cũ (34 sau sáp nhập) và ~3.150 điểm bán theo loại nhiên liệu ngay trên dòng lệnh. Cài nhanh bằng npm install -g vietfuel (0 dependency), hỗ trợ menu tiếng Việt/Anh (0–9) và --json.',
     'cli.demoTitle': 'Xem trước kết quả thực tế của từng lệnh CLI',
     'cli.demoSub': 'Chọn menu tương tác hoặc bất kỳ lệnh nào bên trái để xem đúng cấu trúc bảng Unicode và phản hồi thực tế khi chạy trong terminal.',
     'cli.refTitle': 'Danh mục lệnh & tùy chọn đầy đủ',
@@ -261,6 +282,7 @@ const DICT = {
   en: {
     'nav.home': 'Home',
     'nav.live': 'Live Prices',
+    'nav.stations': 'Stations',
     'nav.history': 'Price History',
     'nav.docs': 'Docs',
     'nav.userDocs': 'User Guide',
@@ -271,6 +293,7 @@ const DICT = {
     'nav.skip': 'Skip to main content',
     'title.home': "VietFuel API — Vietnam Retail Fuel Prices & REST API",
     'title.live': "Live Prices — VietFuel API",
+    'title.stations': "Fuel Stations by Product — VietFuel API",
     'title.history': "Price History — VietFuel API",
     'title.docs': "User Guide — VietFuel API",
     'title.devDocs': "Developer & API Docs — VietFuel API",
@@ -328,7 +351,7 @@ const DICT = {
 
     // Home
     'home.title': 'Check Vietnam retail fuel prices fast, clearly, and with verifiable sources.',
-    'home.lead': 'Live prices from 12 distributors and 63 legacy provinces (34 post-merger) across Region 1 & Region 2. Completely free — browse on the Web, install the npm CLI, or integrate the REST API with zero API key.',
+    'home.lead': 'Live prices from 12 distributors, 63 legacy provinces (34 post-merger), and ~3,150 fuel stations by product. Completely free — browse on the Web, install the npm CLI, or integrate the REST API with zero API key.',
     'home.ctaLive': 'View live prices',
     'home.ctaDocs': 'User Guide',
     'home.ctaDevDocs': 'Developer Docs',
@@ -349,7 +372,7 @@ const DICT = {
     'home.feat1Title': 'Fast & Lean on Cloudflare Edge',
     'home.feat1Desc': 'Edge-cached responses for instant reads, running cleanly on Cloudflare Workers Free Tier with per-IP fair-use protection.',
     'home.feat2Title': 'Zero-Dep npm CLI & OpenAPI 3.1',
-    'home.feat2Desc': 'Install globally via npm install -g vietfuel (~12 kB, VI/EN) or consume /openapi.json and /llms.txt in apps and AI agents.',
+    'home.feat2Desc': 'Install globally via npm install -g vietfuel (0 deps, menu 0–9 & station lookup) or consume /openapi.json and /llms.txt in apps and AI agents.',
     'home.feat3Title': 'Decree 80 Adaptive Schedule',
     'home.feat3Desc': 'Automatically polls every 15 minutes during Thursday adjustments (14:00–17:00 ICT / UTC+7) and retains 90-day history.',
 
@@ -371,6 +394,25 @@ const DICT = {
     'live.provPromptDesc': 'Choose any province from the list to inspect its local retail prices and official reference link.',
     'live.verifyTitle': '12-Source Health & Verification Matrix',
     'live.verifySub': 'Inspect scrape timestamps, remaining cache TTL, and open each distributor website directly.',
+
+    // Stations
+    'stations.title': 'Find Fuel Stations by Fuel Product',
+    'stations.lead': 'Search official gas stations by specific fuel grade (DO 0,001S-V, RON 95-V, E10, E5 RON 92…), province, or nearby GPS with Google Maps directions.',
+    'stations.metricTotal': 'Matching stations',
+    'stations.metricBrands': 'Official brands',
+    'stations.metricOfficial': 'Station-verified',
+    'stations.metricDefault': 'Brand-default',
+    'stations.filterFuel': 'Fuel product',
+    'stations.filterProvince': 'Province / City',
+    'stations.filterBrand': 'Brand',
+    'stations.filterQuery': 'Search station / street',
+    'stations.searchPh': 'Nguyen Trai, Highway 1A…',
+    'stations.verifiedOnly': 'Only show stations with officially verified fuel listings (exclude brand-default)',
+    'stations.findNearMe': 'Near me (GPS)',
+    'stations.apply': 'Search stations',
+    'stations.reset': 'Reset',
+    'stations.prev': '← Previous',
+    'stations.next': 'Next →',
 
     // History
     'history.title': 'Fuel Price History & Analytics',
@@ -573,6 +615,7 @@ export function initShell(activePage) {
   const navItems = [
     { id: 'home', href: '/', key: 'nav.home' },
     { id: 'live', href: '/live', key: 'nav.live' },
+    { id: 'stations', href: '/stations', key: 'nav.stations' },
     { id: 'history', href: '/history', key: 'nav.history' },
     { id: 'docs', href: '/docs', key: 'nav.docs' },
     { id: 'cli', href: '/cli', key: 'nav.cli' },
@@ -680,11 +723,16 @@ export function initShell(activePage) {
               <strong>VietFuel API v2.0</strong>
             </div>
             <p class="section-desc" style="margin-block-start:0.5rem" data-i18n="footer.about"></p>
+            <a class="unikorn-badge unikorn-badge-sm" href="https://unikorn.vn/p/vietfuel-api?ref=embed-vietfuel-api" target="_blank" rel="noopener noreferrer">
+              <img class="unikorn-badge-light" src="https://unikorn.vn/api/widgets/badge/vietfuel-api?theme=light" alt="VietFuel API trên Unikorn.vn" width="192" height="48" loading="lazy" decoding="async">
+              <img class="unikorn-badge-dark" src="https://unikorn.vn/api/widgets/badge/vietfuel-api?theme=dark" alt="VietFuel API trên Unikorn.vn" width="192" height="48" loading="lazy" decoding="async">
+            </a>
           </div>
           <div>
             <h4 data-i18n="footer.explore"></h4>
             <ul class="footer-list">
               <li><a href="/live" data-i18n="nav.live"></a></li>
+              <li><a href="/stations" data-i18n="nav.stations"></a></li>
               <li><a href="/history" data-i18n="nav.history"></a></li>
               <li><a href="/docs" data-i18n="nav.userDocs"></a></li>
               <li><a href="/dev-docs" data-i18n="nav.devDocs"></a></li>

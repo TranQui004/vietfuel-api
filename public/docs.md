@@ -34,12 +34,17 @@ So với các trang web tra cứu giá xăng dầu thông thường, VietFuel n�
 - Dùng mục **Tra cứu 63 Tỉnh / Thành phố cũ (34 sau sáp nhập)** để tìm nhanh địa phương của bạn bằng tên tiếng Việt hoặc không dấu (ví dụ `ha-noi`, `Đà Nẵng`, `Lào Cai`).
 - Bấm trực tiếp vào **tên bất kỳ đầu mối nào** để mở trang web chính thức của doanh nghiệp và tự đối chiếu giá gốc.
 
-### 2. Biểu đồ & Lịch sử giá 90 ngày (`/history`)
+### 2. Tra cứu điểm bán theo từng loại nhiên liệu (`/stations`)
+
+- Mở trang **[Điểm bán](/stations)** để tìm cửa hàng xăng dầu (CHXD) chính hãng theo từng mặt hàng (`DO 0,001S-V`, `RON 95-V`, `E10 RON 95-III`, `E5 RON 92-II`…), tỉnh thành, thương hiệu (`Petrolimex`, `COMECO`, `Saigon Petro`) hoặc vị trí gần bạn kèm nút **Chỉ đường Google Maps**.
+- **Nhãn minh bạch:** **Công bố theo từng trạm** (Petrolimex, COMECO công bố rõ từng mặt hàng tại trạm) khác với **Danh mục chung của hãng** (Saigon Petro dùng danh mục nhiên liệu chung của hãng). Riêng **PVOil** chặn cào tự động bằng Cloudflare HTTP 403 nên có nút mở trực tiếp trang tra cứu chính thức của PVOil. Giá hiển thị khi bấm *Xem giá tham khảo* là **giá tham khảo theo thương hiệu và khu vực**, không phải giá thực tế tại cột bơm của trạm.
+
+### 3. Biểu đồ & Lịch sử giá 90 ngày (`/history`)
 
 - Mở trang **[Lịch sử giá](/history)** để xem biến động giá trong **90 ngày gần nhất**.
 - Lọc nhanh theo tên mặt hàng (`RON 95`, `E5 RON 92`, `DO 0,05S`…), chọn 1 đầu mối cụ thể hoặc chọn nhanh mốc **7 ngày / 30 ngày / 90 ngày**.
 
-### 3. Công cụ dòng lệnh Terminal CLI (`vietfuel`)
+### 4. Công cụ dòng lệnh Terminal CLI (`vietfuel`)
 
 Nếu bạn thích mở nhanh bảng giá trên Terminal (Windows, macOS, Linux) mà không cần mở trình duyệt, chỉ cần máy có **Node.js >= 18**:
 
@@ -47,12 +52,15 @@ Nếu bạn thích mở nhanh bảng giá trên Terminal (Windows, macOS, Linux)
 # Cài đặt 1 lần duy nhất (nhẹ ~12 kB, 0 dependency)
 npm install -g vietfuel
 
-# Mở menu tương tác tiếng Việt — chỉ cần gõ số 1–7, không cần nhớ lệnh
+# Mở menu tương tác tiếng Việt — chỉ cần gõ số 1–9, không cần nhớ lệnh
 vietfuel
 
 # Hoặc chạy ngay lệnh tra cứu trực tiếp
 vietfuel prices
 vietfuel province ha-noi
+vietfuel fuels
+vietfuel stations --fuel do-0001s-v --province ho-chi-minh
+vietfuel station comeco:chi-nhanh-xang-dau-so-01
 vietfuel source petrolimex
 ```
 

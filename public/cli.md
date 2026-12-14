@@ -37,12 +37,15 @@ vietfuel prices --json
 
 | Lệnh | Cờ hỗ trợ | Mô tả |
 | --- | --- | --- |
-| `vietfuel` | `--lang vi\|en`, `--url`, `--version` | Menu tương tác đánh số 1–7 |
+| `vietfuel` | `--lang vi\|en`, `--url`, `--version` | Menu tương tác đánh số 1–9 |
 | `prices` | `--zone both\|1\|2`, `--json` | Giá bán lẻ tổng hợp từ 12 nguồn |
 | `source <id>` | `--json` | Giá chi tiết của 1 đầu mối (`petrolimex`, `pvoil`, `luatvietnam`…) |
 | `province <slug>` | `--json` | Giá tại 1 trong 63 tỉnh thành cũ (`ha-noi`, `ho-chi-minh`…) |
 | `provinces` | `--region 1\|2`, `--q <chuỗi>` | Liệt kê & lọc 63 tỉnh thành cũ (34 sau sáp nhập) |
 | `history` | `--fuel`, `--source`, `--from`, `--to`, `--limit` | Lịch sử giá 90 ngày trong D1 / SQLite |
+| `fuels` | `--json` | Danh mục nhiên liệu & số điểm bán |
+| `stations` | `--fuel`, `--province`, `--brand`, `--q`, `--verified-only`, `--lat`, `--lng`, `--radius`, `--limit`, `--offset`, `--json` | Tìm ~3.150 điểm bán chính thức |
+| `station <id>` | `--json` | Chi tiết 1 điểm bán, giá tham khảo & Google Maps |
 | `health` | `--json` | Tình trạng hệ thống & TTL cache 12 nguồn |
 | `scrape [source]` | `--token` | Cào mới ngay toàn bộ hoặc 1 nguồn |
 | `clear-cache` | `--token` | Xóa toàn bộ cache KV |
@@ -52,11 +55,12 @@ vietfuel prices --json
 ### Menu tương tác (`vietfuel`)
 
 ```text
+
 ╭──────────────────────────────────────────────────────╮
 │  VIETFUEL API v2 — BẢNG ĐIỀU KHIỂN                   │
 ├──────────────────────────────────────────────────────┤
-│  Máy chủ API: http://127.0.0.1:8787                  │
-│  Tài liệu: http://127.0.0.1:8787/docs                │
+│  Máy chủ API: http://127.0.0.1:3099                  │
+│  Tài liệu: http://127.0.0.1:3099/cli                 │
 ╰──────────────────────────────────────────────────────╯
 
   Giá
@@ -64,22 +68,28 @@ vietfuel prices --json
   2. Một đầu mối — chọn từ danh sách
   3. Một tỉnh — tìm hoặc chọn trong 63 tỉnh
 
+  Điểm bán
+  4. Danh mục nhiên liệu tại trạm
+  5. Tìm điểm bán theo nhiên liệu / tỉnh / hãng
+
   Dữ liệu
-  4. Lịch sử giá — lọc theo mặt hàng, nguồn, số dòng
-  5. Tình trạng hệ thống & trang gốc
+  6. Lịch sử giá — lọc theo mặt hàng, nguồn, số dòng
+  7. Tình trạng hệ thống & trang gốc
 
   Quản trị
-  6. Xóa bộ nhớ đệm
-  7. Cập nhật giá ngay (tất cả hoặc một nguồn)
+  8. Xóa bộ nhớ đệm
+  9. Cập nhật giá ngay (tất cả hoặc một nguồn)
 
   0. Thoát
 
-Chọn chức năng (0-7): 
+Mẹo: Gõ nhanh vd. "1", "2 plx", "3 hn", "5 hang xanh" hoặc số 0-9
+Chọn chức năng (0-9):
 ```
 
 ### Trợ giúp (`vietfuel --help`)
 
 ```text
+
 ╭──────────────────────────────────────────────────────────────────╮
 │  VIETFUEL API v2 — CÔNG CỤ DÒNG LỆNH                             │
 ├──────────────────────────────────────────────────────────────────┤
@@ -87,20 +97,24 @@ Chọn chức năng (0-7):
 │  Mặc định: Tự dò :8787 (Wrangler), :3000 (Node), rồi production  │
 ╰──────────────────────────────────────────────────────────────────╯
 
-╭─────────────────────────────────────┬──────────────────────────────────────────────╮
-│ Lệnh                                │ Mô tả                                        │
-├─────────────────────────────────────┼──────────────────────────────────────────────┤
-│ prices [--zone 1|2|both]            │ Giá tổng hợp mọi đầu mối (V1/V2)             │
-│ source <sourceId>                   │ Giá một đầu mối (petrolimex, pvoil, comeco…) │
-│ province <slug>                     │ Giá tại một tỉnh (ha-noi, ho-chi-minh…)      │
-│ provinces [--region 1|2] [--q text] │ Tìm và lọc 63 tỉnh thành                     │
-│ history [--fuel X] [--source Y]     │ Tra cứu lịch sử giá đã lưu                   │
-│ health                              │ Xem tình trạng hệ thống, lưu trữ và TTL      │
-│ clear-cache [--token T]             │ Quản trị: xóa bộ nhớ đệm                     │
-│ scrape [--source id] [--token T]    │ Quản trị: cập nhật giá ngay                  │
-╰─────────────────────────────────────┴──────────────────────────────────────────────╯
+╭─────────────────────────────────────┬──────────────────────────────────────────────────╮
+│ Lệnh                                │ Mô tả                                            │
+├─────────────────────────────────────┼──────────────────────────────────────────────────┤
+│ prices [--zone 1|2|both]            │ Giá tổng hợp mọi đầu mối (V1/V2)                 │
+│ source <sourceId>                   │ Giá một đầu mối (petrolimex, pvoil, comeco…)     │
+│ province <slug>                     │ Giá tại một tỉnh (ha-noi, ho-chi-minh…)          │
+│ provinces [--region 1|2] [--q text] │ Tìm và lọc 63 tỉnh thành                         │
+│ history [--fuel X] [--source Y]     │ Tra cứu lịch sử giá đã lưu                       │
+│ health                              │ Xem tình trạng hệ thống, lưu trữ và TTL          │
+│ fuels                               │ Danh mục nhiên liệu & số điểm bán                │
+│ stations [--fuel X] [--province Y]  │ Tìm điểm bán theo nhiên liệu / tỉnh / hãng / GPS │
+│ station <id>                        │ Chi tiết 1 điểm bán, mặt hàng & giá tham khảo    │
+│ clear-cache [--token T]             │ Quản trị: xóa bộ nhớ đệm                         │
+│ scrape [--source id] [--token T]    │ Quản trị: cập nhật giá ngay                      │
+╰─────────────────────────────────────┴──────────────────────────────────────────────────╯
 
-Tùy chọn chung: --url <baseUrl>  --token <ADMIN_TOKEN>  --json  --lang vi|en  --help
+Lệnh tắt: p=prices · s=source · pr=province · f=fuels · st=stations · std=station · h=history · ok=health
+Cờ nhanh: -z --zone · -f --fuel · -p --province · -b --brand · -q · -l --limit · -V --verified-only · -j --json · -u --url
 ```
 
 ### 1. Giá tổng hợp 12 nguồn (`vietfuel prices`)
@@ -541,4 +555,14 @@ Trang gốc để đối chiếu:
     }
   ]
 }
+```
+
+### `vietfuel fuels` & `vietfuel stations` (v2.0.1+)
+
+Tra cứu danh mục nhiên liệu tại trạm và tìm điểm bán theo nhiên liệu, tỉnh thành hoặc thương hiệu ngay trên terminal:
+
+```bash
+vietfuel fuels
+vietfuel stations --fuel do-0001s-v --province ho-chi-minh --limit 10
+vietfuel stations --brand petrolimex --q "Hàng Xanh" --json
 ```

@@ -34,12 +34,17 @@ Compared to typical fuel-price news sites, VietFuel offers:
 - Use the **63 Legacy Provinces Lookup (34 post-merger)** to search by Vietnamese or ASCII name (e.g. `ha-noi`, `Ho Chi Minh`, `Lao Cai`).
 - Click any **distributor name** to open its official website and verify the source price directly.
 
-### 2. 90-Day Price History & Charts (`/history`)
+### 2. Find Stations by Fuel Product (`/stations`)
+
+- Open **[Stations](/stations)** to search official gas stations by specific fuel product (`DO 0,001S-V`, `RON 95-V`, `E10 RON 95-III`, `E5 RON 92-II`…), province, brand (`Petrolimex`, `COMECO`, `Saigon Petro`), or nearby GPS with **Google Maps Directions**.
+- **Transparent labels:** **Verified at station** (Petrolimex & COMECO publish per-station fuel lists) is strictly separated from **Brand default** (Saigon Petro). Reference prices shown in station details are **brand/zone reference prices only**, not verified pump prices.
+
+### 3. 90-Day Price History & Charts (`/history`)
 
 - Open **[Price History](/history)** to inspect recorded fuel prices over the **past 90 days**.
 - Filter by fuel product (`RON 95`, `E5 RON 92`, `DO 0,05S`…), distributor, or quick presets (**7 days / 30 days / 90 days**).
 
-### 3. Terminal CLI (`vietfuel`)
+### 4. Terminal CLI (`vietfuel`)
 
 If you prefer checking prices right from your terminal (Windows, macOS, Linux) with **Node.js >= 18**:
 
@@ -47,7 +52,7 @@ If you prefer checking prices right from your terminal (Windows, macOS, Linux) w
 # Install once globally (~12 kB, zero dependencies)
 npm install -g vietfuel
 
-# Open the interactive menu in English — just pick 1–7, no commands to memorize
+# Open the interactive menu in English — just pick 1–9, no commands to memorize
 vietfuel --lang en
 
 # Or run one-shot lookup commands directly

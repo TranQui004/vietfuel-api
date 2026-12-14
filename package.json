@@ -1,7 +1,7 @@
 {
   "name": "vietfuel-api",
   "version": "2.0.0",
-  "description": "Fast, lightweight Vietnam retail fuel price REST API (11 distributors, 63 provinces) powered by Hono & Cloudflare Workers",
+  "description": "Fast, lightweight Vietnam retail fuel price & station lookup REST API (12 distributors, 63 provinces, ~3,150 stations) powered by Hono & Cloudflare Workers",
   "main": "src/index.ts",
   "type": "module",
   "scripts": {
@@ -15,7 +15,9 @@
     "test:watch": "vitest",
     "test:live": "vitest run tests/scrapers/live.smoke.ts",
     "cli": "tsx cli/index.ts",
-    "build:cli": "node scripts/build-cli.mjs"
+    "build:cli": "node scripts/build-cli.mjs",
+    "sync:stations": "tsx scripts/sync-stations.ts",
+    "db:init:local": "wrangler d1 execute vietfuel-history --config wrangler.local.toml --local --file=./src/db/schema.sql"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.11",

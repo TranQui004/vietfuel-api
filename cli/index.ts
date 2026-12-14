@@ -14,6 +14,9 @@
  *   npm run cli -- source petrolimex                 # Single distributor detail
  *   npm run cli -- province ha-noi                   # Province retail prices
  *   npm run cli -- provinces --region 2              # List Region 2 provinces
+ *   npm run cli -- fuels                             # Station fuel catalog
+ *   npm run cli -- stations --fuel do-0001s-v        # Search fuel stations
+ *   npm run cli -- station petrolimex:plx-001        # Station detail & reference prices
  *   npm run cli -- history --fuel "RON 95"           # Price history table
  *   npm run cli -- health                            # API health & storage backends
  */
@@ -46,7 +49,7 @@ const C = {
   white: '\x1b[97m',
 };
 
-const CLI_VERSION = '2.0.0';
+const CLI_VERSION = '2.0.1';
 const PROD_URL = 'https://vietfuel-api.tranqui.workers.dev';
 const LOCAL_CANDIDATES = ['http://127.0.0.1:8787', 'http://127.0.0.1:3000'];
 
@@ -137,6 +140,22 @@ interface ParsedArgs {
   flags: Record<string, string | boolean>;
 }
 
+const SHORT_FLAGS: Record<string, string> = {
+  j: 'json',
+  z: 'zone',
+  f: 'fuel',
+  p: 'province',
+  b: 'brand',
+  q: 'q',
+  l: 'limit',
+  o: 'offset',
+  r: 'radius',
+  u: 'url',
+  V: 'verified-only',
+};
+
+const BOOL_FLAGS = new Set(['json', 'help', 'version', 'verified-only', 'verifiedOnly']);
+
 function parseArgs(argv: string[]): ParsedArgs {
   const positional: string[] = [];
   const flags: Record<string, string | boolean> = {};
@@ -144,18 +163,32 @@ function parseArgs(argv: string[]): ParsedArgs {
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i] ?? '';
     if (arg.startsWith('--')) {
-      const key = arg.slice(2);
-      const next = argv[i + 1];
-      if (next && !next.startsWith('--')) {
-        flags[key] = next;
-        i++;
+      const eqIdx = arg.indexOf('=');
+      if (eqIdx > 2) {
+        flags[arg.slice(2, eqIdx)] = arg.slice(eqIdx + 1);
       } else {
-        flags[key] = true;
+        const key = arg.slice(2);
+        const next = argv[i + 1];
+        if (!BOOL_FLAGS.has(key) && next && !next.startsWith('-')) {
+          flags[key] = next;
+          i++;
+        } else {
+          flags[key] = true;
+        }
       }
     } else if (arg === '-h') {
       flags.help = true;
     } else if (arg === '-v') {
       flags.version = true;
+    } else if (arg.startsWith('-') && arg.length === 2 && SHORT_FLAGS[arg[1]!]) {
+      const key = SHORT_FLAGS[arg[1]!]!;
+      const next = argv[i + 1];
+      if (!BOOL_FLAGS.has(key) && next && !next.startsWith('-')) {
+        flags[key] = next;
+        i++;
+      } else {
+        flags[key] = true;
+      }
     } else {
       positional.push(arg);
     }
@@ -222,7 +255,14 @@ async function apiRequest<T>(
   const body = (await res.json()) as T & { error?: { message?: string } };
   if (!res.ok) {
     const msg = body?.error?.message ?? `HTTP ${res.status}`;
-    throw new ApiError(`${msg} (${options.method ?? 'GET'} ${baseUrl}${path})`, res.status);
+    const hint =
+      res.status === 404 && baseUrl === PROD_URL && (path.startsWith('/api/v1/fuels') || path.startsWith('/api/v1/stations'))
+        ? L(
+            ' (Gợi ý: chạy `npm run dev` để kết nối local :8787 nếu bản production chưa deploy endpoint mới)',
+            ' (Hint: run `npm run dev` to use local :8787 if production has not deployed this endpoint yet)'
+          )
+        : '';
+    throw new ApiError(`${msg} (${options.method ?? 'GET'} ${baseUrl}${path})${hint}`, res.status);
   }
   return body;
 }
@@ -240,6 +280,9 @@ function printHelp(): void {
     [`${C.green}provinces${C.reset} [--region 1|2] [--q text]`, L("Tìm và lọc 63 tỉnh thành", "Search & filter all 63 provinces")],
     [`${C.green}history${C.reset} [--fuel X] [--source Y]`, L("Tra cứu lịch sử giá đã lưu", "Query D1/SQLite historical snapshots")],
     [`${C.green}health${C.reset}`, L("Xem tình trạng hệ thống, lưu trữ và TTL", "Inspect API health, storage backends & cache TTLs")],
+    [`${C.green}fuels${C.reset}`, L("Danh mục nhiên liệu & số điểm bán", "Normalized fuel catalog & station counts")],
+    [`${C.green}stations${C.reset} [--fuel X] [--province Y]`, L("Tìm điểm bán theo nhiên liệu / tỉnh / hãng / GPS", "Search stations by fuel / province / brand / GPS")],
+    [`${C.green}station${C.reset} <id>`, L("Chi tiết 1 điểm bán, mặt hàng & giá tham khảo", "Station details, fuels & reference retail prices")],
     [`${C.yellow}clear-cache${C.reset} [--token T]`, L("Quản trị: xóa bộ nhớ đệm", "Admin: clear KV cache (POST /admin/cache/clear)")],
     [`${C.yellow}scrape${C.reset} [--source id] [--token T]`, L("Quản trị: cập nhật giá ngay", "Admin: trigger manual scrape (POST /admin/scrape)")],
   ];
@@ -255,7 +298,10 @@ function printHelp(): void {
     )
   );
   console.log(
-    `\n${C.dim}${L("Tùy chọn chung", "Global flags")}: --url <baseUrl>  --token <ADMIN_TOKEN>  --json  --lang vi|en  --version  --help${C.reset}\n`
+    `\n${C.dim}${L("Lệnh tắt", "Aliases")}: p=prices · s=source · pr=province · f=fuels · st=stations · std=station · h=history · ok=health${C.reset}`
+  );
+  console.log(
+    `${C.dim}${L("Cờ nhanh", "Short flags")}: -z --zone · -f --fuel · -p --province · -b --brand · -q · -l --limit · -V --verified-only · -j --json · -u --url${C.reset}\n`
   );
 }
 
@@ -531,12 +577,14 @@ async function cmdProvinces(
 
 async function cmdHistory(
   baseUrl: string,
-  opts: { fuel?: string; source?: string; limit?: string },
+  opts: { fuel?: string; source?: string; from?: string; to?: string; limit?: string },
   asJson: boolean
 ): Promise<void> {
   const qs = new URLSearchParams();
   if (opts.fuel) qs.set('fuel', opts.fuel);
   if (opts.source) qs.set('source', opts.source);
+  if (opts.from) qs.set('from', opts.from);
+  if (opts.to) qs.set('to', opts.to);
   if (opts.limit) qs.set('limit', opts.limit);
   const suffix = qs.toString() ? `?${qs.toString()}` : '';
 
@@ -561,7 +609,8 @@ async function cmdHistory(
     [L("Lọc nguồn", "Source Filter"), opts.source ?? L("Tất cả", "All")],
   ]);
 
-  const rows = payload.data.slice(0, 30).map((row) => [
+  const maxRows = Math.max(1, Math.min(500, Number.parseInt(opts.limit ?? '30', 10) || 30));
+  const rows = payload.data.slice(0, maxRows).map((row) => [
     row.priceDate ?? 'N/A',
     `${C.cyan}${SOURCES[row.source as SourceId]?.label ?? row.source}${C.reset}`,
     row.fuelName,
@@ -663,7 +712,7 @@ async function cmdAdminAction(
     renderHeaderCard(L("ĐÃ XÓA BỘ NHỚ ĐỆM", "CACHE CLEARED"), [
       [L("Trạng thái", "Status"), `${C.green}✓ ${L("Hoàn tất", "Done")}${C.reset}`],
       [L("Số khóa đã xóa", "Keys removed"), `${C.bold}${payload.clearedCount ?? 0}${C.reset}`],
-      [L("Bước tiếp", "Next step"), L("Chọn 1 hoặc 7 để tải lại giá mới", "Run option 1 or 7 to repopulate fresh prices")],
+      [L("Bước tiếp", "Next step"), L("Chọn 1 hoặc 9 để tải lại giá mới", "Run option 1 or 9 to repopulate fresh prices")],
     ]);
     return;
   }
@@ -765,7 +814,7 @@ async function pickFromList(
   rl: Rl,
   title: string,
   items: PickItem[],
-  options: { allowAll?: string; allowSearch?: boolean } = {}
+  options: { allowAll?: string; allowSearch?: boolean; defaultAll?: boolean } = {}
 ): Promise<string | null> {
   let pool = items;
 
@@ -788,12 +837,17 @@ async function pickFromList(
 
     const extras: string[] = [];
     if (options.allowAll) extras.push(`${C.green} 0.${C.reset} ${options.allowAll}`);
-    extras.push(`${C.dim}${L("Enter = hủy", "Enter = cancel")}${C.reset}`);
+    extras.push(
+      options.defaultAll && options.allowAll
+        ? `${C.dim}${L("Enter = Tất cả · q = hủy", "Enter = All · q = cancel")}${C.reset}`
+        : `${C.dim}${L("Enter = hủy", "Enter = cancel")}${C.reset}`
+    );
     if (options.allowSearch) extras.push(`${C.dim}${L("hoặc gõ chữ để lọc", "or type text to filter")}${C.reset}`);
     console.log(`  ${extras.join('   ')}`);
 
     const answer = (await rl.question(`${C.bold}› ${C.reset}`)).trim();
-    if (!answer) return null;
+    if (!answer) return options.defaultAll && options.allowAll ? '' : null;
+    if (answer.toLowerCase() === 'q') return null;
     if (answer === '0' && options.allowAll) return '';
 
     const num = Number.parseInt(answer, 10);
@@ -912,6 +966,330 @@ async function runAdminWithGuidance(
   }
 }
 
+const SOURCE_ALIASES: Record<string, string> = {
+  plx: 'petrolimex',
+  kv2: 'kv2_petrolimex',
+  sg: 'saigon_petrolimex',
+  vt: 'vungtau_petrolimex',
+  pvo: 'pvoil',
+  mip: 'mipec',
+  com: 'comeco',
+  sgp: 'saigonpetro',
+  ptt: 'petrotimes',
+  weg: 'webgia',
+  gxh: 'giaxanghomnay',
+  lvn: 'luatvietnam',
+};
+
+function resolveSourceInput(raw: string): string {
+  const key = raw.trim().toLowerCase();
+  if (SOURCE_ALIASES[key]) return SOURCE_ALIASES[key]!;
+  if ((SOURCES as Record<string, unknown>)[key]) return key;
+  return key;
+}
+
+function resolveBrandInput(raw: string): string {
+  const key = raw.trim().toLowerCase();
+  const map: Record<string, string> = {
+    plx: 'petrolimex',
+    com: 'comeco',
+    sgp: 'saigonpetro',
+    pvo: 'pvoil',
+    mip: 'mipec',
+  };
+  return map[key] ?? key;
+}
+
+function resolveFuelInput(raw: string): string {
+  const key = raw.trim().toLowerCase().replace(/\s+/g, '');
+  const map: Record<string, string> = {
+    do5: 'do-0001s-v',
+    'do-5': 'do-0001s-v',
+    'do0.001': 'do-0001s-v',
+    '0001': 'do-0001s-v',
+    do2: 'do-005s-ii',
+    'do-2': 'do-005s-ii',
+    'do0.05': 'do-005s-ii',
+    '005': 'do-005s-ii',
+    '95v': 'ron-95-v',
+    ron95v: 'ron-95-v',
+    'ron95-v': 'ron-95-v',
+    e10v: 'e10-ron-95-v',
+    e10: 'e10-ron-95-iii',
+    e10iii: 'e10-ron-95-iii',
+    '95': 'ron-95-iii',
+    ron95: 'ron-95-iii',
+    '95iii': 'ron-95-iii',
+    '92': 'e5-ron-92-ii',
+    e5: 'e5-ron-92-ii',
+    ron92: 'e5-ron-92-ii',
+    dauhoa: 'dau-hoa-2k',
+    '2k': 'dau-hoa-2k',
+  };
+  return map[key] ?? raw.trim().toLowerCase();
+}
+
+const PROVINCE_ALIASES: Record<string, string> = {
+  hcm: 'ho-chi-minh',
+  sg: 'ho-chi-minh',
+  tphcm: 'ho-chi-minh',
+  saigon: 'ho-chi-minh',
+  'sai gon': 'ho-chi-minh',
+  'ho chi minh': 'ho-chi-minh',
+  hn: 'ha-noi',
+  hanoi: 'ha-noi',
+  'ha noi': 'ha-noi',
+  dn: 'da-nang',
+  danang: 'da-nang',
+  'da nang': 'da-nang',
+  hp: 'hai-phong',
+  'hai phong': 'hai-phong',
+  ct: 'can-tho',
+  'can tho': 'can-tho',
+  hue: 'thua-thien-hue',
+  'vung tau': 'ba-ria-vung-tau',
+  brvt: 'ba-ria-vung-tau',
+};
+
+async function resolveProvinceInput(baseUrl: string, raw: string): Promise<string> {
+  const norm = raw
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd');
+  if (PROVINCE_ALIASES[norm]) return PROVINCE_ALIASES[norm]!;
+  if (/^[a-z0-9-]+$/.test(norm) && norm.includes('-')) return norm;
+  try {
+    const res = await apiRequest<{ data?: Array<{ slug: string }> }>(
+      baseUrl,
+      `/api/v1/provinces?q=${encodeURIComponent(raw.trim())}`
+    );
+    if (res.data?.[0]?.slug) return res.data[0].slug;
+  } catch {
+    // fallback to hyphenated ascii
+  }
+  return norm.replace(/\s+/g, '-');
+}
+
+async function cmdFuels(baseUrl: string, asJson: boolean): Promise<void> {
+  const payload = await apiRequest<Record<string, unknown>>(baseUrl, '/api/v1/fuels');
+  if (asJson) {
+    console.log(JSON.stringify(payload, null, 2));
+    return;
+  }
+  const items = (payload.data as Array<Record<string, unknown>> | undefined) ?? [];
+  renderHeaderCard(L('DANH MỤC NHIÊN LIỆU TẠI TRẠM', 'STATION FUEL CATALOG'), [
+    [L('Tổng mặt hàng', 'Total products'), `${C.bold}${items.length}${C.reset}`],
+    [L('Endpoint API', 'API Endpoint'), `${C.dim}${baseUrl}/api/v1/fuels${C.reset}`],
+  ]);
+  const rows = items.map((f) => [
+    `${C.cyan}${String(f.code ?? '')}${C.reset}`,
+    String(LANG === 'en' ? (f.nameEn ?? f.nameVi ?? '') : (f.nameVi ?? '')),
+    `${C.green}${String(f.officialStations ?? 0)}${C.reset}`,
+    `${C.yellow}${String(f.brandDefaultStations ?? 0)}${C.reset}`,
+    String(f.totalStations ?? 0),
+  ]);
+  console.log();
+  console.log(
+    renderBoxTable(
+      [
+        { header: 'Code', align: 'left' },
+        { header: L('Nhiên liệu', 'Fuel'), align: 'left' },
+        { header: L('Tại trạm', 'Official'), align: 'right' },
+        { header: L('Theo hãng', 'Brand'), align: 'right' },
+        { header: L('Tổng', 'Total'), align: 'right' },
+      ],
+      rows
+    )
+  );
+  console.log(`\n${C.dim}${L('Mẹo: Chạy vietfuel stations --fuel <code> để tìm điểm bán.', 'Tip: Run vietfuel stations --fuel <code> to search stations.')}${C.reset}\n`);
+}
+
+async function cmdStations(
+  baseUrl: string,
+  opts: {
+    fuel?: string;
+    province?: string;
+    brand?: string;
+    q?: string;
+    verifiedOnly?: boolean;
+    lat?: string;
+    lng?: string;
+    radius?: string;
+    limit?: string;
+    offset?: string;
+  },
+  asJson: boolean
+): Promise<Array<Record<string, unknown>>> {
+  const params = new URLSearchParams();
+  if (opts.fuel) params.set('fuel', opts.fuel);
+  if (opts.province) params.set('province', opts.province);
+  if (opts.brand) params.set('brand', opts.brand);
+  if (opts.q) params.set('q', opts.q);
+  if (opts.verifiedOnly) params.set('verifiedOnly', 'true');
+  if (opts.lat) params.set('lat', opts.lat);
+  if (opts.lng) params.set('lng', opts.lng);
+  if (opts.radius) params.set('radiusKm', opts.radius);
+  if (opts.limit) params.set('limit', opts.limit);
+  if (opts.offset) params.set('offset', opts.offset);
+  const qs = params.toString();
+  const payload = await apiRequest<Record<string, unknown>>(baseUrl, `/api/v1/stations${qs ? `?${qs}` : ''}`);
+  if (asJson) {
+    console.log(JSON.stringify(payload, null, 2));
+    return (payload.data as Array<Record<string, unknown>> | undefined) ?? [];
+  }
+  const meta = (payload.meta as Record<string, unknown> | undefined) ?? {};
+  const items = (payload.data as Array<Record<string, unknown>> | undefined) ?? [];
+  const total = Number(meta.total ?? items.length);
+  const activeFilters =
+    [
+      opts.fuel ? `fuel=${opts.fuel}` : '',
+      opts.province ? `province=${opts.province}` : '',
+      opts.brand ? `brand=${opts.brand}` : '',
+      opts.q ? `q=${opts.q}` : '',
+      opts.verifiedOnly ? 'verifiedOnly=true' : '',
+    ]
+      .filter(Boolean)
+      .join(' · ') || L('Tất cả điểm bán', 'All stations');
+
+  renderHeaderCard(L('TÌM ĐIỂM BÁN XĂNG DẦU', 'FUEL STATION FINDER'), [
+    [L('Bộ lọc', 'Filters'), activeFilters],
+    [L('Kết quả', 'Matches'), `${C.bold}${items.length}${C.reset} / ${total}`],
+    [L('Endpoint API', 'API Endpoint'), `${C.dim}${baseUrl}/api/v1/stations${qs ? `?${qs}` : ''}${C.reset}`],
+  ]);
+
+  if (opts.brand === 'pvoil' && items.length === 0) {
+    console.log(
+      `\n${C.yellow}${L(
+        'Lưu ý: PVOil chặn truy cập tự động danh sách trạm bằng Cloudflare (HTTP 403). Tra cứu trực tiếp tại: https://www.pvoil.com.vn/he-thong-cua-hang-xang-dau',
+        'Note: PVOil blocks automated station-list scraping with Cloudflare (HTTP 403). Browse directly at: https://www.pvoil.com.vn/he-thong-cua-hang-xang-dau'
+      )}${C.reset}\n`
+    );
+    return items;
+  }
+
+  if (items.length === 0) {
+    console.log(`\n${C.yellow}${L('Không tìm thấy điểm bán nào khớp bộ lọc.', 'No stations match the current filters.')}${C.reset}\n`);
+    return items;
+  }
+
+  const termWidth = getTerminalWidth();
+  const hasDist = items.some((s) => typeof s.distanceKm === 'number');
+  const showIdCol = termWidth >= 130;
+  const addrMax = Math.max(18, termWidth - (showIdCol ? 105 : 74));
+
+  const rows = items.map((s, idx) => {
+    const fuelsArr = (s.fuels as Array<{ verificationLevel?: string }> | undefined) ?? [];
+    const hasOfficialFuel = fuelsArr.some((f) => f.verificationLevel === 'official');
+    const scope = hasOfficialFuel
+      ? `${C.green}${L('Tại trạm', 'Official')}${C.reset}`
+      : `${C.yellow}${L('Theo hãng', 'Brand')}${C.reset}`;
+    const lastCol = hasDist
+      ? typeof s.distanceKm === 'number'
+        ? `${Number(s.distanceKm).toFixed(1)} km`
+        : '—'
+      : truncateVisible(String(s.address ?? ''), addrMax);
+    const brandCode =
+      s.brand === 'petrolimex'
+        ? 'PLX'
+        : s.brand === 'comeco'
+          ? 'COM'
+          : s.brand === 'saigonpetro'
+            ? 'SGP'
+            : String(s.brandLabel ?? s.brand ?? '').slice(0, 6);
+    const base = [
+      `${C.dim}${idx + 1}${C.reset}`,
+      brandCode,
+      truncateVisible(String(s.name ?? ''), 26),
+      truncateVisible(String(s.provinceName ?? ''), 15),
+      scope,
+      lastCol,
+    ];
+    return showIdCol ? [base[0]!, `${C.cyan}${String(s.id ?? '')}${C.reset}`, ...base.slice(1)] : base;
+  });
+
+  const cols: TableColumn[] = [
+    { header: '#', align: 'right' },
+    ...(showIdCol ? [{ header: 'ID', align: 'left' as const }] : []),
+    { header: L('Hãng', 'Brand'), align: 'left' },
+    { header: L('Tên trạm', 'Station'), align: 'left' },
+    { header: L('Tỉnh/TP', 'Province'), align: 'left' },
+    { header: L('Xác minh', 'Scope'), align: 'left' },
+    { header: hasDist ? L('Khoảng cách', 'Distance') : L('Địa chỉ', 'Address'), align: hasDist ? 'right' : 'left' },
+  ];
+
+  console.log();
+  console.log(renderBoxTable(cols, rows));
+  if (!showIdCol && items[0]?.id) {
+    console.log(`${C.dim}${L('Mẹo: Chạy `vietfuel station <id>` để xem chi tiết, vd:', 'Tip: Run `vietfuel station <id>` for details, e.g.:')} vietfuel station ${String(items[0].id)}${C.reset}\n`);
+  } else {
+    console.log(`${C.dim}${L('Mẹo: Chạy `vietfuel station <id>` để xem chi tiết, giá tham khảo & link Google Maps.', 'Tip: Run `vietfuel station <id>` for details, reference prices & Google Maps.')}${C.reset}\n`);
+  }
+  return items;
+}
+
+async function cmdStation(baseUrl: string, id: string, asJson: boolean): Promise<void> {
+  const payload = await apiRequest<Record<string, unknown>>(baseUrl, `/api/v1/stations/${encodeURIComponent(id)}`);
+  if (asJson) {
+    console.log(JSON.stringify(payload, null, 2));
+    return;
+  }
+  const st = (payload.data as Record<string, unknown> | undefined) ?? {};
+  const ref = (payload.referencePrices as Record<string, unknown> | undefined) ?? {};
+  renderHeaderCard(`${String(st.name ?? id)}`, [
+    [L('Hãng', 'Brand'), String(st.brandLabel ?? st.brand ?? '')],
+    [L('Địa chỉ', 'Address'), String(st.address ?? '')],
+    [L('Tỉnh/TP', 'Province'), String(st.provinceName ?? '—')],
+    [L('Giờ mở cửa', 'Hours'), String(st.openHours ?? '—')],
+    [L('Điện thoại', 'Phone'), String(st.phone ?? '—')],
+    ['Google Maps', `${C.cyan}${String(st.googleMapsUrl ?? '')}${C.reset}`],
+    [L('Nguồn gốc', 'Source'), `${C.dim}${String(st.sourceUrl ?? '')}${C.reset}`],
+  ]);
+
+  const fuels = (st.fuels as Array<Record<string, unknown>> | undefined) ?? [];
+  if (fuels.length > 0) {
+    console.log();
+    console.log(
+      renderBoxTable(
+        [
+          { header: L('Mã', 'Code'), align: 'left' },
+          { header: L('Nhiên liệu', 'Fuel'), align: 'left' },
+          { header: L('Mức xác minh', 'Verification'), align: 'left' },
+        ],
+        fuels.map((f) => [
+          `${C.cyan}${String(f.fuelCode ?? '')}${C.reset}`,
+          String(LANG === 'en' ? (f.nameEn ?? f.nameVi ?? '') : (f.nameVi ?? '')),
+          f.verificationLevel === 'official'
+            ? `${C.green}${L('Công bố tại trạm', 'Station-verified')}${C.reset}`
+            : `${C.yellow}${L('Danh mục chung của hãng', 'Brand catalog')}${C.reset}`,
+        ])
+      )
+    );
+  }
+
+  const refItems = (ref.items as Array<Record<string, unknown>> | undefined) ?? [];
+  if (refItems.length > 0) {
+    console.log();
+    console.log(
+      renderBoxTable(
+        [
+          { header: L('Giá tham khảo theo hãng/vùng', 'Brand/Zone Reference Price'), align: 'left' },
+          { header: L('Giá (VNĐ/lít)', 'Price (VND/l)'), align: 'right' },
+        ],
+        refItems.map((r) => [
+          String(r.name ?? ''),
+          formatVnd(typeof r.applicableZonePrice === 'number' ? r.applicableZonePrice : null),
+        ])
+      )
+    );
+    if (ref.disclaimer) {
+      console.log(`${C.dim}${String(ref.disclaimer)}${C.reset}`);
+    }
+  }
+  console.log();
+}
+
 async function runInteractive(baseUrl: string, token?: string): Promise<void> {
   const rl = createPrompter();
   const session: { token?: string } = { token };
@@ -920,7 +1298,7 @@ async function runInteractive(baseUrl: string, token?: string): Promise<void> {
     while (true) {
       renderHeaderCard(L("VIETFUEL API v2 — BẢNG ĐIỀU KHIỂN", "VIETFUEL API v2 — INTERACTIVE CONSOLE"), [
         [L("Máy chủ API", "Target API"), `${C.cyan}${baseUrl}${C.reset}`],
-        [L("Tài liệu", "Docs"), `${baseUrl}/docs`],
+        [L("Tài liệu", "Docs"), `${baseUrl}/cli`],
       ]);
 
       console.log(`
@@ -929,85 +1307,122 @@ async function runInteractive(baseUrl: string, token?: string): Promise<void> {
   ${C.green}2.${C.reset} ${L("Một đầu mối — chọn từ danh sách", "One distributor — pick from list")}
   ${C.green}3.${C.reset} ${L("Một tỉnh — tìm hoặc chọn trong 63 tỉnh", "One province — search or pick from 63")}
 
+  ${C.bold}${L("Điểm bán", "Stations")}${C.reset}
+  ${C.green}4.${C.reset} ${L("Danh mục nhiên liệu tại trạm", "Station fuel catalog")}
+  ${C.green}5.${C.reset} ${L("Tìm điểm bán theo nhiên liệu / tỉnh / hãng", "Search stations by fuel / province / brand")}
+
   ${C.bold}${L("Dữ liệu", "Data")}${C.reset}
-  ${C.green}4.${C.reset} ${L("Lịch sử giá — lọc theo mặt hàng, nguồn, số dòng", "Price history — filter by fuel, source, rows")}
-  ${C.green}5.${C.reset} ${L("Tình trạng hệ thống & trang gốc", "System health & source URLs")}
+  ${C.green}6.${C.reset} ${L("Lịch sử giá — lọc theo mặt hàng, nguồn, số dòng", "Price history — filter by fuel, source, rows")}
+  ${C.green}7.${C.reset} ${L("Tình trạng hệ thống & trang gốc", "System health & source URLs")}
 
   ${C.bold}${L("Quản trị", "Admin")}${C.reset}
-  ${C.yellow}6.${C.reset} ${L("Xóa bộ nhớ đệm", "Clear cache")}
-  ${C.yellow}7.${C.reset} ${L("Cập nhật giá ngay (tất cả hoặc một nguồn)", "Refresh prices now (all or one source)")}
+  ${C.yellow}8.${C.reset} ${L("Xóa bộ nhớ đệm", "Clear cache")}
+  ${C.yellow}9.${C.reset} ${L("Cập nhật giá ngay (tất cả hoặc một nguồn)", "Refresh prices now (all or one source)")}
 
   ${C.dim}0.${C.reset} ${L("Thoát", "Exit")}
 `);
 
-      const choice = (await rl.question(`${C.bold}${L("Chọn chức năng (0-7): ", "Select option (0-7): ")}${C.reset}`)).trim();
+      console.log(`${C.dim}${L('Mẹo: Gõ nhanh vd. "1", "2 plx", "3 hn", "5 hang xanh" hoặc số 0-9', 'Tip: Quick input e.g. "1", "2 plx", "3 hn", "5 hang xanh" or 0-9')}${C.reset}`);
+      const rawChoice = (await rl.question(`${C.bold}${L("Chọn chức năng (0-9): ", "Select option (0-9): ")}${C.reset}`)).trim();
+      const [choiceHead = '', ...choiceRest] = rawChoice.split(/\s+/);
+      const choice = choiceHead.toLowerCase();
+      const inlineArg = choiceRest.join(' ').trim();
       try {
-        if (choice === '0' || choice.toLowerCase() === 'q') break;
+        if (choice === '0' || choice === 'q') break;
 
         if (choice === '1') {
-          const zone = await pickFromList(rl, L("Hiển thị vùng", "Zone display"), [
-            { value: 'both', label: L("Cả 2 vùng", "Both zones"), hint: 'V1/V2' },
-            { value: '1', label: L("Chỉ Vùng 1", "Region 1 only") },
-            { value: '2', label: L("Chỉ Vùng 2", "Region 2 only") },
-          ]);
-          await cmdPrices(baseUrl, zone || 'both', false);
+          const z = inlineArg === '1' || inlineArg === '2' ? inlineArg : 'both';
+          await cmdPrices(baseUrl, z, false);
         } else if (choice === '2') {
-          const items = await loadSourceItems(baseUrl);
-          const src = await pickFromList(rl, L("Chọn đầu mối", "Choose a distributor"), items, { allowSearch: true });
-          if (src) await cmdSource(baseUrl, src, false);
+          if (inlineArg) {
+            await cmdSource(baseUrl, resolveSourceInput(inlineArg), false);
+          } else {
+            const items = await loadSourceItems(baseUrl);
+            const src = await pickFromList(rl, L("Chọn đầu mối", "Choose a distributor"), items, { allowSearch: true });
+            if (src) await cmdSource(baseUrl, src, false);
+          }
         } else if (choice === '3') {
-          const region = await pickFromList(
-            rl,
-            L("Lọc tỉnh theo vùng", "Filter provinces by zone"),
-            [
-              { value: '1', label: L("Vùng 1", "Region 1") },
-              { value: '2', label: L("Vùng 2", "Region 2") },
-            ],
-            { allowAll: L("Tất cả 63 tỉnh", "All 63 provinces") }
-          );
-          if (region === null) continue;
-          const items = await loadProvinceItems(baseUrl, region || undefined);
-          const slug = await pickFromList(
-            rl,
-            `${L("Chọn tỉnh", "Choose a province")} (${items.length}) — ${L("gõ số hoặc một phần tên, vd. \"ha noi\"", "type a number or part of the name, e.g. \"ha noi\"")}`,
-            items,
-            { allowSearch: true }
-          );
-          if (slug) await cmdProvince(baseUrl, slug, false);
+          if (inlineArg) {
+            const slug = await resolveProvinceInput(baseUrl, inlineArg);
+            await cmdProvince(baseUrl, slug, false);
+          } else {
+            const items = await loadProvinceItems(baseUrl);
+            const slug = await pickFromList(
+              rl,
+              `${L("Chọn tỉnh", "Choose a province")} (${items.length}) — ${L("gõ số hoặc tên, vd. \"ha noi\"", "type number or name, e.g. \"ha noi\"")}`,
+              items,
+              { allowSearch: true }
+            );
+            if (slug) await cmdProvince(baseUrl, slug, false);
+          }
         } else if (choice === '4') {
-          const fuels = await loadFuelItems(baseUrl);
-          const fuel = await pickFromList(rl, L("Bước 1/3 — Mặt hàng", "Step 1/3 — Fuel product"), fuels, {
-            allowAll: L("Tất cả mặt hàng", "All fuels"),
-            allowSearch: true,
-          });
-          if (fuel === null) continue;
-
-          const sources = await loadSourceItems(baseUrl);
-          const source = await pickFromList(rl, L("Bước 2/3 — Đầu mối", "Step 2/3 — Distributor"), sources, {
-            allowAll: L("Tất cả đầu mối", "All distributors"),
-            allowSearch: true,
-          });
-          if (source === null) continue;
-
-          const limit = await pickFromList(rl, L("Bước 3/3 — Số dòng", "Step 3/3 — Number of rows"), [
-            { value: '10', label: L("10 dòng", "10 rows") },
-            { value: '30', label: L("30 dòng", "30 rows") },
-            { value: '100', label: L("100 dòng", "100 rows") },
-          ]);
-          if (limit === null) continue;
-
-          await cmdHistory(
-            baseUrl,
-            { fuel: fuel || undefined, source: source || undefined, limit },
-            false
-          );
+          await cmdFuels(baseUrl, false);
         } else if (choice === '5') {
-          await cmdHealth(baseUrl, false);
+          let stationItems: Array<Record<string, unknown>> = [];
+          if (inlineArg) {
+            stationItems = await cmdStations(baseUrl, { q: inlineArg, limit: '15' }, false);
+          } else {
+            const fuelsPayload = await apiRequest<{ data?: Array<{ code: string; nameVi: string; nameEn: string }> }>(
+              baseUrl,
+              '/api/v1/fuels'
+            );
+            const fuelItems = (fuelsPayload.data ?? []).map((f) => ({
+              value: f.code,
+              label: LANG === 'en' ? f.nameEn : f.nameVi,
+            }));
+            const fuel = await pickFromList(rl, L("Bước 1/2 — Loại nhiên liệu", "Step 1/2 — Fuel product"), fuelItems, {
+              allowAll: L("Tất cả nhiên liệu", "All fuels"),
+              allowSearch: true,
+              defaultAll: true,
+            });
+            if (fuel === null) continue;
+
+            const provItems = await loadProvinceItems(baseUrl);
+            const province = await pickFromList(rl, L("Bước 2/2 — Tỉnh / Thành phố", "Step 2/2 — Province"), provItems, {
+              allowAll: L("Tất cả 63 tỉnh", "All 63 provinces"),
+              allowSearch: true,
+              defaultAll: true,
+            });
+            if (province === null) continue;
+
+            stationItems = await cmdStations(
+              baseUrl,
+              { fuel: fuel || undefined, province: province || undefined, limit: '15' },
+              false
+            );
+          }
+          if (stationItems.length > 0) {
+            const pick = (
+              await rl.question(
+                `${C.dim}${L(`Nhập số 1-${stationItems.length} để xem chi tiết trạm (hoặc Enter về menu): `, `Enter 1-${stationItems.length} for station details (or Enter for menu): `)}${C.reset}`
+              )
+            ).trim();
+            const idx = Number.parseInt(pick, 10);
+            if (String(idx) === pick && idx >= 1 && idx <= stationItems.length) {
+              const targetId = String(stationItems[idx - 1]?.id ?? '');
+              if (targetId) await cmdStation(baseUrl, targetId, false);
+            }
+          }
         } else if (choice === '6') {
+          if (inlineArg) {
+            await cmdHistory(baseUrl, { fuel: inlineArg, limit: '20' }, false);
+          } else {
+            const fuels = await loadFuelItems(baseUrl);
+            const fuel = await pickFromList(rl, L("Lọc theo mặt hàng", "Filter by fuel product"), fuels, {
+              allowAll: L("Tất cả mặt hàng", "All fuels"),
+              allowSearch: true,
+              defaultAll: true,
+            });
+            if (fuel === null) continue;
+            await cmdHistory(baseUrl, { fuel: fuel || undefined, limit: '30' }, false);
+          }
+        } else if (choice === '7') {
+          await cmdHealth(baseUrl, false);
+        } else if (choice === '8') {
           if (await askYesNo(rl, L("Xóa toàn bộ giá trong bộ nhớ đệm?", "Clear all cached prices?"))) {
             await runAdminWithGuidance(rl, baseUrl, 'clear-cache', session);
           }
-        } else if (choice === '7') {
+        } else if (choice === '9') {
           const items = await loadSourceItems(baseUrl);
           const src = await pickFromList(
             rl,
@@ -1019,7 +1434,7 @@ async function runInteractive(baseUrl: string, token?: string): Promise<void> {
           console.log(`${C.dim}${L("Đang cập nhật", "Scraping")} ${src || L("tất cả nguồn", "all sources")}…${C.reset}`);
           await runAdminWithGuidance(rl, baseUrl, 'scrape', session, src || undefined);
         } else {
-          console.log(`${C.red}${L("Lựa chọn không hợp lệ. Hãy chọn 0–7.", "Invalid selection. Choose 0–7.")}${C.reset}`);
+          console.log(`${C.red}${L("Lựa chọn không hợp lệ. Hãy chọn 0–9.", "Invalid selection. Choose 0–9.")}${C.reset}`);
         }
       } catch (err) {
         console.error(`${C.red}${L("Lỗi", "Error")}:${C.reset} ${err instanceof Error ? err.message : String(err)}`);
@@ -1052,23 +1467,38 @@ async function main(): Promise<void> {
     return;
   }
 
-  switch (command) {
+  const CMD_ALIASES: Record<string, string> = {
+    p: 'prices',
+    s: 'source',
+    pr: 'province',
+    tinh: 'province',
+    prs: 'provinces',
+    f: 'fuels',
+    st: 'stations',
+    tram: 'stations',
+    std: 'station',
+    h: 'history',
+    ok: 'health',
+  };
+  const resolvedCmd = CMD_ALIASES[command] ?? command;
+
+  switch (resolvedCmd) {
     case 'prices':
       await cmdPrices(baseUrl, typeof flags.zone === 'string' ? flags.zone : 'both', asJson);
       break;
     case 'source':
       if (!positional[0]) throw new Error(L("Cách dùng: source <mã nguồn>", "Usage: source <sourceId>"));
-      await cmdSource(baseUrl, positional[0], asJson);
+      await cmdSource(baseUrl, resolveSourceInput(positional[0]), asJson);
       break;
     case 'province':
       if (!positional[0]) throw new Error(L("Cách dùng: province <slug>", "Usage: province <slug>"));
-      await cmdProvince(baseUrl, positional[0], asJson);
+      await cmdProvince(baseUrl, await resolveProvinceInput(baseUrl, positional.join(' ')), asJson);
       break;
     case 'provinces':
       await cmdProvinces(
         baseUrl,
         typeof flags.region === 'string' ? flags.region : undefined,
-        typeof flags.q === 'string' ? flags.q : undefined,
+        typeof flags.q === 'string' ? flags.q : positional[0],
         asJson
       );
       break;
@@ -1077,7 +1507,9 @@ async function main(): Promise<void> {
         baseUrl,
         {
           fuel: typeof flags.fuel === 'string' ? flags.fuel : undefined,
-          source: typeof flags.source === 'string' ? flags.source : undefined,
+          source: typeof flags.source === 'string' ? resolveSourceInput(flags.source) : undefined,
+          from: typeof flags.from === 'string' ? flags.from : undefined,
+          to: typeof flags.to === 'string' ? flags.to : undefined,
           limit: typeof flags.limit === 'string' ? flags.limit : '30',
         },
         asJson
@@ -1085,6 +1517,36 @@ async function main(): Promise<void> {
       break;
     case 'health':
       await cmdHealth(baseUrl, asJson);
+      break;
+    case 'fuels':
+      await cmdFuels(baseUrl, asJson);
+      break;
+    case 'stations': {
+      const rawFuel = typeof flags.fuel === 'string' ? resolveFuelInput(flags.fuel) : undefined;
+      const rawProv = typeof flags.province === 'string' ? await resolveProvinceInput(baseUrl, flags.province) : undefined;
+      const rawBrand = typeof flags.brand === 'string' ? resolveBrandInput(flags.brand) : undefined;
+      const rawQ = typeof flags.q === 'string' ? flags.q : positional.length ? positional.join(' ') : undefined;
+      await cmdStations(
+        baseUrl,
+        {
+          fuel: rawFuel,
+          province: rawProv,
+          brand: rawBrand,
+          q: rawQ,
+          verifiedOnly: Boolean(flags['verified-only'] || flags.verifiedOnly),
+          lat: typeof flags.lat === 'string' ? flags.lat : undefined,
+          lng: typeof flags.lng === 'string' ? flags.lng : undefined,
+          radius: typeof flags.radius === 'string' ? flags.radius : typeof flags.radiusKm === 'string' ? flags.radiusKm : undefined,
+          limit: typeof flags.limit === 'string' ? flags.limit : '20',
+          offset: typeof flags.offset === 'string' ? flags.offset : undefined,
+        },
+        asJson
+      );
+      break;
+    }
+    case 'station':
+      if (!positional[0]) throw new Error(L("Cách dùng: station <id>", "Usage: station <id>"));
+      await cmdStation(baseUrl, positional[0], asJson);
       break;
     case 'clear-cache':
       await cmdAdminAction(baseUrl, 'clear-cache', { token, asJson });

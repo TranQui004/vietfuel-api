@@ -61,3 +61,17 @@ vietfuel health
 - **CLI Documentation:** https://vietfuel-api.tranqui.workers.dev/cli
 - **REST API & Playground:** https://vietfuel-api.tranqui.workers.dev/
 - **Source Code:** https://github.com/TranQui004/vietfuel-api
+
+### Station Lookup (`v2.0.1+`)
+
+```bash
+# List normalized fuel catalog & station counts
+vietfuel fuels
+
+# Search stations by fuel, province, brand, or GPS
+vietfuel stations --fuel do-0001s-v --province ho-chi-minh --limit 10
+vietfuel stations --brand comeco --verified-only
+
+# Inspect a single station + reference prices + Google Maps link
+vietfuel station comeco:cn-01
+```

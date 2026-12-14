@@ -17,8 +17,8 @@
       <h1 data-i18n="pg.title">API Playground tương tác</h1>
       <p class="lead" data-i18n="pg.lead"></p>
       <p class="muted" style="margin-block-start:0.5rem;font-size:0.875rem">
-        <span data-lang-only="vi">Lưu ý hạ tầng Cloudflare Free Tier: tối đa <strong>60 req/phút/IP</strong> (<strong>25 req/phút/IP</strong> cho <code>/history</code> &amp; <code>/province/*</code>). Trên Windows PowerShell hãy dùng nút <strong>Sao chép PowerShell</strong> hoặc lệnh <code>curl.exe</code>.</span>
-        <span data-lang-only="en" hidden>Cloudflare Free Tier note: rate-limited to <strong>60 req/min/IP</strong> (<strong>25 req/min/IP</strong> for <code>/history</code> &amp; <code>/province/*</code>). On Windows PowerShell, use <strong>Copy PowerShell</strong> or <code>curl.exe</code>.</span>
+        <span data-lang-only="vi">Lưu ý hạ tầng Cloudflare Free Tier: tối đa <strong>60 req/phút/IP</strong> (<strong>25 req/phút/IP</strong> cho <code>/history</code>, <code>/stations</code> &amp; <code>/province/*</code>). Trên Windows PowerShell hãy dùng nút <strong>Sao chép PowerShell</strong> hoặc lệnh <code>curl.exe</code>.</span>
+        <span data-lang-only="en" hidden>Cloudflare Free Tier note: rate-limited to <strong>60 req/min/IP</strong> (<strong>25 req/min/IP</strong> for <code>/history</code>, <code>/stations</code> &amp; <code>/province/*</code>). On Windows PowerShell, use <strong>Copy PowerShell</strong> or <code>curl.exe</code>.</span>
       </p>
     </section>
 
@@ -34,6 +34,9 @@
             <button type="button" class="preset-btn" data-method="GET" data-path="/api/v1/fuel-prices/province/ha-noi"><span class="method-badge method-get">GET</span>/province/ha-noi</button>
             <button type="button" class="preset-btn" data-method="GET" data-path="/api/v1/sources"><span class="method-badge method-get">GET</span>/api/v1/sources</button>
             <button type="button" class="preset-btn" data-method="GET" data-path="/api/v1/provinces?region=2"><span class="method-badge method-get">GET</span>/provinces?region=2</button>
+            <button type="button" class="preset-btn" data-method="GET" data-path="/api/v1/fuels"><span class="method-badge method-get">GET</span>/api/v1/fuels</button>
+            <button type="button" class="preset-btn" data-method="GET" data-path="/api/v1/stations?fuel=do-0001s-v&province=ho-chi-minh&limit=10"><span class="method-badge method-get">GET</span>/stations?fuel=do-0001s-v</button>
+            <button type="button" class="preset-btn" data-method="GET" data-path="/api/v1/stations?brand=comeco&verifiedOnly=true"><span class="method-badge method-get">GET</span>/stations?brand=comeco</button>
             <button type="button" class="preset-btn" data-method="GET" data-path="/api/v1/history?limit=20"><span class="method-badge method-get">GET</span>/history?limit=20</button>
             <button type="button" class="preset-btn" data-method="GET" data-path="/api/v1/health"><span class="method-badge method-get">GET</span>/api/v1/health</button>
             <button type="button" class="preset-btn" data-method="GET" data-path="/openapi.json"><span class="method-badge method-get">GET</span>/openapi.json</button>

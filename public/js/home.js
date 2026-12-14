@@ -27,6 +27,7 @@ npm install -g vietfuel
 vietfuel${en ? ' --lang en' : ''}
 vietfuel prices
 vietfuel province ha-noi
+vietfuel stations --fuel do-0001s-v --province ho-chi-minh
 
 # ${en ? 'Or run directly without installing' : 'Hoặc chạy ngay không cần cài đặt'}
 npx vietfuel prices --zone 1`,

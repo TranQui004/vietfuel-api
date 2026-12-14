@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Tra cứu điểm bán xăng dầu (CHXD) tại Việt Nam theo từng loại nhiên liệu (DO 0,001S-V, RON 95-V, E10, E5 RON 92), tỉnh thành và thương hiệu, kèm chỉ đường Google Maps.">
+  <meta name="color-scheme" content="light dark">
+  <title>Điểm bán theo nhiên liệu — VietFuel API</title>
+  <link rel="icon" type="image/webp" href="/vietnam_fuel_api_logo.webp">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main id="main-content" class="container">
+    <section class="page-hero">
+      <h1 data-i18n="stations.title">Tra cứu điểm bán theo từng loại nhiên liệu</h1>
+      <p class="lead" data-i18n="stations.lead"></p>
+
+      <dl class="grid-4" style="margin:0">
+        <div class="card-sm metric-card">
+          <dt data-i18n="stations.metricTotal">Điểm bán khớp bộ lọc</dt>
+          <dd id="st-total" class="tabular">—</dd>
+        </div>
+        <div class="card-sm metric-card">
+          <dt data-i18n="stations.metricBrands">Thương hiệu hỗ trợ</dt>
+          <dd class="tabular">3+1 <small class="metric-note">(PLX · COMECO · SGP · PVOil*)</small></dd>
+        </div>
+        <div class="card-sm metric-card">
+          <dt data-i18n="stations.metricOfficial">Xác minh tại trạm</dt>
+          <dd class="tabular">Petrolimex + COMECO</dd>
+        </div>
+        <div class="card-sm metric-card">
+          <dt data-i18n="stations.metricDefault">Theo hệ thống</dt>
+          <dd class="tabular">Saigon Petro</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="section" style="padding-block-start:0">
+      <div id="st-gps-modal" class="gps-modal" role="dialog" aria-modal="true" aria-labelledby="st-gps-modal-title" hidden>
+        <div class="gps-modal-backdrop" id="st-gps-modal-backdrop"></div>
+        <div class="gps-modal-card">
+          <div class="gps-modal-head">
+            <div class="infra-notice-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <h2 id="st-gps-modal-title" data-lang-only="vi">Bật GPS &amp; cấp quyền định vị để tìm điểm bán gần bạn</h2>
+              <h2 id="st-gps-modal-title-en" data-lang-only="en" hidden>Enable GPS &amp; location permission to find nearest stations</h2>
+              <p data-lang-only="vi">
+                Nhấn <strong>Bật định vị GPS</strong> để trình duyệt xin quyền vị trí và sắp xếp trạm theo khoảng cách gần nhất. Tọa độ chỉ dùng tạm thời, không lưu trữ.
+              </p>
+              <p data-lang-only="en" hidden>
+                Click <strong>Enable GPS</strong> to allow browser location access and sort stations by distance. Coordinates are transient and never stored.
+              </p>
+              <p id="st-gps-status" class="gps-banner-status" hidden></p>
+            </div>
+          </div>
+          <div class="gps-modal-actions">
+            <button type="button" id="st-gps-enable" class="btn btn-primary btn-sm">
+              <span data-lang-only="vi">Bật định vị GPS</span>
+              <span data-lang-only="en" hidden>Enable GPS</span>
+            </button>
+            <button type="button" id="st-gps-dismiss" class="btn btn-ghost btn-sm">
+              <span data-lang-only="vi">Để sau</span>
+              <span data-lang-only="en" hidden>Later</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="station-brand-strip" role="region" aria-label="Thương hiệu điểm bán">
+        <button type="button" class="station-brand-chip" data-brand-pick="petrolimex">
+          <img class="station-brand-logo" src="/brand/petrolimex.webp" alt="Petrolimex" width="20" height="20">
+          <span>Petrolimex</span>
+          <span class="badge badge-ok" data-lang-only="vi">Tại trạm</span>
+          <span class="badge badge-ok" data-lang-only="en" hidden>Official</span>
+        </button>
+        <button type="button" class="station-brand-chip" data-brand-pick="comeco">
+          <img class="station-brand-logo" src="/brand/comeco.png" alt="COMECO" width="20" height="20">
+          <span>COMECO</span>
+          <span class="badge badge-ok" data-lang-only="vi">Tại trạm</span>
+          <span class="badge badge-ok" data-lang-only="en" hidden>Official</span>
+        </button>
+        <button type="button" class="station-brand-chip" data-brand-pick="saigonpetro">
+          <img class="station-brand-logo" src="/brand/saigonpetro.webp" alt="Saigon Petro" width="20" height="20">
+          <span>Saigon Petro</span>
+          <span class="badge badge-warn" data-lang-only="vi">Theo hãng</span>
+          <span class="badge badge-warn" data-lang-only="en" hidden>Brand</span>
+        </button>
+        <button type="button" class="station-brand-chip" data-brand-pick="pvoil" title="Giá PVOil ở /live lấy qua nguồn đối chiếu giaxanghomnay.com; danh sách trạm trên pvoil.com.vn bị Cloudflare chặn HTTP 403">
+          <img class="station-brand-logo" src="/brand/pvoil.png" alt="PVOil" width="20" height="20">
+          <span>PVOil</span>
+          <span class="badge" data-lang-only="vi">Chặn 403 · Link gốc</span>
+          <span class="badge" data-lang-only="en" hidden>403 · Official link</span>
+        </button>
+      </div>
+
+      <form id="stations-filter-form" class="panel stations-filters">
+        <div class="stations-filters-grid">
+          <div class="field">
+            <label data-i18n="stations.filterFuel">Loại nhiên liệu</label>
+            <div id="st-fuel-combobox"></div>
+          </div>
+          <div class="field">
+            <label data-i18n="stations.filterProvince">Tỉnh / Thành phố</label>
+            <div id="st-province-combobox"></div>
+          </div>
+          <div class="field">
+            <label data-i18n="stations.filterBrand">Thương hiệu</label>
+            <div id="st-brand-combobox"></div>
+          </div>
+          <div class="field">
+            <label for="st-search" data-i18n="stations.filterQuery">Tìm tên trạm / đường</label>
+            <div class="station-search-wrap">
+              <input id="st-search" type="search" autocomplete="off" data-i18n-placeholder="stations.searchPh" placeholder="Nguyễn Trãi, Quốc lộ 1A…">
+              <div id="st-search-suggestions" class="station-suggestions" role="listbox" hidden></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stations-filters-bar">
+          <label class="stations-check">
+            <input type="checkbox" id="st-verified-only">
+            <span data-i18n="stations.verifiedOnly">Chỉ hiện điểm bán có nhiên liệu xác minh chính thức tại trạm (loại trừ dữ liệu suy theo thương hiệu)</span>
+          </label>
+
+          <div class="stations-gps-group">
+            <button type="button" id="st-gps-btn" class="btn btn-subtle btn-sm">
+              <span data-i18n="stations.findNearMe">Tìm gần tôi (GPS)</span>
+            </button>
+            <div id="st-radius-combobox"></div>
+            <button type="submit" class="btn btn-primary btn-sm" data-i18n="stations.apply">Tìm điểm bán</button>
+            <button type="button" id="st-reset" class="btn btn-subtle btn-sm" data-i18n="stations.reset">Xóa bộ lọc</button>
+          </div>
+        </div>
+
+        <p class="muted" id="st-gps-note" style="margin:0;font-size:0.8125rem">
+          <span data-lang-only="vi">Quyền riêng tư: Tọa độ GPS chỉ dùng tức thời để tính khoảng cách trên trình duyệt/API, không lưu trữ và không ghi vào bộ nhớ đệm dùng chung.</span>
+          <span data-lang-only="en" hidden>Privacy: Your GPS coordinates are used transiently to compute distance and are never stored or cached.</span>
+        </p>
+      </form>
+
+      <div class="station-legend" style="margin-block-start:1.25rem">
+        <span class="fuel-pill is-official">
+          <span data-lang-only="vi">Công bố theo từng trạm (Petrolimex, COMECO công bố mặt hàng riêng tại trạm)</span>
+          <span data-lang-only="en" hidden>Station-verified fuels (Petrolimex, COMECO publish per-station fuel lists)</span>
+        </span>
+        <span class="fuel-pill is-brand-default">
+          <span data-lang-only="vi">Danh mục chung của hãng (Saigon Petro dùng danh mục nhiên liệu chung của hãng)</span>
+          <span data-lang-only="en" hidden>Brand catalog (Saigon Petro uses brand-wide fuel catalog)</span>
+        </span>
+      </div>
+
+      <div id="st-list" class="station-grid" aria-live="polite">
+        <p class="empty-cell" data-i18n="common.loading">Đang tải dữ liệu…</p>
+      </div>
+
+      <div id="st-pagination" class="station-pagination" hidden>
+        <button type="button" id="st-prev" class="btn btn-subtle btn-sm" data-i18n="stations.prev">← Trang trước</button>
+        <span id="st-page-info" class="muted tabular"></span>
+        <button type="button" id="st-next" class="btn btn-subtle btn-sm" data-i18n="stations.next">Trang sau →</button>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module" src="/js/stations.js"></script>
+</body>
+</html>

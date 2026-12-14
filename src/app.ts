@@ -9,6 +9,7 @@ import { adminRoutes } from './routes/admin.js';
 import { fuelRoutes } from './routes/fuel.js';
 import { historyRoutes } from './routes/history.js';
 import { metaRoutes } from './routes/meta.js';
+import { stationRoutes } from './routes/stations.js';
 import type { AppEnv } from './types/index.js';
 
 export function createApp(): OpenAPIHono<AppEnv> {
@@ -81,6 +82,9 @@ export function createApp(): OpenAPIHono<AppEnv> {
         sources: '/api/v1/sources',
         provinces: '/api/v1/provinces',
         history: '/api/v1/history',
+        fuels: '/api/v1/fuels',
+        stations: '/api/v1/stations',
+        stationDetail: '/api/v1/stations/:id',
       },
     });
   });
@@ -102,6 +106,7 @@ export function createApp(): OpenAPIHono<AppEnv> {
   v1.route('/', metaRoutes);
   v1.route('/', fuelRoutes);
   v1.route('/', historyRoutes);
+  v1.route('/', stationRoutes);
   v1.route('/', adminRoutes);
 
   app.route('/api/v1', v1);
@@ -111,6 +116,7 @@ export function createApp(): OpenAPIHono<AppEnv> {
   legacyPublic.route('/', metaRoutes);
   legacyPublic.route('/', fuelRoutes);
   legacyPublic.route('/', historyRoutes);
+  legacyPublic.route('/', stationRoutes);
   app.route('/api', legacyPublic);
 
   // Register Bearer Auth security scheme in OpenAPI 3.1 components

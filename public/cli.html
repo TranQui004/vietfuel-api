@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="Tài liệu Terminal CLI của VietFuel API v2 — kết quả chạy thực tế đầy đủ từng lệnh, menu tương tác 1–7, bộ lọc và xuất JSON.">
+  <meta name="description" content="Tài liệu Terminal CLI của VietFuel API v2 — kết quả chạy thực tế đầy đủ từng lệnh, menu tương tác 1–9, tra cứu điểm bán, bộ lọc và xuất JSON.">
   <meta name="color-scheme" content="light dark">
   <title>Terminal CLI — VietFuel API</title>
   <link rel="icon" type="image/webp" href="/vietnam_fuel_api_logo.webp">
@@ -93,7 +93,7 @@
           <p class="section-desc" data-i18n="cli.refSub">Tất cả lệnh con, cờ toàn cục và biến môi trường được hỗ trợ trong cli/index.ts.</p>
 
           <div class="table-frame" style="margin-block-start:0.875rem">
-            <table class="data-table">
+            <table class="data-table cli-ref-table">
               <thead>
                 <tr>
                   <th scope="col" data-lang-only="vi">Lệnh / Menu</th>
@@ -109,8 +109,8 @@
                   <td><code>vietfuel</code> <span class="badge">npm</span></td>
                   <td><code>--lang vi|en</code>, <code>--url</code>, <code>--version</code></td>
                   <td style="white-space:normal">
-                    <span data-lang-only="vi">Mở menu tương tác đánh số (1–7), có bộ chọn tìm kiếm đầu mối &amp; tỉnh thành. (Hoặc <code>npm run cli</code> trong repo).</span>
-                    <span data-lang-only="en" hidden>Launch interactive numbered menu (1–7) with searchable distributor &amp; province pickers. (Or <code>npm run cli</code> inside the repo).</span>
+                    <span data-lang-only="vi">Mở menu tương tác đánh số (1–9), có bộ chọn tìm kiếm đầu mối, tỉnh thành &amp; điểm bán. (Hoặc <code>npm run cli</code> trong repo).</span>
+                    <span data-lang-only="en" hidden>Launch interactive numbered menu (1–9) with searchable distributor, province &amp; station pickers. (Or <code>npm run cli</code> inside the repo).</span>
                   </td>
                 </tr>
                 <tr>
@@ -138,7 +138,31 @@
                   </td>
                 </tr>
                 <tr>
-                  <td><code>provinces</code> <span class="badge">4</span></td>
+                  <td><code>fuels</code> <span class="badge">4</span></td>
+                  <td><code>--json</code></td>
+                  <td style="white-space:normal">
+                    <span data-lang-only="vi">Liệt kê danh mục nhiên liệu chuẩn hóa kèm số điểm bán công bố tại trạm và theo hãng.</span>
+                    <span data-lang-only="en" hidden>List normalized fuel products with per-station official vs brand-catalog counts.</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>stations</code> <span class="badge">5</span></td>
+                  <td><code>--fuel</code>, <code>--province</code>, <code>--brand</code>, <code>--q</code>, <code>--verified-only</code>, <code>--lat</code>, <code>--lng</code>, <code>--radius</code>, <code>--limit</code>, <code>--offset</code>, <code>--json</code></td>
+                  <td style="white-space:normal">
+                    <span data-lang-only="vi">Tìm kiếm ~3.150 điểm bán chính thức theo loại nhiên liệu, tỉnh thành, thương hiệu hoặc tọa độ GPS.</span>
+                    <span data-lang-only="en" hidden>Search ~3,150 official stations by fuel product, province, brand, text query, or GPS coordinates.</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>station &lt;id&gt;</code></td>
+                  <td><code>--json</code></td>
+                  <td style="white-space:normal">
+                    <span data-lang-only="vi">Xem chi tiết 1 điểm bán, mặt hàng, link Google Maps, nguồn gốc và giá tham khảo theo hãng/vùng.</span>
+                    <span data-lang-only="en" hidden>Inspect one station, its fuels, Google Maps link, official source URL, and brand/zone reference prices.</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>provinces</code></td>
                   <td><code>--region 1|2</code>, <code>--q &lt;text&gt;</code></td>
                   <td style="white-space:normal">
                     <span data-lang-only="vi">Liệt kê 63 tỉnh thành cũ (34 sau sáp nhập) kèm mã slug và phân vùng V1/V2.</span>
@@ -146,7 +170,7 @@
                   </td>
                 </tr>
                 <tr>
-                  <td><code>history</code> <span class="badge">5</span></td>
+                  <td><code>history</code> <span class="badge">6</span></td>
                   <td><code>--fuel</code>, <code>--source</code>, <code>--from</code>, <code>--to</code>, <code>--limit</code></td>
                   <td style="white-space:normal">
                     <span data-lang-only="vi">Truy vấn lịch sử giá 90 ngày từ Cloudflare D1 / SQLite theo bộ lọc.</span>
@@ -154,7 +178,7 @@
                   </td>
                 </tr>
                 <tr>
-                  <td><code>health</code> <span class="badge">6</span></td>
+                  <td><code>health</code> <span class="badge">7</span></td>
                   <td><code>--json</code></td>
                   <td style="white-space:normal">
                     <span data-lang-only="vi">Kiểm tra tình trạng hệ thống, storage đang dùng và TTL cache của 12 nguồn.</span>
@@ -162,7 +186,7 @@
                   </td>
                 </tr>
                 <tr>
-                  <td><code>scrape [source]</code> <span class="badge">7</span></td>
+                  <td><code>scrape [source]</code> <span class="badge">8–9</span></td>
                   <td><code>--token</code>, <code>clear-cache</code></td>
                   <td style="white-space:normal">
                     <span data-lang-only="vi">Kích hoạt cào mới ngay hoặc xóa cache KV (cần <code>ADMIN_TOKEN</code> ở production).</span>

@@ -17,11 +17,16 @@ const BLOCKED_UA_PATTERNS = [
 ];
 
 const MAX_PAYLOAD_BYTES = 4096;
+const MAX_ADMIN_PAYLOAD_BYTES = 512 * 1024;
 const ADMIN_PATH_RE = /^\/api(?:\/v1)?\/admin\//;
 
 export async function apiSecurityMiddleware(c: Context<AppEnv>, next: Next) {
   const requestId = c.req.header('X-Request-Id')?.slice(0, 64) || crypto.randomUUID();
   c.header('X-Request-Id', requestId);
+
+  const method = c.req.method.toUpperCase();
+  const isAdminPath = ADMIN_PATH_RE.test(c.req.path);
+  const maxBytes = isAdminPath ? MAX_ADMIN_PAYLOAD_BYTES : MAX_PAYLOAD_BYTES;
 
   const rawCl = c.req.header('Content-Length');
   if (rawCl !== undefined) {
@@ -35,19 +40,20 @@ export async function apiSecurityMiddleware(c: Context<AppEnv>, next: Next) {
         400
       );
     }
-    if (cl > MAX_PAYLOAD_BYTES) {
+    if (cl > maxBytes) {
       return c.json(
         {
           success: false,
-          error: { code: 'PAYLOAD_TOO_LARGE', message: 'Request payload exceeds 4KB limit.' },
+          error: {
+            code: 'PAYLOAD_TOO_LARGE',
+            message: isAdminPath ? 'Admin payload exceeds 512KB limit.' : 'Request payload exceeds 4KB limit.',
+          },
         },
         413
       );
     }
   }
 
-  const method = c.req.method.toUpperCase();
-  const isAdminPath = ADMIN_PATH_RE.test(c.req.path);
   const allowedMethods = isAdminPath ? ['GET', 'POST', 'HEAD', 'OPTIONS'] : ['GET', 'HEAD', 'OPTIONS'];
 
   if (!allowedMethods.includes(method)) {

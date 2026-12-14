@@ -108,3 +108,22 @@ Cào mới ngay lập tức và lưu vào bảng lịch sử.
 
 * **Tham số truy vấn:**
   * `source` *(tùy chọn)*: chỉ cào lại 1 đầu mối; bỏ trống để đồng bộ song song tất cả nguồn + dọn dữ liệu lịch sử quá 90 ngày và bản ghi lỗi.
+
+---
+
+## Endpoint Điểm bán theo nhiên liệu
+
+### `GET /api/v1/fuels`
+Trả về danh mục nhiên liệu chuẩn hóa (`do-0001s-v`, `ron-95-v`, `e10-ron-95-iii`, `e5-ron-92-ii`…) kèm số lượng điểm bán `officialStations` (công bố theo từng trạm) và `brandDefaultStations` (danh mục chung của hãng).
+
+### `GET /api/v1/stations`
+Tìm kiếm ~3.150 cửa hàng xăng dầu chính thức từ D1 (Petrolimex, COMECO, Saigon Petro; PVOil gắn link trực tiếp do Cloudflare 403).
+
+* **Tham số truy vấn:** `fuel`, `province`, `brand`, `q`, `verifiedOnly`, `lat`, `lng`, `radiusKm` (`1..50`), `limit` (`1..100`), `offset`.
+* **Quyền riêng tư & Cache:** Truy vấn có `lat`/`lng` tự động bỏ qua shared Edge Cache và không lưu tọa độ người dùng. Áp dụng rate limit `25 req/phút/IP`.
+
+### `GET /api/v1/stations/:id`
+Trả về chi tiết 1 điểm bán, danh sách nhiên liệu kèm nhãn xác minh, link Google Maps chỉ đường, `sourceUrl` trỏ thẳng tới trạm trên trang gốc, và **giá bán lẻ tham khảo theo thương hiệu/khu vực** (kèm `disclaimer`).
+
+### `POST /api/v1/admin/stations/sync` *(Bearer `ADMIN_TOKEN`)*
+Nhận batch `{ stations: StationUpsertInput[] }` đã validate qua Zod để upsert vào D1.

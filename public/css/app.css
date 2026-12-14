@@ -2849,6 +2849,46 @@ select {
   color: var(--color-accent-text);
 }
 
+/* ── Unikorn VN badge ────────────────────────────────────────────────────── */
+.hero-badges {
+  margin-block-start: 1.125rem;
+}
+
+.unikorn-badge {
+  display: inline-flex;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: transform 150ms ease-out, opacity 150ms ease-out;
+}
+
+.unikorn-badge img {
+  display: block;
+  width: 256px;
+  height: 64px;
+  max-width: 100%;
+}
+
+.unikorn-badge-sm {
+  margin-block-start: 0.875rem;
+}
+
+.unikorn-badge-sm img {
+  width: 192px;
+  height: 48px;
+}
+
+[data-theme="light"] .unikorn-badge-dark,
+[data-theme="dark"] .unikorn-badge-light {
+  display: none;
+}
+
+@media (hover: hover) {
+  .unikorn-badge:hover {
+    transform: translateY(-1px);
+    opacity: 0.94;
+  }
+}
+
 
 /* ── Stable filter bar & unified combobox slots ─────────────────────────── */
 #live-table-sub {

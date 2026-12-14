@@ -680,6 +680,10 @@ export function initShell(activePage) {
               <strong>VietFuel API v2.0</strong>
             </div>
             <p class="section-desc" style="margin-block-start:0.5rem" data-i18n="footer.about"></p>
+            <a class="unikorn-badge unikorn-badge-sm" href="https://unikorn.vn/p/vietfuel-api?ref=embed-vietfuel-api" target="_blank" rel="noopener noreferrer">
+              <img class="unikorn-badge-light" src="https://unikorn.vn/api/widgets/badge/vietfuel-api?theme=light" alt="VietFuel API trên Unikorn.vn" width="192" height="48" loading="lazy" decoding="async">
+              <img class="unikorn-badge-dark" src="https://unikorn.vn/api/widgets/badge/vietfuel-api?theme=dark" alt="VietFuel API trên Unikorn.vn" width="192" height="48" loading="lazy" decoding="async">
+            </a>
           </div>
           <div>
             <h4 data-i18n="footer.explore"></h4>

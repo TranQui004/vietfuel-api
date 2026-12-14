@@ -34,7 +34,12 @@ So với các trang web tra cứu giá xăng dầu thông thường, VietFuel n�
 - Dùng mục **Tra cứu 63 Tỉnh / Thành phố cũ (34 sau sáp nhập)** để tìm nhanh địa phương của bạn bằng tên tiếng Việt hoặc không dấu (ví dụ `ha-noi`, `Đà Nẵng`, `Lào Cai`).
 - Bấm trực tiếp vào **tên bất kỳ đầu mối nào** để mở trang web chính thức của doanh nghiệp và tự đối chiếu giá gốc.
 
-### 2. Biểu đồ & Lịch sử giá 90 ngày (`/history`)
+### 2. Tra cứu điểm bán theo từng loại nhiên liệu (`/stations`)
+
+- Mở trang **[Điểm bán](/stations)** để tìm cửa hàng xăng dầu (CHXD) chính hãng theo từng mặt hàng (`DO 0,001S-V`, `RON 95-V`, `E10 RON 95-III`, `E5 RON 92-II`…), tỉnh thành, thương hiệu (`Petrolimex`, `COMECO`, `Saigon Petro`) hoặc vị trí gần bạn kèm nút **Chỉ đường Google Maps**.
+- **Nhãn minh bạch:** **Chính thức tại trạm** (Petrolimex, COMECO công bố rõ từng mặt hàng tại trạm) khác với **Tham khảo theo thương hiệu** (Saigon Petro chưa tách mặt hàng từng dòng). Giá hiển thị khi bấm *Xem giá tham khảo* là **giá tham khảo theo thương hiệu và khu vực**, không phải giá thực tế tại cột bơm của trạm.
+
+### 3. Biểu đồ & Lịch sử giá 90 ngày (`/history`)
 
 - Mở trang **[Lịch sử giá](/history)** để xem biến động giá trong **90 ngày gần nhất**.
 - Lọc nhanh theo tên mặt hàng (`RON 95`, `E5 RON 92`, `DO 0,05S`…), chọn 1 đầu mối cụ thể hoặc chọn nhanh mốc **7 ngày / 30 ngày / 90 ngày**.

@@ -15,7 +15,8 @@
     "test:watch": "vitest",
     "test:live": "vitest run tests/scrapers/live.smoke.ts",
     "cli": "tsx cli/index.ts",
-    "build:cli": "node scripts/build-cli.mjs"
+    "build:cli": "node scripts/build-cli.mjs",
+    "sync:stations": "tsx scripts/sync-stations.ts"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.11",

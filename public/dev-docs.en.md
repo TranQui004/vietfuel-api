@@ -215,6 +215,25 @@ curl -s "https://vietfuel-api.tranqui.workers.dev/api/v1/history?fuel=RON%2095&l
 
 System status (`healthy` or `degraded`), version, storage backends, and per-source TTL. Never cached at the edge.
 
+### GET /api/v1/fuels
+
+Normalized fuel product catalog (`do-0001s-v`, `ron-95-v`, `e10-ron-95-iii`, `e5-ron-92-ii`…) with `officialStations` vs `brandDefaultStations` counts.
+
+### GET /api/v1/stations
+
+Search ~3,150 official stations in D1 via `?fuel=&province=&brand=&q=&verifiedOnly=true&lat=&lng=&radiusKm=&limit=&offset=`.
+
+- **GPS privacy (`lat`, `lng`, `radiusKm`):** Bypasses shared Edge Cache and returns `Cache-Control: private, no-store` (never stored or logged).
+- **Nullable `lat`/`lng`:** Stations without verified upstream coordinates (COMECO, Saigon Petro) return `null` rather than fabricated coordinates.
+
+### GET /api/v1/stations/{id}
+
+Station details + fuel list + `referencePrices` with `isReferenceOnly: true` and `referencePriceDisclaimer` (brand/zone reference only, not verified pump prices).
+
+### POST /api/v1/admin/stations/sync
+
+Batch upsert validated stations into D1 (up to 200 stations/request). Requires `Authorization: Bearer <ADMIN_TOKEN>`.
+
 ### POST /api/v1/admin/cache/clear
 
 Clears every cached price in KV. Requires `Authorization: Bearer <ADMIN_TOKEN>`.

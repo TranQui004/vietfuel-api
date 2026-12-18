@@ -20,7 +20,7 @@
     "db:init:local": "wrangler d1 execute vietfuel-history --config wrangler.local.toml --local --file=./src/db/schema.sql"
   },
   "dependencies": {
-    "@hono/node-server": "^2.1.11",
+    "@hono/node-server": "^2.1.12",
     "@hono/zod-openapi": "^1.6.4",
     "better-sqlite3": "^13.2.0",
     "cheerio": "^1.2.0",

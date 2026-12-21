@@ -134,7 +134,7 @@ vietfuel prices --json
 
 ### Yêu cầu
 
-* Node.js `>= 18`
+* Node.js `>= 22.12` (API/dev; riêng gói CLI `vietfuel` độc lập vẫn hỗ trợ Node `>= 18`)
 
 ### Cài đặt & chạy cục bộ
 

@@ -20,23 +20,23 @@
     "db:init:local": "wrangler d1 execute vietfuel-history --config wrangler.local.toml --local --file=./src/db/schema.sql"
   },
   "dependencies": {
-    "@hono/node-server": "^2.1.11",
+    "@hono/node-server": "^2.1.12",
     "@hono/zod-openapi": "^1.6.4",
     "better-sqlite3": "^13.2.0",
     "cheerio": "^1.2.0",
-    "hono": "^4.13.23",
+    "hono": "^5.0.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261129.1",
+    "@cloudflare/workers-types": "^5.20261211.1",
     "@types/better-sqlite3": "^9.6.0",
-    "@types/node": "^26.6.11",
-    "tsx": "^4.23.15",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2",
-    "wrangler": "^4.170.0"
+    "wrangler": "^4.173.1"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=22.12.0"
   }
 }

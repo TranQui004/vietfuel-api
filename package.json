@@ -21,7 +21,7 @@
   },
   "dependencies": {
     "@hono/node-server": "^2.1.12",
-    "@hono/zod-openapi": "^1.6.4",
+    "@hono/zod-openapi": "^1.6.5",
     "better-sqlite3": "^13.2.0",
     "cheerio": "^1.2.0",
     "hono": "^5.0.3",
